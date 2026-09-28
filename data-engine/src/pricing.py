@@ -6,7 +6,8 @@ uma estimativa simples por modo de transporte, conforme o plano do MVP.
 
 from models import RouteLeg
 
-# TODO(Zé): afinar com tarifários reais da Carris/Metro (bilhete simples, sem passes).
+# TODO(Zé): afinar com tarifários reais (Covilhã Mobilidade para BUS urbano,
+# CP para TRAIN na Linha da Beira Baixa) — bilhete simples, sem passes.
 FLAT_FARE_BY_MODE = {
     "WALK": 0.0,
     "BUS": 2.0,

@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 data/gtfs/*.zip
 data/gtfs/*.txt
+data/gtfs/**/*.zip
+data/gtfs/**/*.txt
+data/covilha/*.json
+data/covilha/pdfs/*.pdf
+data/tessdata/*.traineddata

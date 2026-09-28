@@ -9,19 +9,30 @@ from pathlib import Path
 import zipfile
 
 import pandas as pd
+import requests
 
 GTFS_DIR = Path(__file__).parent.parent / "data" / "gtfs"
 
 REQUIRED_FILES = ["stops.txt", "routes.txt", "trips.txt", "stop_times.txt"]
 
+REQUEST_TIMEOUT = 60
+
 
 def download_gtfs_feed(url: str, operator_name: str) -> Path:
     """Descarrega um feed GTFS (.zip) de um operador para data/gtfs/<operator_name>.zip.
 
-    TODO(Zé): implementar o download real (requests.get + guardar em disco).
-    Feeds a considerar: Carris, Metro de Lisboa (dados.gov.pt ou MobilityDatabase.org).
+    Feeds confirmados para a região da Covilhã:
+    - CP (Comboios de Portugal, inclui Linha da Beira Baixa): https://publico.cp.pt/gtfs/gtfs.zip
+      (feed oficial, atualizado diariamente — ver src/sources/cp_gtfs.py)
     """
-    raise NotImplementedError("download_gtfs_feed ainda não está implementado")
+    destination_dir = GTFS_DIR / operator_name
+    destination_dir.mkdir(parents=True, exist_ok=True)
+    destination = destination_dir / f"{operator_name}.zip"
+
+    response = requests.get(url, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
+    destination.write_bytes(response.content)
+    return destination
 
 
 def load_gtfs_feed(zip_path: Path) -> dict[str, pd.DataFrame]:
