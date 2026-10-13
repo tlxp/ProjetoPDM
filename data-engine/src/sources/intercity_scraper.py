@@ -19,93 +19,82 @@ nenhum destes dois operadores publica dados abertos para Portugal:
   HTML/JSON da pesquisa de viagens — por implementar. Rota confirmada: Porto
   (Campanhã + Aeroporto) <-> Viseu <-> Covilhã, 2 partidas/dia em cada sentido.
 
-Dado o MVP só precisa de 2-3 opções de rota (não o horário completo do dia),
-uma alternativa mais simples e robusta do que scraping é fixar manualmente
-os horários das poucas ligações interurbanas relevantes (Rede Expressos +
-FlixBus, talvez 4-6 partidas/dia no total) num ficheiro de config e
-atualizá-lo à mão ocasionalmente — discutir com a equipa antes de escolher.
+DECISÃO: como o MVP só precisa de 2-3 opções de rota (não o horário completo
+do dia), em vez de scraping (frágil, e a Rede Expressos exige browser real) os
+horários das poucas ligações relevantes ficam curados à mão em
+`KNOWN_DEPARTURES`, e entram no motor de rotas via `add_intercity_trips`.
+Atualizar à mão de vez em quando, a partir dos sites dos operadores.
+
+Só as partidas com hora exata (`approximate=False`) entram no motor — a Rede
+Expressos só tem frequência indicativa ("~a cada 3h"), e inventar horas
+daria rotas falsas. Para as ativar basta preencher horas reais.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 
+from network import INTERCITY_BUS, NetStop, Network, Trip, parse_hhmm
+
+# Coordenadas aproximadas dos terminais (centro da estação/paragem).
+TERMINALS: dict[str, tuple[str, float, float]] = {
+    "covilha": ("Covilhã (Terminal Rodoviário)", 40.27383, -7.49839),
+    "porto-campanha": ("Porto (Campanhã)", 41.14860, -8.58540),
+    "porto-aeroporto": ("Porto (Aeroporto)", 41.23700, -8.67000),
+    "lisboa-sete-rios": ("Lisboa (Sete Rios)", 38.74210, -9.16730),
+}
 
 @dataclass
 class IntercityDeparture:
     operator: str  # "Rede Expressos" | "FlixBus"
-    origin: str
-    destination: str
-    departure_time: str
-    arrival_time: str
-    price_euros: float | None = None
+    origin: str  # chave em TERMINALS
+    destination: str  # chave em TERMINALS
+    departure_time: str | None  # "HH:MM"; None = só há frequência indicativa
+    duration_minutes: int
+    price_euros: float | None = None  # informativo (o motor estima o preço por km, ver pricing.py)
+    approximate: bool = False  # True = horário indicativo, não entra no motor
+    note: str = ""
 
 
-# Curado à mão a partir da pesquisa (2026-09-28) enquanto scrape_rede_expressos/
-# scrape_flixbus não estão implementados — ver TODOs abaixo. Atualizar
-# manualmente de vez em quando (ou substituir por scraping real, se a equipa
-# decidir que vale a pena o custo de manutenção de um scraper).
+# Curado à mão a partir da pesquisa (2026-09-28). Durações: FlixBus ~3h30 via
+# Viseu (a hora de chegada em Porto-Aeroporto assume as mesmas 3h30 de Campanhã).
 KNOWN_DEPARTURES: list[IntercityDeparture] = [
-    IntercityDeparture(
-        operator="Rede Expressos",
-        origin="Lisboa (Sete Rios)",
-        destination="Covilhã",
-        departure_time="~a cada 3h",
-        arrival_time="+3h25",
-        price_euros=6.0,
-    ),
-    IntercityDeparture(
-        operator="FlixBus",
-        origin="Covilhã",
-        destination="Porto (Campanhã / Aeroporto)",
-        departure_time="10:55",
-        arrival_time="+3h30 (via Viseu)",
-        price_euros=None,
-    ),
-    IntercityDeparture(
-        operator="FlixBus",
-        origin="Covilhã",
-        destination="Porto (Campanhã / Aeroporto)",
-        departure_time="20:50",
-        arrival_time="+3h30 (via Viseu)",
-        price_euros=None,
-    ),
-    IntercityDeparture(
-        operator="FlixBus",
-        origin="Porto (Aeroporto Francisco Sá Carneiro)",
-        destination="Covilhã",
-        departure_time="15:30",
-        arrival_time="+3h30 (via Campanhã 15:55, Viseu)",
-        price_euros=None,
-    ),
-    IntercityDeparture(
-        operator="FlixBus",
-        origin="Porto (Campanhã)",
-        destination="Covilhã",
-        departure_time="06:20",
-        arrival_time="+3h30 (via Viseu)",
-        price_euros=None,
-    ),
+    IntercityDeparture("Rede Expressos", "lisboa-sete-rios", "covilha", None, 205, 6.0,
+                       approximate=True, note="~a cada 3h, ~3h25"),
+    IntercityDeparture("Rede Expressos", "covilha", "lisboa-sete-rios", None, 205, 6.0,
+                       approximate=True, note="~a cada 3h, ~3h25"),
+    IntercityDeparture("FlixBus", "covilha", "porto-campanha", "10:55", 210, None),
+    IntercityDeparture("FlixBus", "covilha", "porto-campanha", "20:50", 210, None),
+    IntercityDeparture("FlixBus", "porto-aeroporto", "covilha", "15:30", 210, None),
+    IntercityDeparture("FlixBus", "porto-campanha", "covilha", "15:55", 185, None),
+    IntercityDeparture("FlixBus", "porto-campanha", "covilha", "06:20", 210, None),
 ]
 
 
 def load_intercity_routes() -> list[IntercityDeparture]:
-    """Lista curada à mão (ver KNOWN_DEPARTURES) — sem GTFS/API para nenhum
-    dos dois operadores, ver docstring do módulo."""
+    """Lista curada à mão (ver KNOWN_DEPARTURES)."""
     return KNOWN_DEPARTURES
 
 
-def scrape_rede_expressos(origin: str, destination: str) -> list[IntercityDeparture]:
-    """TODO(Zé, decisão de equipa): rede-expressos.pt bloqueia pedidos HTTP
-    simples (403, provável Cloudflare) — precisa de Playwright/Selenium para
-    passar por um browser real. Avaliar custo/benefício antes de implementar.
-    """
-    raise NotImplementedError("scrape_rede_expressos ainda não está implementado")
-
-
-def scrape_flixbus(origin: str, destination: str) -> list[IntercityDeparture]:
-    """TODO(Zé): flixbus.pt não bloqueia pedidos simples — inspecionar a
-    pesquisa de viagens (provavelmente uma API JSON por trás do formulário,
-    à semelhança do que se encontrou em covilha_api.py) e implementar aqui.
-    """
-    raise NotImplementedError("scrape_flixbus ainda não está implementado")
+def add_intercity_trips(network: Network, on_date: date, shift: int = 0) -> None:
+    """Acrescenta à rede as partidas com hora exata. Assume que circulam todos
+    os dias (não há calendário nos dados curados)."""
+    for n, dep in enumerate(KNOWN_DEPARTURES):
+        if dep.departure_time is None or dep.approximate:
+            continue
+        for key in (dep.origin, dep.destination):
+            name, lat, lon = TERMINALS[key]
+            network.add_stop(NetStop(f"ic:{key}", name, lat, lon))
+        start = parse_hhmm(dep.departure_time) + shift
+        network.trips.append(
+            Trip(
+                id=f"ic:{n}:{on_date.isoformat()}",
+                kind=INTERCITY_BUS,
+                line=dep.operator,
+                operator=dep.operator,
+                stop_ids=[f"ic:{dep.origin}", f"ic:{dep.destination}"],
+                arrivals=[start, start + dep.duration_minutes],
+                departures=[start, start + dep.duration_minutes],
+            )
+        )

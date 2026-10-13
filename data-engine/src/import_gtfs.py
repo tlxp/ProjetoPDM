@@ -16,6 +16,7 @@ GTFS_DIR = Path(__file__).parent.parent / "data" / "gtfs"
 REQUIRED_FILES = ["stops.txt", "routes.txt", "trips.txt", "stop_times.txt"]
 
 REQUEST_TIMEOUT = 60
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ProjetoPDM-data-engine/0.1)"}
 
 
 def download_gtfs_feed(url: str, operator_name: str) -> Path:
@@ -29,7 +30,7 @@ def download_gtfs_feed(url: str, operator_name: str) -> Path:
     destination_dir.mkdir(parents=True, exist_ok=True)
     destination = destination_dir / f"{operator_name}.zip"
 
-    response = requests.get(url, timeout=REQUEST_TIMEOUT)
+    response = requests.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
     response.raise_for_status()
     destination.write_bytes(response.content)
     return destination
@@ -46,12 +47,24 @@ def load_gtfs_feed(zip_path: Path) -> dict[str, pd.DataFrame]:
     return tables
 
 
-def import_to_database(tables: dict[str, pd.DataFrame]) -> None:
-    """Grava as tabelas GTFS na base de dados definida pelo Diogo (paragens, linhas, horários).
+DEFAULT_DB_PATH = GTFS_DIR.parent / "transport.db"
 
-    TODO(Zé + Diogo): decidir o schema (PostgreSQL/PostGIS) e implementar a escrita.
+
+def import_to_database(tables: dict[str, pd.DataFrame], db_path: Path = DEFAULT_DB_PATH) -> Path:
+    """Grava as tabelas GTFS (paragens, linhas, viagens, horários) numa base
+    SQLite — uma tabela por ficheiro GTFS, com as mesmas colunas.
+
+    SQLite é o ponto de partida (sem servidor, vem com o Python). Quando o
+    Diogo fechar o schema PostgreSQL/PostGIS, basta trocar o destino de
+    `to_sql` por um engine SQLAlchemy — os DataFrames já têm as colunas GTFS.
     """
-    raise NotImplementedError("import_to_database ainda não está implementado")
+    import sqlite3
+
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(db_path) as connection:
+        for name, frame in tables.items():
+            frame.to_sql(name, connection, if_exists="replace", index=False)
+    return db_path
 
 
 if __name__ == "__main__":

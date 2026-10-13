@@ -51,6 +51,16 @@ DATA_DIR = Path(__file__).parent.parent.parent / "data" / "covilha"
 
 REQUEST_TIMEOUT = 15
 
+# O servidor responde 403 ao User-Agent por omissão do `requests`
+# ("python-requests/x.y") — um UA de browser resolve.
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ProjetoPDM-data-engine/0.1)"}
+
+
+def _get(path: str) -> requests.Response:
+    response = requests.get(f"{BASE_URL}{path}", headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
+    return response
+
 
 @dataclass
 class CovilhaStop:
@@ -72,8 +82,7 @@ class CovilhaRoute:
 
 def get_stops() -> list[CovilhaStop]:
     """Todas as paragens da rede urbana da Covilhã."""
-    response = requests.get(f"{BASE_URL}Stops", timeout=REQUEST_TIMEOUT)
-    response.raise_for_status()
+    response = _get("Stops")
     return [
         CovilhaStop(
             id=item["id"],
@@ -88,8 +97,7 @@ def get_stops() -> list[CovilhaStop]:
 
 def get_routes() -> list[CovilhaRoute]:
     """Todas as linhas ativas e inativas da rede urbana."""
-    response = requests.get(f"{BASE_URL}Routes", timeout=REQUEST_TIMEOUT)
-    response.raise_for_status()
+    response = _get("Routes")
     return [
         CovilhaRoute(
             id=item["id"],
@@ -108,8 +116,7 @@ def get_route_detail(route_id: str) -> dict:
     Devolve o JSON tal como a API o dá (shape ainda codificada) — usar
     `decode_polyline` para obter a lista de coordenadas do traçado.
     """
-    response = requests.get(f"{BASE_URL}Routes/{route_id}", timeout=REQUEST_TIMEOUT)
-    response.raise_for_status()
+    response = _get(f"Routes/{route_id}")
     return response.json()
 
 
@@ -120,9 +127,19 @@ def get_schedule_pdfs(schedule_type: str = "Career") -> list[dict]:
     o botão "Expresso" existe na UI mas ainda não tem handler (ver
     schedule.min.js: `$("#btnExpresso").on("click", function(){})` está vazio).
     """
-    response = requests.get(f"{BASE_URL}cms/Schedules/{schedule_type}", timeout=REQUEST_TIMEOUT)
-    response.raise_for_status()
+    response = _get(f"cms/Schedules/{schedule_type}")
     return response.json()
+
+
+def load_route_details(force_refresh: bool = False) -> dict[str, dict]:
+    """Detalhe (traçado + paragens por ordem) de todas as linhas, {nameShort: detalhe}.
+    Fica em cache em data/covilha/route_details.json — a rede muda raramente."""
+    path = DATA_DIR / "route_details.json"
+    if path.exists() and not force_refresh:
+        return json.loads(path.read_text(encoding="utf-8"))
+    details = {route.name_short: get_route_detail(route.id) for route in get_routes()}
+    _save_json(details, "route_details.json")
+    return details
 
 
 def decode_polyline(encoded: str) -> list[tuple[float, float]]:

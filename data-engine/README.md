@@ -21,13 +21,44 @@ winget install --id UB-Mannheim.TesseractOCR -e     (Windows)
 
 O modelo de português (`por.traineddata`) é descarregado automaticamente para `data/tessdata/` na primeira vez que `covilha_pdf_schedules.parse_schedule_pdf` corre OCR — não é preciso fazer nada à parte para isso. Sem o Tesseract instalado, as linhas que precisam de OCR falham com `PdfRequiresOCR` (mensagem explica como instalar) mas o resto do `explorer.py` continua a funcionar normalmente.
 
-## Testar isoladamente
+Para correr os testes: `pip install -r requirements-dev.txt` e depois `python -m pytest tests` (os testes com dados reais saltam sozinhos se ainda não correste o bootstrap).
+
+## Descarregar os dados
 
 ```
-python src/main.py --origin-lat 38.7444 --origin-lng -9.1394 --dest-lat 38.7255 --dest-lng -9.1500
+python src/bootstrap.py            # só o que falta
+python src/bootstrap.py --refresh  # volta a descarregar tudo
 ```
 
-Por agora devolve uma rota mock em JSON — serve para validar o formato de saída antes do motor real estar pronto.
+Descarrega paragens/linhas/traçados da Covilhã Mobilidade, os 16 PDFs de horário, o feed GTFS da CP e extrai os horários dos PDFs (OCR — demora uns minutos na primeira vez; o resultado fica em cache em `data/covilha/schedules.json`).
+
+## Calcular rotas
+
+```
+python src/main.py --origin-lat 40.2845 --origin-lng -7.5130 --dest-lat 40.2775 --dest-lng -7.4961 --depart 08:30
+```
+
+`--depart` aceita `now` (por omissão), `HH:MM` ou `YYYY-MM-DDTHH:MM`. Devolve até 3 opções em JSON no formato do contrato do backend (`backend/src/types/route.ts`): a **mais rápida**, a **mais barata** e a de **chegada mais cedo** (sem repetir o mesmo percurso).
+
+### Ligação ao backend (Diogo)
+
+```
+python src/server.py --port 8001
+```
+
+Serviço HTTP (só biblioteca standard) com o mesmo contrato do `POST /rotas` do backend — o `rotasController.ts` só tem de reencaminhar o body:
+
+```ts
+// backend/src/controllers/rotasController.ts (em vez de MOCK_ROUTES)
+const r = await fetch("http://127.0.0.1:8001/rotas", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(req.body), // { origin, destination, departureTime?, sortBy? }
+});
+return res.status(r.status).json(await r.json()); // { options: RouteOption[] } ou { error }
+```
+
+`GET /health` devolve `{"status":"ok"}`. Pedidos inválidos dão 400 com `{"error": "..."}`. O servidor pré-carrega os horários ao arrancar (~5 s).
 
 ## Explorar os dados recolhidos
 
@@ -41,22 +72,44 @@ CLI interativa que agrega as três fontes de dados (rede urbana, comboios CP, au
 
 ```
 src/
-  explorer.py                CLI: agrega as 3 fontes numa lista por categoria + seleção para ver detalhes
-  import_gtfs.py           download + leitura de feeds GTFS genéricos (.zip -> DataFrames)
-  routing_engine.py         find_routes(origem, destino, hora) + Dijkstra sobre grafo de paragens
-  pricing.py                 estimativa de preço por viagem (tarifa fixa por modo)
+  bootstrap.py                descarrega e prepara todos os dados
+  explorer.py                 CLI interativa: as 3 fontes numa lista por categoria + detalhe
+  main.py                     CLI para calcular rotas sem depender da API
+  server.py                   serviço HTTP (POST /rotas) para o backend
+  routing_engine.py           RAPTOR + find_routes(origem, destino, hora) -> até 3 RouteOption
+  network.py                  rede normalizada (paragens + viagens com horas) das 3 fontes
+  calendar_pt.py              feriados, período escolar e tipo de dia (U/S/DF) — escolhe as colunas dos PDFs
+  pricing.py                  estimativa de preço (ver pressupostos abaixo)
   models.py                   Coordinates/RouteLeg/RouteOption — mesmo contrato do backend
-  main.py                      CLI para testar sem depender da API
+  import_gtfs.py              download + leitura de feeds GTFS genéricos; import_to_database (SQLite)
   sources/
-    covilha_api.py             cliente da API JSON (não oficial) da Covilhã Mobilidade — linhas, paragens, traçados
-    covilha_pdf_schedules.py    download dos PDFs de horário por linha + extração da tabela (TODO: parsing)
-    cp_gtfs.py                   download do feed GTFS oficial da CP (Linha da Beira Baixa) + filtro para a Covilhã (TODO)
-    intercity_scraper.py         Rede Expressos / FlixBus — sem dados abertos, scraping por decidir (TODO)
-data/
-  gtfs/<operador>/                onde ficam os .zip GTFS descarregados (ex: gtfs/cp/cp.zip) — ignorado pelo git
-  covilha/                          stops.json/routes.json/schedule_pdfs.json gerados por covilha_api.py — ignorado pelo git
-  covilha/pdfs/                      PDFs de horário descarregados por linha — ignorado pelo git
+    covilha_api.py            cliente da API JSON (não oficial) da Covilhã Mobilidade
+    covilha_pdf_schedules.py  download dos PDFs + extração das tabelas (texto real + OCR) + cache
+    covilha_timetable.py      horários dos PDFs -> viagens (associa paragens, interpola, filtra o dia)
+    cp_gtfs.py                feed GTFS da CP + comboios que passam na Covilhã -> viagens
+    intercity_scraper.py      FlixBus / Rede Expressos curados à mão -> viagens
+tests/                        pytest (rede sintética + testes com dados reais)
+data/                         tudo o que é descarregado/gerado — ignorado pelo git
 ```
+
+## Como funciona o motor de rotas
+
+Decisão tomada: **motor próprio (RAPTOR)** em vez de OpenTripPlanner — não precisa de Java nem de re-gerar grafos, arranca em segundos e é fácil de testar. Se o âmbito crescer para várias cidades, vale a pena reavaliar o OTP.
+
+1. `network.build_network(dia)` junta as três fontes em paragens + viagens (minutos desde a meia-noite) para o dia pedido **e** o anterior/seguinte, para as viagens depois da meia-noite funcionarem.
+2. `routing_engine.Router` agrupa as viagens em *patterns* e liga paragens a menos de 400 m por transbordos a pé.
+3. Origem/destino ligam-se às paragens a ≤ 1,2 km (≤ 2 km se não houver nenhuma) com tempo a pé (4,5 km/h, percurso 1,3× a linha reta).
+4. O RAPTOR calcula, por número de viagens, a chegada mais cedo. Corre-se para cada subconjunto de tipos de serviço (urbano/comboio/interurbano — é assim que aparece a opção "mais barata", sem comboio) e para várias horas de partida (até 3 h depois do pedido, adiando a saída até ao último momento que ainda apanha a mesma chegada).
+5. Dos candidatos escolhe-se a mais rápida (duração contada desde que se sai de casa), a mais barata e a de chegada mais cedo, sem repetir o mesmo percurso longo.
+
+### Pressupostos e limitações (importante para a demo)
+
+- **Horários urbanos**: os PDFs só têm os "pontos de controlo". As paragens intermédias recebem hora **interpolada** pela distância — o autocarro pode passar uns minutos antes/depois. Colunas com cabeçalho ilegível pelo OCR e pontos fisicamente impossíveis (> 60 km/h) são descartados, por isso algumas viagens perdem-se (linha 12: 15 das 21).
+- **Calendário escolar** (colunas `E`/`FE` dos PDFs) é aproximado (15 set–15 jun, sem Natal/Carnaval/Páscoa) — o oficial muda todos os anos. Feriados nacionais incluídos; o municipal da Covilhã não.
+- **Preços são estimativas não validadas** (`pricing.py`): urbano 1,50 € por viagem (cobrado uma vez, transbordos incluídos); comboio por km (calibrado com ~19,80 € Lisboa–Covilhã IC 2ª classe); autocarro interurbano 0,05 €/km. Confirmar nas tabelas oficiais antes de mostrar como valores reais.
+- **Interurbano**: só as partidas FlixBus com hora exata entram no motor. A Rede Expressos só tem frequência indicativa (~3 h) — fica fora até haver horas reais. Coordenadas dos terminais aproximadas.
+- **Cobertura**: só a Covilhã e as paragens dos comboios que a servem (Lisboa, Guarda, Castelo Branco…). Fora disso (ex: centro da Guarda) devolve lista vazia.
+- A API da Covilhã Mobilidade é pública mas **não oficial** e dá 403 ao User-Agent por omissão do `requests` — `covilha_api.HEADERS` resolve; pode mudar sem aviso.
 
 ## Fontes de dados — Covilhã e região
 
@@ -92,11 +145,7 @@ Sem dados abertos/GTFS para nenhum dos dois:
 - **Rede Expressos**: liga Sete Rios (Lisboa) à Covilhã (~3h25, a cada ~3h). O site bloqueia pedidos HTTP simples (403, provável Cloudflare) — scraping exigiria um browser real (Playwright/Selenium), decisão a discutir com a equipa antes de investir tempo.
 - **FlixBus**: liga Porto (Campanhã + Aeroporto) ↔ Viseu ↔ Covilhã (2 partidas/dia por sentido). O site não bloqueia pedidos simples, pelo que scraping direto é mais viável aqui — por implementar.
 
-Alternativa mais simples (dado que o MVP só precisa de 2-3 opções, não o horário completo do dia): fixar à mão as poucas partidas relevantes num ficheiro de config, sem scraping. Ver `src/sources/intercity_scraper.py`.
-
-## Decisão em aberto: OpenTripPlanner vs motor próprio
-
-O esqueleto de `routing_engine.py` assume um grafo próprio + Dijkstra sobre 2-3 linhas fixas (mais simples de arrancar). Se o prazo permitir, considerar antes o **OpenTripPlanner** (Java, open-source, recebe GTFS diretamente) — mais robusto mas com mais setup inicial. Discutir com a equipa antes de investir tempo num dos dois.
+**Decisão tomada:** sem scraping — o MVP só precisa de 2-3 opções, por isso as poucas partidas relevantes ficam curadas à mão em `KNOWN_DEPARTURES` (`src/sources/intercity_scraper.py`) e entram no motor como viagens. Para acrescentar uma partida basta uma linha nessa lista.
 
 ## Como os horários da rede urbana são extraídos (texto real + OCR)
 
@@ -117,13 +166,17 @@ Nota: mesmo nos PDFs bem-sucedidos, o parser só encontra os "pontos de controlo
 ## Por fazer
 
 - [x] Escolher a cidade piloto e mapear as fontes de dados (Covilhã — ver secção acima)
-- [x] Implementar `download_gtfs_feed` (genérico) e o cliente da API da Covilhã Mobilidade (`covilha_api.py`)
-- [x] Implementar `cp_gtfs.filter_beira_baixa` + `list_covilha_departures`/`get_trip_detail`, testado com o feed real (15 comboios/dia servem a Covilhã)
-- [x] Filtrar os comboios da CP por calendário real (`cp_gtfs.get_active_service_ids`) — já não mostra comboios que não circulam nesse dia
-- [x] `explorer.py` — CLI que agrega as 3 fontes, filtra por hoje, e mostra detalhe por seleção
-- [x] Implementar `covilha_pdf_schedules.parse_schedule_pdf` (texto real + OCR) — 16 de 16 linhas dão dados válidos, incluindo `SERRA.pdf` (layout dedicado, ver secção acima)
-- [ ] Substituir a lista curada à mão em `intercity_scraper.KNOWN_DEPARTURES` por dados reais (decidir com a equipa: scraping da Rede Expressos/FlixBus vs. manter manual)
-- [ ] Implementar `import_to_database` (combinar schema com o Diogo)
-- [ ] Popular o `Graph` em `routing_engine.py` a partir dos dados reais (urbano + CP + interurbano)
-- [ ] Gerar múltiplas opções de rota (não só a mais rápida) para os 3 critérios de ordenação
-- [ ] Expor `find_routes` ao backend (endpoint interno, fila, ou script chamado via subprocess — a decidir com o Diogo)
+- [x] Implementar `download_gtfs_feed` (genérico) e o cliente da API da Covilhã Mobilidade (`covilha_api.py`) — corrigido o 403 (User-Agent)
+- [x] Feed da CP filtrado por calendário real + `explorer.py`
+- [x] `covilha_pdf_schedules.parse_schedule_pdf` (texto real + OCR) — 16 de 16 linhas dão dados (a linha 11 falhava em silêncio, corrigido) + cache em `schedules.json`
+- [x] Interurbano: decidido manter curado à mão; entra no motor
+- [x] `import_to_database` — grava as tabelas GTFS em SQLite (`data/transport.db`); falta trocar por PostgreSQL quando o Diogo fechar o schema
+- [x] Rede normalizada (urbano + CP + interurbano) e motor RAPTOR com transbordos a pé, horas reais e `departure_time`
+- [x] 3 opções (mais rápida / mais barata / chegada mais cedo) e preço estimado
+- [x] Serviço HTTP `src/server.py` para o backend
+- [x] Testes automáticos (`python -m pytest tests`)
+- [ ] **Ligar o `rotasController.ts` do Diogo ao serviço** (snippet acima) — mudança na branch dele
+- [ ] Validar preços com as tabelas oficiais (Covilhã Mobilidade e CP) e o calendário escolar do ano
+- [ ] Conferir visualmente os horários OCR de cada linha contra os PDFs; substituir a interpolação por horas reais se a Covilhã Mobilidade publicar GTFS
+- [ ] Horas reais da Rede Expressos (e calendário dos FlixBus, se não forem diários)
+- [ ] Se o âmbito crescer além da Covilhã: reavaliar OpenTripPlanner

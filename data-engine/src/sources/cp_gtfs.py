@@ -188,6 +188,47 @@ def load_regional_trains(
     return list_covilha_departures(tables, on_date), tables
 
 
+def load_cached_feed() -> dict[str, pd.DataFrame]:
+    """Tabelas completas do feed da CP (descarrega se ainda não houver cópia)."""
+    zip_path = CACHED_ZIP_PATH if CACHED_ZIP_PATH.exists() else download_cp_feed()
+    return load_cp_feed(zip_path)
+
+
+def add_train_trips(network, tables: dict[str, pd.DataFrame], on_date: date, shift: int = 0) -> None:
+    """Acrescenta à rede os comboios que passam pela Covilhã e circulam em
+    `on_date`, com o itinerário completo (todas as paragens da viagem)."""
+    from network import TRAIN, NetStop, Trip, parse_hhmm
+
+    stops = tables["stops"].set_index("stop_id")
+    covilha_ids = set(stops[stops["stop_name"].str.contains("Covilh", case=False, na=False)].index)
+    stop_times = tables["stop_times"]
+    trip_ids = set(stop_times.loc[stop_times["stop_id"].isin(covilha_ids), "trip_id"])
+
+    trips = tables["trips"]
+    trips = trips[trips["trip_id"].isin(trip_ids) & trips["service_id"].isin(get_active_service_ids(tables, on_date))]
+    short_name_by_route = tables["routes"].set_index("route_id")["route_short_name"].to_dict()
+    route_by_trip = dict(zip(trips["trip_id"], trips["route_id"]))
+    stop_info = stops[["stop_name", "stop_lat", "stop_lon"]].to_dict("index")
+    times_by_trip = stop_times[stop_times["trip_id"].isin(route_by_trip)].sort_values(["trip_id", "stop_sequence"])
+
+    for trip_id, group in times_by_trip.groupby("trip_id"):
+        stop_ids = list(group["stop_id"])
+        for stop_id in stop_ids:
+            info = stop_info[stop_id]
+            network.add_stop(NetStop(f"cp:{stop_id}", info["stop_name"], float(info["stop_lat"]), float(info["stop_lon"])))
+        network.trips.append(
+            Trip(
+                id=f"cp:{trip_id}:{on_date.isoformat()}",
+                kind=TRAIN,
+                line=str(short_name_by_route[route_by_trip[trip_id]]),
+                operator="CP",
+                stop_ids=[f"cp:{s}" for s in stop_ids],
+                arrivals=[parse_hhmm(t) + shift for t in group["arrival_time"]],
+                departures=[parse_hhmm(t) + shift for t in group["departure_time"]],
+            )
+        )
+
+
 if __name__ == "__main__":
     today = date.today()
     departures, tables = load_regional_trains(on_date=today)

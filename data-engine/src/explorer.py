@@ -14,7 +14,7 @@ from datetime import date
 
 from sources import covilha_api, cp_gtfs
 from sources.covilha_pdf_schedules import PDF_DIR, PdfRequiresOCR, download_schedule_pdf, parse_schedule_pdf
-from sources.intercity_scraper import load_intercity_routes
+from sources.intercity_scraper import TERMINALS, load_intercity_routes
 
 CATEGORIES = ["Rede urbana (Covilhã Mobilidade)", "Comboios regionais (CP)", "Autocarros interurbanos"]
 
@@ -83,10 +83,11 @@ def show_regional_train_detail(departure: dict, tables: dict) -> None:
 
 
 def show_intercity_detail(departure) -> None:
-    print(f"\n== {departure.operator}: {departure.origin} -> {departure.destination} ==")
-    print(f"Partida: {departure.departure_time}")
-    print(f"Chegada: {departure.arrival_time}")
-    print(f"Preço estimado: {departure.price_euros if departure.price_euros is not None else 'não disponível'} EUR")
+    print(f"\n== {departure.operator}: {TERMINALS[departure.origin][0]} -> {TERMINALS[departure.destination][0]} ==")
+    print(f"Partida: {departure.departure_time or 'sem hora exata (' + departure.note + ')'}")
+    print(f"Duração: {departure.duration_minutes // 60}h{departure.duration_minutes % 60:02d}")
+    if departure.approximate:
+        print("Horário indicativo — não entra no cálculo de rotas.")
     print("(dados curados à mão — ver src/sources/intercity_scraper.py)")
 
 
@@ -129,7 +130,7 @@ def main() -> None:
             elif category_index == 1:
                 print(f"  {i:>2}. {item['time']}  {item['route_short_name']:>3}  {item['direction']:8} -> {item['headsign']}")
             else:
-                print(f"  {i:>2}. [{item.operator}] {item.origin} -> {item.destination} ({item.departure_time})")
+                print(f"  {i:>2}. [{item.operator}] {TERMINALS[item.origin][0]} -> {TERMINALS[item.destination][0]} ({item.departure_time or item.note})")
 
         item_index = choose("Escolhe um item para ver os detalhes: ", len(items))
         if item_index is None:

@@ -80,7 +80,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # para achar covilha_api.py quando importado como sources.covilha_pdf_schedules
 
-from covilha_api import get_schedule_pdfs
+from covilha_api import HEADERS, get_schedule_pdfs
 
 PDF_DIR = Path(__file__).parent.parent.parent / "data" / "covilha" / "pdfs"
 TESSDATA_DIR = Path(__file__).parent.parent.parent / "data" / "tessdata"
@@ -129,7 +129,7 @@ def download_schedule_pdf(url: str, line_name_short: str) -> Path:
     """Descarrega o PDF de horário de uma linha para data/covilha/pdfs/."""
     PDF_DIR.mkdir(parents=True, exist_ok=True)
     destination = PDF_DIR / f"{line_name_short}.pdf"
-    response = requests.get(url, timeout=REQUEST_TIMEOUT)
+    response = requests.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
     response.raise_for_status()
     destination.write_bytes(response.content)
     return destination
@@ -538,7 +538,12 @@ def parse_schedule_pdf(pdf_path: Path) -> list[LineSchedule]:
         with pdfplumber.open(pdf_path) as pdf:
             words = pdf.pages[0].extract_words(use_text_flow=False, keep_blank_chars=False)
         try:
-            return _build_schedules_from_words(pdf_path, words, ROW_Y_TOLERANCE, COLUMN_MATCH_TOLERANCE, source="texto")
+            schedules = _build_schedules_from_words(pdf_path, words, ROW_Y_TOLERANCE, COLUMN_MATCH_TOLERANCE, source="texto")
+            # 11.pdf: o título ("IDA E VOLTA | DIAS ÚTEIS") é texto real e engana
+            # o detetor de cabeçalhos, que devolve blocos sem paragens — nesse
+            # caso a tabela é uma imagem e é preciso OCR.
+            if any(s.stops and s.day_type_headers for s in schedules):
+                return [s for s in schedules if s.stops and s.day_type_headers]
         except ValueError:
             # Algumas linhas têm texto real só na decoração (logo/título/rodapé)
             # e a tabela em si é uma imagem à parte (confirmado em 11.pdf,
@@ -548,6 +553,41 @@ def parse_schedule_pdf(pdf_path: Path) -> list[LineSchedule]:
 
     words = _extract_words_via_ocr(pdf_path)
     return _build_schedules_from_words(pdf_path, words, ROW_Y_TOLERANCE_OCR, COLUMN_MATCH_TOLERANCE_OCR, source="ocr")
+
+
+SCHEDULES_CACHE = PDF_DIR.parent / "schedules.json"
+
+
+def load_all_schedules(force_refresh: bool = False) -> dict[str, list[LineSchedule]]:
+    """Horários de todas as linhas, {nameShort: [LineSchedule, ...]}.
+
+    O OCR demora ~15 s por PDF, por isso o resultado fica em cache em
+    data/covilha/schedules.json. Linhas cujo PDF não se consegue ler ficam
+    com lista vazia (e são ignoradas pelo motor de rotas).
+    """
+    import json
+    from dataclasses import asdict
+
+    if SCHEDULES_CACHE.exists() and not force_refresh:
+        raw = json.loads(SCHEDULES_CACHE.read_text(encoding="utf-8"))
+        return {line: [LineSchedule(**item) for item in items] for line, items in raw.items()}
+
+    result: dict[str, list[LineSchedule]] = {}
+    for schedule in get_schedule_pdfs():
+        line = schedule["nameShort"]
+        path = PDF_DIR / f"{line}.pdf"
+        if not path.exists():
+            path = download_schedule_pdf(schedule["fileName"], line)
+        try:
+            result[line] = parse_schedule_pdf(path)
+        except (ValueError, PdfRequiresOCR):
+            result[line] = []
+
+    SCHEDULES_CACHE.write_text(
+        json.dumps({k: [asdict(s) for s in v] for k, v in result.items()}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return result
 
 
 if __name__ == "__main__":

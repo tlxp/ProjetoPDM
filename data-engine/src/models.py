@@ -32,6 +32,9 @@ class RouteLeg:
     arrival_time: str
     path: list[Coordinates] = field(default_factory=list)
     line: str | None = None
+    # Só usados internamente (preço) — não fazem parte do contrato com o backend.
+    operator: str | None = None
+    distance_km: float = 0.0
 
     def to_dict(self) -> dict:
         return {
