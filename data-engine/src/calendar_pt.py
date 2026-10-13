@@ -45,9 +45,30 @@ def national_holidays(year: int) -> set[date]:
     }
 
 
+# Feriado municipal da Covilhã: 20 de outubro (segundo a Wikipédia; não confirmado
+# no site da Câmara). Assume-se que os autocarros fazem o horário de feriado.
+MUNICIPAL_HOLIDAY = (10, 20)
+
+# Anos letivos oficiais (Continente) — Despacho n.º 10430/2026 segundo a imprensa;
+# conferir no Diário da República. Interrupções: Natal, Carnaval e Páscoa. O fim das
+# aulas varia por ano de escolaridade (4, 11 e 30 de junho) — usa-se o do meio.
+SCHOOL_YEARS = [
+    {
+        "start": date(2026, 9, 14),
+        "end": date(2027, 6, 11),
+        "breaks": [
+            (date(2026, 12, 16), date(2027, 1, 1)),
+            (date(2027, 2, 8), date(2027, 2, 10)),
+            (date(2027, 3, 22), date(2027, 4, 2)),
+        ],
+    },
+]
+
+
 def day_kind(on_date: date) -> str:
     """"U" (dia útil), "S" (sábado) ou "DF" (domingo/feriado)."""
-    if on_date in national_holidays(on_date.year) or on_date.weekday() == 6:
+    is_holiday = on_date in national_holidays(on_date.year) or (on_date.month, on_date.day) == MUNICIPAL_HOLIDAY
+    if is_holiday or on_date.weekday() == 6:
         return "DF"
     if on_date.weekday() == 5:
         return "S"
@@ -55,9 +76,12 @@ def day_kind(on_date: date) -> str:
 
 
 def is_school_term(on_date: date) -> bool:
-    """Período escolar aproximado: meados de setembro a meados de junho, sem as
-    pausas do Natal, Carnaval e Páscoa. O calendário oficial muda todos os anos
-    (despacho do Ministério da Educação) — isto é só uma aproximação."""
+    """Período escolar. Usa o calendário oficial dos anos em `SCHOOL_YEARS`; para
+    os restantes aproxima: meados de setembro a meados de junho, sem as pausas do
+    Natal, Carnaval e Páscoa (o calendário oficial muda todos os anos)."""
+    for school_year in SCHOOL_YEARS:
+        if school_year["start"] <= on_date <= school_year["end"]:
+            return not any(start <= on_date <= end for start, end in school_year["breaks"])
     year = on_date.year
     if not (date(year, 9, 15) <= on_date or on_date <= date(year, 6, 15)):
         return False

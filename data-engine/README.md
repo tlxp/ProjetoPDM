@@ -87,6 +87,7 @@ src/
     covilha_pdf_schedules.py  download dos PDFs + extração das tabelas (texto real + OCR) + cache
     covilha_timetable.py      horários dos PDFs -> viagens (associa paragens, interpola, filtra o dia)
     cp_gtfs.py                feed GTFS da CP + comboios que passam na Covilhã -> viagens
+    cp_fares.py               tarifário oficial CP (PDF -> cp_fares.json) para o preço dos comboios
     intercity_scraper.py      FlixBus / Rede Expressos curados à mão -> viagens
 tests/                        pytest (rede sintética + testes com dados reais)
 data/                         tudo o que é descarregado/gerado — ignorado pelo git
@@ -104,10 +105,13 @@ Decisão tomada: **motor próprio (RAPTOR)** em vez de OpenTripPlanner — não 
 
 ### Pressupostos e limitações (importante para a demo)
 
-- **Horários urbanos**: os PDFs só têm os "pontos de controlo". As paragens intermédias recebem hora **interpolada** pela distância — o autocarro pode passar uns minutos antes/depois. Colunas com cabeçalho ilegível pelo OCR e pontos fisicamente impossíveis (> 60 km/h) são descartados, por isso algumas viagens perdem-se (linha 12: 15 das 21).
-- **Calendário escolar** (colunas `E`/`FE` dos PDFs) é aproximado (15 set–15 jun, sem Natal/Carnaval/Páscoa) — o oficial muda todos os anos. Feriados nacionais incluídos; o municipal da Covilhã não.
-- **Preços são estimativas não validadas** (`pricing.py`): urbano 1,50 € por viagem (cobrado uma vez, transbordos incluídos); comboio por km (calibrado com ~19,80 € Lisboa–Covilhã IC 2ª classe); autocarro interurbano 0,05 €/km. Confirmar nas tabelas oficiais antes de mostrar como valores reais.
-- **Interurbano**: só as partidas FlixBus com hora exata entram no motor. A Rede Expressos só tem frequência indicativa (~3 h) — fica fora até haver horas reais. Coordenadas dos terminais aproximadas.
+- **Horários urbanos**: os PDFs só têm os "pontos de controlo". As paragens intermédias recebem hora **interpolada** pela distância — o autocarro pode passar uns minutos antes/depois. Colunas com cabeçalho ilegível pelo OCR e pontos fisicamente impossíveis (> 60 km/h) são descartados, por isso algumas viagens perdem-se (linha 12: 15 das 21). Verificação automática dos ~6 400 horários lidos: nenhum fora de ordem dentro da mesma viagem e nenhuma coluna vazia (leituras impossíveis, como `23:93`, são descartadas). Conferi à vista os PDFs 11, 21A e 22 — a linha 11 (Ida e Volta) bate valor a valor; **as restantes 13 linhas não foram conferidas à mão**.
+- **Calendário**: período escolar (colunas `E`/`FE`) do ano letivo 2026/27 com as datas oficiais (Despacho n.º 10430/2026, segundo a imprensa — confirmar no Diário da República); anos anteriores/seguintes usam uma aproximação. Feriados nacionais + feriado municipal da Covilhã (20 de outubro, segundo a Wikipédia; assume-se horário de feriado).
+- **Preços** (`pricing.py`, bilhete simples adulto, sem descontos):
+  - Autocarro urbano: **1,85 €** por viagem (tarifário 2026 da Covilhã Mobilidade, bilhete de bordo). Serra Shuttle na subida à serra: 6,20 € (metade do ida e volta de 12,40 €, aproximação).
+  - Comboio: **tabelas oficiais da CP** (preços de 01/01/2026, Intercidades em 2ª classe e Regional), extraídas dos PDFs para `src/sources/cp_fares.json` — ex: Lisboa Oriente–Covilhã 19,80 € (IC) / 18,95 € (Regional). Regenerar com `python src/sources/cp_fares.py`.
+  - FlixBus/Rede Expressos: **sem tarifário público** — estimativa 0,05 €/km (Covilhã–Porto ≈ 12 €). A imprensa fala em bilhetes FlixBus desde 4,99 €; o preço real varia com a antecedência.
+- **Interurbano**: só as partidas FlixBus com hora exata (10:55 e 20:50 da Covilhã; 06:20 Campanhã, 15:30 Aeroporto — dos anúncios de lançamento da linha) entram no motor. A página da FlixBus mostra outras horas (7:25–18:10), por isso conferir na app. A Rede Expressos fica fora: só há frequência (~3 h, 3h25) e horas soltas em agregadores (Omio: Sete Rios 17:30 e 23:30), sem fonte oficial — o site bloqueia pedidos automáticos. Coordenadas dos terminais aproximadas.
 - **Cobertura**: só a Covilhã e as paragens dos comboios que a servem (Lisboa, Guarda, Castelo Branco…). Fora disso (ex: centro da Guarda) devolve lista vazia.
 - A API da Covilhã Mobilidade é pública mas **não oficial** e dá 403 ao User-Agent por omissão do `requests` — `covilha_api.HEADERS` resolve; pode mudar sem aviso.
 
@@ -168,15 +172,16 @@ Nota: mesmo nos PDFs bem-sucedidos, o parser só encontra os "pontos de controlo
 - [x] Escolher a cidade piloto e mapear as fontes de dados (Covilhã — ver secção acima)
 - [x] Implementar `download_gtfs_feed` (genérico) e o cliente da API da Covilhã Mobilidade (`covilha_api.py`) — corrigido o 403 (User-Agent)
 - [x] Feed da CP filtrado por calendário real + `explorer.py`
-- [x] `covilha_pdf_schedules.parse_schedule_pdf` (texto real + OCR) — 16 de 16 linhas dão dados (a linha 11 falhava em silêncio, corrigido) + cache em `schedules.json`
+- [x] `covilha_pdf_schedules.parse_schedule_pdf` (texto real + OCR) — 16 de 16 linhas dão dados + cache em `schedules.json`. Corrigido: linha 11 (título enganava o parser) e tabelas de 1 só viagem (Ida das linhas 21A, 24 e 25)
 - [x] Interurbano: decidido manter curado à mão; entra no motor
-- [x] `import_to_database` — grava as tabelas GTFS em SQLite (`data/transport.db`); falta trocar por PostgreSQL quando o Diogo fechar o schema
+- [x] `import_to_database` — grava as tabelas GTFS em SQLite (`data/transport.db`)
 - [x] Rede normalizada (urbano + CP + interurbano) e motor RAPTOR com transbordos a pé, horas reais e `departure_time`
 - [x] 3 opções (mais rápida / mais barata / chegada mais cedo) e preço estimado
+- [x] Preços validados com os tarifários oficiais 2026 (CP e Covilhã Mobilidade); calendário escolar 2026/27 e feriado municipal
 - [x] Serviço HTTP `src/server.py` para o backend
 - [x] Testes automáticos (`python -m pytest tests`)
 - [ ] **Ligar o `rotasController.ts` do Diogo ao serviço** (snippet acima) — mudança na branch dele
-- [ ] Validar preços com as tabelas oficiais (Covilhã Mobilidade e CP) e o calendário escolar do ano
-- [ ] Conferir visualmente os horários OCR de cada linha contra os PDFs; substituir a interpolação por horas reais se a Covilhã Mobilidade publicar GTFS
-- [ ] Horas reais da Rede Expressos (e calendário dos FlixBus, se não forem diários)
+- [ ] **Schema PostgreSQL/PostGIS** — a decidir com o Diogo; hoje o `import_to_database` grava SQLite
+- [ ] Horas reais da Rede Expressos e confirmação dos horários FlixBus (precisam de fonte oficial ou de um browser real)
+- [ ] Substituir a interpolação das paragens intermédias por horas reais se a Covilhã Mobilidade publicar GTFS
 - [ ] Se o âmbito crescer além da Covilhã: reavaliar OpenTripPlanner

@@ -29,6 +29,21 @@ def test_school_term():
     assert not is_school_term(date(2026, 4, 1))  # pausa da Páscoa
 
 
+def test_municipal_holiday_counts_as_sunday_schedule():
+    assert day_kind(date(2026, 10, 20)) == "DF"  # terça
+
+
+def test_official_school_year_2026_27():
+    assert not is_school_term(date(2026, 9, 10))
+    assert is_school_term(date(2026, 9, 15))
+    assert not is_school_term(date(2026, 12, 18))
+    assert is_school_term(date(2027, 1, 5))
+    assert not is_school_term(date(2027, 2, 9))  # Carnaval
+    assert not is_school_term(date(2027, 3, 30))  # Páscoa
+    assert is_school_term(date(2027, 4, 6))
+    assert not is_school_term(date(2027, 6, 20))
+
+
 def test_column_runs_on():
     wednesday, saturday, sunday = date(2026, 10, 14), date(2026, 10, 17), date(2026, 10, 18)
     assert column_runs_on("A-U", wednesday)

@@ -25,6 +25,12 @@ horários das poucas ligações relevantes ficam curados à mão em
 `KNOWN_DEPARTURES`, e entram no motor de rotas via `add_intercity_trips`.
 Atualizar à mão de vez em quando, a partir dos sites dos operadores.
 
+Notas de pesquisa (2026-10-13): FlixBus lançou a linha com 4 partidas/dia (10:55 e
+20:50 da Covilhã; 06:20 Campanhã e 15:30 Aeroporto, via Campanhã 15:55), mas a página
+genérica da FlixBus indica 4 viagens entre 07:25 e 18:10 — por confirmar na app.
+Rede Expressos: ~3h25 e ~a cada 3h (Rome2Rio), 6-20 EUR; o Omio mostra Sete Rios 17:30
+e 23:30 mas sem data — não chega para um horário.
+
 Só as partidas com hora exata (`approximate=False`) entram no motor — a Rede
 Expressos só tem frequência indicativa ("~a cada 3h"), e inventar horas
 daria rotas falsas. Para as ativar basta preencher horas reais.

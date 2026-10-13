@@ -100,8 +100,8 @@ ROW_Y_TOLERANCE = 2.0
 COLUMN_MATCH_TOLERANCE = 20.0
 ROW_Y_TOLERANCE_OCR = 5.0
 COLUMN_MATCH_TOLERANCE_OCR = 28.0
-MIN_TOKENS_FOR_DATA_ROW = 2  # há linhas com só 2 viagens/dia (ex: 22, 24) — não pode ser mais alto
-MIN_TOKENS_FOR_HEADER_ROW = 2
+MIN_TOKENS_FOR_DATA_ROW = 1  # há linhas com só 1 viagem/dia (ex: 21A, 24, 25 — Ida); ver _is_data_row
+MIN_TOKENS_FOR_HEADER_ROW = 1
 
 TIME_OR_DASH = re.compile(r"^▼?\d{1,2}:\d{2}(:\d{2})?$|^-$")
 CALENDAR_CODE = re.compile(r"^(E|FE|A|U|S|DF|D)$")
@@ -263,7 +263,13 @@ def _group_words_into_rows(words: list[dict], y_tolerance: float) -> list[list[d
 
 def _clean_time(text: str) -> str | None:
     text = text.lstrip("▼")
-    return None if text == "-" else text
+    if text == "-":
+        return None
+    # leitura de OCR impossível (ex: "23:93") vale tanto como célula vazia
+    match = re.fullmatch(r"(\d{1,2}):(\d{2})", text)
+    if match and (int(match.group(1)) > 23 or int(match.group(2)) > 59):
+        return None
+    return text
 
 
 DIRECTION_KEYWORDS = ["IDA E VOLTA", "IDA", "VOLTA", "OUTBOUND", "INBOUND"]
@@ -311,6 +317,15 @@ def _pair_header_cells(
     return column_x, headers
 
 
+def _is_data_row(tokens: list[str]) -> bool:
+    """Linha de corpo de tabela: pelo menos 1 hora, ou pelo menos 2 células
+    hora/traço. Um traço sozinho não chega — as legendas do rodapé ("A-U -
+    Anual - Dias Úteis") têm traços soltos."""
+    times = sum(1 for t in tokens if t != "-" and TIME_OR_DASH.match(t))
+    cells = sum(1 for t in tokens if TIME_OR_DASH.match(t))
+    return times >= MIN_TOKENS_FOR_DATA_ROW or cells >= 2
+
+
 def _find_header_blocks(
     rows: list[list[dict]], column_tolerance: float
 ) -> list[tuple[int, int, list[float], list[str], str]]:
@@ -329,7 +344,7 @@ def _find_header_blocks(
 
     while i < len(rows):
         tokens = [w["text"] for w in rows[i]]
-        data_like = sum(1 for t in tokens if TIME_OR_DASH.match(t))
+        data_like = 1 if _is_data_row(tokens) else 0
         code_like = sum(1 for t in tokens if CALENDAR_CODE.match(t))
 
         if data_like >= MIN_TOKENS_FOR_DATA_ROW and len(header_rows) >= 2:
@@ -345,8 +360,7 @@ def _find_header_blocks(
                 body_start = i
                 body_end = i
                 while body_end < len(rows):
-                    row_data_like = sum(1 for w in rows[body_end] if TIME_OR_DASH.match(w["text"]))
-                    if row_data_like < MIN_TOKENS_FOR_DATA_ROW:
+                    if not _is_data_row([w["text"] for w in rows[body_end]]):
                         break
                     body_end += 1
 
@@ -382,7 +396,12 @@ def _extract_stop_row(row: list[dict], column_x: list[float], column_tolerance: 
     for word in data_words:
         nearest = min(range(len(column_x)), key=lambda i: abs(column_x[i] - word["x0"]))
         if abs(column_x[nearest] - word["x0"]) <= column_tolerance:
-            row_times[nearest] = _clean_time(word["text"])
+            value = _clean_time(word["text"])
+            # o traço decorativo à direita da última coluna (11.pdf, 21.pdf...)
+            # cai na mesma coluna que a última hora e não a pode apagar
+            if value is None and row_times[nearest] is not None:
+                continue
+            row_times[nearest] = value
     return stop_name, row_times
 
 
