@@ -10,7 +10,7 @@ Uso:
 import argparse
 import sys
 
-from sources import covilha_api, cp_gtfs
+from sources import covilha_api, cp_gtfs, cp_pdfs
 from sources.covilha_pdf_schedules import download_all_schedule_pdfs, load_all_schedules
 
 
@@ -37,6 +37,8 @@ def main() -> None:
     if args.refresh or not cp_gtfs.CACHED_ZIP_PATH.exists():
         cp_gtfs.download_cp_feed()
     print(f"Feed GTFS da CP: {cp_gtfs.CACHED_ZIP_PATH}")
+
+    print(f"PDFs de horário da CP (Beira Baixa/Alta): {len(cp_pdfs.download_covilha_pdfs())}")
 
     print("A extrair horários dos PDFs (OCR, pode demorar uns minutos)...")
     schedules = load_all_schedules(force_refresh=args.refresh)

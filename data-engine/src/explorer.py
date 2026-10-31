@@ -14,7 +14,7 @@ from datetime import date
 
 from sources import covilha_api, cp_gtfs
 from sources.covilha_pdf_schedules import PDF_DIR, PdfRequiresOCR, download_schedule_pdf, parse_schedule_pdf
-from sources.intercity_scraper import TERMINALS, load_intercity_routes
+from sources.intercity_scraper import load_intercity_routes
 
 CATEGORIES = ["Rede urbana (Covilhã Mobilidade)", "Comboios regionais (CP)", "Autocarros interurbanos"]
 
@@ -30,8 +30,8 @@ def load_regional_trains(on_date: date) -> tuple[list[dict], dict]:
     return cp_gtfs.load_regional_trains(on_date=on_date)
 
 
-def load_intercity() -> list:
-    return load_intercity_routes()
+def load_intercity(on_date: date | None = None) -> list:
+    return load_intercity_routes(on_date)
 
 
 def show_urban_line_detail(route: covilha_api.CovilhaRoute) -> None:
@@ -83,12 +83,11 @@ def show_regional_train_detail(departure: dict, tables: dict) -> None:
 
 
 def show_intercity_detail(departure) -> None:
-    print(f"\n== {departure.operator}: {TERMINALS[departure.origin][0]} -> {TERMINALS[departure.destination][0]} ==")
-    print(f"Partida: {departure.departure_time or 'sem hora exata (' + departure.note + ')'}")
+    print(f"
+== {departure.operator}: {departure.origin} -> {departure.destination} ==")
+    print(f"Partida: {departure.departure_time}  Chegada: {departure.arrival_time}")
     print(f"Duração: {departure.duration_minutes // 60}h{departure.duration_minutes % 60:02d}")
-    if departure.approximate:
-        print("Horário indicativo — não entra no cálculo de rotas.")
-    print("(dados curados à mão — ver src/sources/intercity_scraper.py)")
+    print("(horários por tipo de dia — ver data/horarios/rede_expressos_covilha.json)")
 
 
 def choose(prompt: str, count: int) -> int | None:
@@ -108,7 +107,7 @@ def main() -> None:
     print("A carregar dados (rede urbana + CP)...")
     urban_lines = load_urban_lines()
     regional_departures, cp_tables = load_regional_trains(today)
-    intercity_departures = load_intercity()
+    intercity_departures = load_intercity(today)
 
     lists = [urban_lines, regional_departures, intercity_departures]
 
@@ -130,7 +129,7 @@ def main() -> None:
             elif category_index == 1:
                 print(f"  {i:>2}. {item['time']}  {item['route_short_name']:>3}  {item['direction']:8} -> {item['headsign']}")
             else:
-                print(f"  {i:>2}. [{item.operator}] {TERMINALS[item.origin][0]} -> {TERMINALS[item.destination][0]} ({item.departure_time or item.note})")
+                print(f"  {i:>2}. [{item.operator}] {item.origin} -> {item.destination} ({item.departure_time})")
 
         item_index = choose("Escolhe um item para ver os detalhes: ", len(items))
         if item_index is None:

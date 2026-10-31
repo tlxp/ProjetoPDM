@@ -10,3 +10,5 @@ data/covilha/pdfs/*.pdf
 data/tessdata/*.traineddata
 data/transport.db
 .pytest_cache/
+data/cp/pdfs/*.pdf
+data/cp/png/

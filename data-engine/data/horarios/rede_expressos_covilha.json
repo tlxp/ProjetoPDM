@@ -1,0 +1,4254 @@
+{
+ "operador": "Rede Expressos",
+ "fonte": "rede-expressos.pt, consultado a 2026-10-30",
+ "notas": [
+  "Fonte: site rede-expressos.pt (pesquisa Nacional, 1 adulto), consultado a 30/10/2026.",
+  "Destino: Covilhã. Origens: as 296 paragens nacionais do site (exceto a própria Covilhã e os atalhos \"Lisboa/Porto (todas as estações)\").",
+  "Horários por tipo de dia (segunda a quinta, sexta, sábado, domingo): valem para todos os dias da semana desse tipo.",
+  "A folha \"Horários diretos\" só tem viagens diretas (sem ligação). As viagens com ligação aparecem apenas em resumo na folha \"Só com ligação\".",
+  "Reforços: o site não os identifica. Foram removidas 17 viagens repetidas (mesma partida e chegada no mesmo dia), que são autocarros extra na mesma hora.",
+  "A coluna \"Nº de dias\" diz em quantos dos 4 dias consultados a mesma viagem aparece. Viagens que aparecem nos 4 dias são o horário base; as que aparecem em 1 ou 2 dias são serviços de dia específico ou possíveis reforços.",
+  "Sexta e domingo têm muito mais viagens que dias úteis e sábado (ex.: Guarda 22 na dias úteis, 41 na sexta). Muitas das extra podem ser reforços de dias de maior procura.",
+  "Chegadas depois da meia-noite (ex.: 00:05) são do dia seguinte.",
+  "Os horários podem mudar; confirmar sempre na Rede Expressos antes de viajar."
+ ],
+ "destino": "Covilhã",
+ "dias": {
+  "dias_uteis": "segunda a quinta-feira",
+  "sexta": "sexta-feira",
+  "sabado": "sábado",
+  "domingo": "domingo"
+ },
+ "viagens_diretas_por_origem": {
+  "Abrantes": [
+   {
+    "partida": "13:35",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:05",
+    "chegada": "17:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:15",
+    "chegada": "18:00",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "19:15",
+    "chegada": "21:00",
+    "dias": [
+     "domingo"
+    ]
+   }
+  ],
+  "Albergaria-a-Velha": [
+   {
+    "partida": "08:55",
+    "chegada": "11:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:55",
+    "chegada": "13:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:10",
+    "chegada": "17:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:55",
+    "chegada": "19:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:20",
+    "chegada": "19:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:20",
+    "chegada": "20:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:10",
+    "chegada": "21:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:20",
+    "chegada": "21:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:10",
+    "chegada": "22:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:10",
+    "chegada": "23:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:10",
+    "chegada": "00:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Albufeira": [
+   {
+    "partida": "09:15",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:00",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Aveiro": [
+   {
+    "partida": "13:00",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:00",
+    "chegada": "16:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:15",
+    "chegada": "18:45",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:00",
+    "chegada": "19:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:00",
+    "chegada": "20:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:30",
+    "chegada": "21:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:00",
+    "chegada": "21:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:05",
+    "chegada": "23:20",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Beja": [
+   {
+    "partida": "11:15",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:00",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Belmonte (Ginjal)": [
+   {
+    "partida": "07:20",
+    "chegada": "07:45",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:20",
+    "chegada": "13:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:50",
+    "chegada": "18:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:35",
+    "chegada": "21:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   }
+  ],
+  "Braga": [
+   {
+    "partida": "07:30",
+    "chegada": "12:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "09:00",
+    "chegada": "13:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:00",
+    "chegada": "14:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:00",
+    "chegada": "16:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:15",
+    "chegada": "17:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:00",
+    "chegada": "19:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:30",
+    "chegada": "19:20",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:30",
+    "chegada": "21:00",
+    "dias": [
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:00",
+    "chegada": "21:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:15",
+    "chegada": "23:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:30",
+    "chegada": "23:20",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Castelo Branco": [
+   {
+    "partida": "00:30",
+    "chegada": "01:25",
+    "dias": [
+     "sabado"
+    ]
+   },
+   {
+    "partida": "02:05",
+    "chegada": "02:50",
+    "dias": [
+     "sabado"
+    ]
+   },
+   {
+    "partida": "06:30",
+    "chegada": "07:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "07:45",
+    "chegada": "08:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "09:00",
+    "chegada": "09:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:15",
+    "chegada": "11:00",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:30",
+    "chegada": "11:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "11:30",
+    "chegada": "12:15",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "11:40",
+    "chegada": "12:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:05",
+    "chegada": "13:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:30",
+    "chegada": "13:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:15",
+    "chegada": "14:00",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:20",
+    "chegada": "14:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:30",
+    "chegada": "15:25",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "14:35",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:40",
+    "chegada": "16:35",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:45",
+    "chegada": "16:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado"
+    ]
+   },
+   {
+    "partida": "16:05",
+    "chegada": "17:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:15",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:15",
+    "chegada": "17:00",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:30",
+    "chegada": "17:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:45",
+    "chegada": "17:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:00",
+    "chegada": "17:45",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "17:15",
+    "chegada": "18:00",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "17:30",
+    "chegada": "18:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:35",
+    "chegada": "18:20",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:20",
+    "chegada": "19:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:40",
+    "chegada": "19:35",
+    "dias": [
+     "dias_uteis",
+     "sexta"
+    ]
+   },
+   {
+    "partida": "19:00",
+    "chegada": "19:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:30",
+    "chegada": "20:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:05",
+    "chegada": "20:50",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:15",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "20:15",
+    "chegada": "21:00",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:20",
+    "chegada": "21:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:30",
+    "chegada": "21:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:00",
+    "chegada": "21:55",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:35",
+    "chegada": "22:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:30",
+    "chegada": "23:25",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "23:20",
+    "chegada": "00:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   }
+  ],
+  "Castro Verde": [
+   {
+    "partida": "10:15",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:00",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Celorico da Beira": [
+   {
+    "partida": "11:00",
+    "chegada": "12:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:05",
+    "chegada": "20:05",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:45",
+    "chegada": "21:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:25",
+    "chegada": "22:25",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Coimbra": [
+   {
+    "partida": "09:30",
+    "chegada": "12:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:30",
+    "chegada": "16:35",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:30",
+    "chegada": "19:35",
+    "dias": [
+     "dias_uteis",
+     "sexta"
+    ]
+   },
+   {
+    "partida": "18:15",
+    "chegada": "20:50",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:45",
+    "chegada": "21:30",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "19:00",
+    "chegada": "21:55",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:00",
+    "chegada": "22:25",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:45",
+    "chegada": "00:30",
+    "dias": [
+     "domingo"
+    ]
+   }
+  ],
+  "Estremoz": [
+   {
+    "partida": "14:10",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:40",
+    "chegada": "17:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:10",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Évora": [
+   {
+    "partida": "13:30",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:00",
+    "chegada": "17:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:30",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Faro": [
+   {
+    "partida": "08:15",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:00",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Fratel": [
+   {
+    "partida": "11:30",
+    "chegada": "13:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:30",
+    "chegada": "19:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:00",
+    "chegada": "22:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   }
+  ],
+  "Fundão": [
+   {
+    "partida": "01:05",
+    "chegada": "01:25",
+    "dias": [
+     "sabado"
+    ]
+   },
+   {
+    "partida": "07:05",
+    "chegada": "07:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "08:20",
+    "chegada": "08:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "09:35",
+    "chegada": "09:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "11:05",
+    "chegada": "11:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:15",
+    "chegada": "12:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:40",
+    "chegada": "13:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:05",
+    "chegada": "13:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:15",
+    "chegada": "13:35",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:55",
+    "chegada": "14:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:10",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:15",
+    "chegada": "16:35",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:20",
+    "chegada": "16:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado"
+    ]
+   },
+   {
+    "partida": "16:40",
+    "chegada": "17:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:50",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:05",
+    "chegada": "17:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:05",
+    "chegada": "18:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:55",
+    "chegada": "19:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:15",
+    "chegada": "19:35",
+    "dias": [
+     "dias_uteis",
+     "sexta"
+    ]
+   },
+   {
+    "partida": "19:35",
+    "chegada": "19:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:05",
+    "chegada": "20:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:50",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "21:05",
+    "chegada": "21:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:35",
+    "chegada": "21:55",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:10",
+    "chegada": "22:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "23:05",
+    "chegada": "23:25",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Guarda": [
+   {
+    "partida": "00:55",
+    "chegada": "01:30",
+    "dias": [
+     "sabado"
+    ]
+   },
+   {
+    "partida": "01:45",
+    "chegada": "02:20",
+    "dias": [
+     "sabado"
+    ]
+   },
+   {
+    "partida": "05:30",
+    "chegada": "06:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado"
+    ]
+   },
+   {
+    "partida": "07:00",
+    "chegada": "07:45",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "08:30",
+    "chegada": "09:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:00",
+    "chegada": "10:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:40",
+    "chegada": "11:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "11:00",
+    "chegada": "11:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "11:30",
+    "chegada": "12:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:00",
+    "chegada": "12:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:55",
+    "chegada": "13:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:00",
+    "chegada": "13:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:15",
+    "chegada": "13:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:55",
+    "chegada": "14:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:00",
+    "chegada": "14:35",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:30",
+    "chegada": "15:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:55",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:55",
+    "chegada": "16:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:00",
+    "chegada": "16:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:15",
+    "chegada": "16:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:55",
+    "chegada": "17:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:00",
+    "chegada": "17:35",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:30",
+    "chegada": "18:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:10",
+    "chegada": "18:45",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:45",
+    "chegada": "19:20",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:55",
+    "chegada": "19:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:00",
+    "chegada": "19:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:30",
+    "chegada": "20:05",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:55",
+    "chegada": "20:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:15",
+    "chegada": "20:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:25",
+    "chegada": "21:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:55",
+    "chegada": "21:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:10",
+    "chegada": "21:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:10",
+    "chegada": "21:45",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:15",
+    "chegada": "21:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:50",
+    "chegada": "22:25",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:55",
+    "chegada": "22:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:15",
+    "chegada": "22:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:40",
+    "chegada": "23:15",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:45",
+    "chegada": "23:20",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:55",
+    "chegada": "23:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "23:55",
+    "chegada": "00:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Guimarães": [
+   {
+    "partida": "07:00",
+    "chegada": "11:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:25",
+    "chegada": "14:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:15",
+    "chegada": "16:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:45",
+    "chegada": "18:45",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:55",
+    "chegada": "21:00",
+    "dias": [
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:30",
+    "chegada": "21:45",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:00",
+    "chegada": "23:15",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Lamego": [
+   {
+    "partida": "12:05",
+    "chegada": "14:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:15",
+    "chegada": "16:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:35",
+    "chegada": "21:00",
+    "dias": [
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:00",
+    "chegada": "23:15",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Leiria": [
+   {
+    "partida": "14:45",
+    "chegada": "18:00",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "15:30",
+    "chegada": "19:35",
+    "dias": [
+     "dias_uteis",
+     "sexta"
+    ]
+   },
+   {
+    "partida": "17:15",
+    "chegada": "20:50",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:45",
+    "chegada": "21:00",
+    "dias": [
+     "domingo"
+    ]
+   }
+  ],
+  "Lisboa (Aeroporto)": [
+   {
+    "partida": "11:40",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   }
+  ],
+  "Lisboa (Oriente)": [
+   {
+    "partida": "07:45",
+    "chegada": "11:00",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "11:00",
+    "chegada": "14:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:00",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:30",
+    "chegada": "17:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:15",
+    "chegada": "18:20",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:00",
+    "chegada": "19:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:00",
+    "chegada": "21:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:00",
+    "chegada": "00:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "23:45",
+    "chegada": "02:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Lisboa (Sete Rios)": [
+   {
+    "partida": "08:00",
+    "chegada": "11:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "09:30",
+    "chegada": "13:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:30",
+    "chegada": "14:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:15",
+    "chegada": "16:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado"
+    ]
+   },
+   {
+    "partida": "14:00",
+    "chegada": "17:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:30",
+    "chegada": "17:45",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "14:45",
+    "chegada": "18:20",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:30",
+    "chegada": "19:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:30",
+    "chegada": "19:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:00",
+    "chegada": "20:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:30",
+    "chegada": "21:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:00",
+    "chegada": "21:25",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:00",
+    "chegada": "22:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:00",
+    "chegada": "23:25",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:30",
+    "chegada": "00:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:00",
+    "chegada": "01:25",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "23:30",
+    "chegada": "02:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Mangualde": [
+   {
+    "partida": "10:35",
+    "chegada": "12:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:35",
+    "chegada": "20:05",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:20",
+    "chegada": "21:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   }
+  ],
+  "Portalegre": [
+   {
+    "partida": "15:00",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:30",
+    "chegada": "17:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:00",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Porto (Aeroporto)": [
+   {
+    "partida": "08:05",
+    "chegada": "12:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "11:30",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:00",
+    "chegada": "21:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:05",
+    "chegada": "23:20",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Porto (Campanhã)": [
+   {
+    "partida": "08:00",
+    "chegada": "11:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "08:30",
+    "chegada": "12:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:00",
+    "chegada": "13:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "11:00",
+    "chegada": "13:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:00",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:00",
+    "chegada": "16:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:15",
+    "chegada": "17:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:30",
+    "chegada": "18:45",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:00",
+    "chegada": "19:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:30",
+    "chegada": "19:20",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:30",
+    "chegada": "21:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:00",
+    "chegada": "20:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:15",
+    "chegada": "21:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:00",
+    "chegada": "21:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:15",
+    "chegada": "22:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:00",
+    "chegada": "22:50",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:15",
+    "chegada": "23:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:30",
+    "chegada": "23:20",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:15",
+    "chegada": "00:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:30",
+    "chegada": "01:30",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Proença-a-Nova": [
+   {
+    "partida": "11:00",
+    "chegada": "12:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:00",
+    "chegada": "16:35",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:00",
+    "chegada": "19:35",
+    "dias": [
+     "dias_uteis",
+     "sexta"
+    ]
+   }
+  ],
+  "Quarteira": [
+   {
+    "partida": "08:40",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:25",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Sabugal": [
+   {
+    "partida": "09:15",
+    "chegada": "10:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:30",
+    "chegada": "14:15",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "17:00",
+    "chegada": "17:45",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:00",
+    "chegada": "18:45",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Sertã": [
+   {
+    "partida": "10:40",
+    "chegada": "12:35",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:40",
+    "chegada": "16:35",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:40",
+    "chegada": "19:35",
+    "dias": [
+     "dias_uteis",
+     "sexta"
+    ]
+   },
+   {
+    "partida": "20:10",
+    "chegada": "21:55",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Vila Nova de Famalicão": [
+   {
+    "partida": "07:20",
+    "chegada": "11:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:30",
+    "chegada": "21:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:30",
+    "chegada": "23:20",
+    "dias": [
+     "domingo"
+    ]
+   }
+  ],
+  "Vila Real": [
+   {
+    "partida": "11:30",
+    "chegada": "14:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:30",
+    "chegada": "16:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:00",
+    "chegada": "21:00",
+    "dias": [
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:15",
+    "chegada": "23:15",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ],
+  "Vilamoura": [
+   {
+    "partida": "08:45",
+    "chegada": "17:10",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:30",
+    "chegada": "21:10",
+    "dias": [
+     "sexta"
+    ]
+   }
+  ],
+  "Viseu": [
+   {
+    "partida": "00:00",
+    "chegada": "01:30",
+    "dias": [
+     "sabado"
+    ]
+   },
+   {
+    "partida": "09:45",
+    "chegada": "11:15",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "10:15",
+    "chegada": "12:05",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "12:00",
+    "chegada": "13:40",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "13:00",
+    "chegada": "14:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "14:00",
+    "chegada": "15:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "15:00",
+    "chegada": "16:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "16:00",
+    "chegada": "17:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "17:15",
+    "chegada": "18:45",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:00",
+    "chegada": "19:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "18:15",
+    "chegada": "20:05",
+    "dias": [
+     "domingo"
+    ]
+   },
+   {
+    "partida": "19:30",
+    "chegada": "21:00",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:00",
+    "chegada": "21:55",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "20:00",
+    "chegada": "21:30",
+    "dias": [
+     "sexta"
+    ]
+   },
+   {
+    "partida": "21:00",
+    "chegada": "22:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "21:45",
+    "chegada": "23:15",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "22:00",
+    "chegada": "23:30",
+    "dias": [
+     "dias_uteis",
+     "sexta",
+     "sabado",
+     "domingo"
+    ]
+   },
+   {
+    "partida": "23:00",
+    "chegada": "00:30",
+    "dias": [
+     "sexta",
+     "domingo"
+    ]
+   }
+  ]
+ },
+ "so_com_ligacao": [
+  {
+   "origem": "A do Pinto",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "08:05",
+   "ultima_partida": "14:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Aguiar da Beira",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:05",
+   "ultima_partida": "09:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Alcácer do Sal",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:30",
+   "ultima_partida": "16:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Alcobaça",
+   "viagens_dias_uteis": 5,
+   "primeira_partida": "06:30",
+   "ultima_partida": "16:25",
+   "ligacoes_por_viagem": "1 a 2"
+  },
+  {
+   "origem": "Alcoentre",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "12:25",
+   "ultima_partida": "12:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Alfeizerão",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:15",
+   "ultima_partida": "15:45",
+   "ligacoes_por_viagem": "1 a 2"
+  },
+  {
+   "origem": "Alijó",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:15",
+   "ultima_partida": "15:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Aljezur",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "09:35",
+   "ultima_partida": "14:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Almancil",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "01:45",
+   "ultima_partida": "13:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Almodôvar",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:00",
+   "ultima_partida": "08:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Almograve",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "08:30",
+   "ultima_partida": "08:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Alpalhão",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "10:50",
+   "ultima_partida": "10:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Alqueva",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:45",
+   "ultima_partida": "07:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Altura",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "00:25",
+   "ultima_partida": "13:10",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Alvor",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "13:30",
+   "ultima_partida": "13:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Amarante",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "07:05",
+   "ultima_partida": "16:30",
+   "ligacoes_por_viagem": "1 a 2"
+  },
+  {
+   "origem": "Amareleja",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "05:50",
+   "ultima_partida": "05:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Arcos de Valdevez",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "08:00",
+   "ultima_partida": "14:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Armação de Pêra",
+   "viagens_dias_uteis": 10,
+   "primeira_partida": "06:35",
+   "ultima_partida": "16:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Baleizão",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "08:35",
+   "ultima_partida": "14:35",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Balurcos (Cruzamento)",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:45",
+   "ultima_partida": "08:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Barcelos",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "08:30",
+   "ultima_partida": "13:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Batalha",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "11:15",
+   "ultima_partida": "11:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Benedita",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "06:50",
+   "ultima_partida": "14:20",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Borba",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:15",
+   "ultima_partida": "13:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Bragança",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "08:00",
+   "ultima_partida": "18:00",
+   "ligacoes_por_viagem": "1 a 2"
+  },
+  {
+   "origem": "Cabeceiras de Basto",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:55",
+   "ultima_partida": "08:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Caldas da Rainha",
+   "viagens_dias_uteis": 15,
+   "primeira_partida": "07:30",
+   "ultima_partida": "18:50",
+   "ligacoes_por_viagem": "1 a 2"
+  },
+  {
+   "origem": "Caminha",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "10:20",
+   "ultima_partida": "17:20",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Campo Maior",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "07:45",
+   "ultima_partida": "07:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Caria",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "17:45",
+   "ultima_partida": "17:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Carrapichana",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "19:05",
+   "ultima_partida": "19:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Carrasqueira",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:35",
+   "ultima_partida": "13:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Carrazeda de Ansiães",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:50",
+   "ultima_partida": "14:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Cartaxo",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "09:00",
+   "ultima_partida": "09:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Carvalhal (Comporta)",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:50",
+   "ultima_partida": "14:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Carviçais (Torre de Moncorvo)",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:55",
+   "ultima_partida": "08:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Cascais (Alcabideche)",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "06:45",
+   "ultima_partida": "12:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Castelo Branco (Mogadouro)",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:25",
+   "ultima_partida": "08:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Castro Daire",
+   "viagens_dias_uteis": 5,
+   "primeira_partida": "08:30",
+   "ultima_partida": "15:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Castro Marim",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:10",
+   "ultima_partida": "08:10",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Cercal do Alentejo",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "10:30",
+   "ultima_partida": "10:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Chaves",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "06:00",
+   "ultima_partida": "14:45",
+   "ligacoes_por_viagem": "1 a 2"
+  },
+  {
+   "origem": "Comporta",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:00",
+   "ultima_partida": "15:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Conceição de Tavira",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "06:35",
+   "ultima_partida": "13:20",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Elvas",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "06:45",
+   "ultima_partida": "13:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Esposende",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "11:25",
+   "ultima_partida": "18:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Évora de Alcobaça",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "06:35",
+   "ultima_partida": "14:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Fafe",
+   "viagens_dias_uteis": 5,
+   "primeira_partida": "08:10",
+   "ultima_partida": "17:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Faro (Aeroporto)",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "13:40",
+   "ultima_partida": "13:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Fátima",
+   "viagens_dias_uteis": 5,
+   "primeira_partida": "07:45",
+   "ultima_partida": "17:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Ferreira do Alentejo",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "09:25",
+   "ultima_partida": "15:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Figueira da Foz",
+   "viagens_dias_uteis": 6,
+   "primeira_partida": "06:15",
+   "ultima_partida": "18:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Figueira dos Cavaleiros",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "09:35",
+   "ultima_partida": "15:35",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Figueiró dos Vinhos",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "14:15",
+   "ultima_partida": "19:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Freixo (Cruzamento)",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:45",
+   "ultima_partida": "08:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Gáfete",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "10:45",
+   "ultima_partida": "10:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Gandarela (Celorico de Bastos)",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:55",
+   "ultima_partida": "15:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Gavião",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "15:15",
+   "ultima_partida": "21:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Gouveia",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:05",
+   "ultima_partida": "08:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Grândola",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "08:15",
+   "ultima_partida": "16:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Granja",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "06:00",
+   "ultima_partida": "06:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Izeda",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "08:00",
+   "ultima_partida": "08:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Lagoa",
+   "viagens_dias_uteis": 9,
+   "primeira_partida": "06:20",
+   "ultima_partida": "14:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Lagos",
+   "viagens_dias_uteis": 10,
+   "primeira_partida": "06:15",
+   "ultima_partida": "16:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Loulé",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "05:45",
+   "ultima_partida": "15:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Lourinhã",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:25",
+   "ultima_partida": "12:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Lousada",
+   "viagens_dias_uteis": 5,
+   "primeira_partida": "09:05",
+   "ultima_partida": "17:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Macedo de Cavaleiros",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "08:35",
+   "ultima_partida": "14:35",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Marinha Grande",
+   "viagens_dias_uteis": 9,
+   "primeira_partida": "07:15",
+   "ultima_partida": "16:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Melgaço",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "16:00",
+   "ultima_partida": "16:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Melides",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:30",
+   "ultima_partida": "14:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Mértola",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "09:25",
+   "ultima_partida": "09:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Mimosa",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "14:40",
+   "ultima_partida": "14:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Miranda do Douro",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "06:30",
+   "ultima_partida": "07:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Mirandela",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "09:00",
+   "ultima_partida": "18:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Mogadouro",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:15",
+   "ultima_partida": "08:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Moimenta da Beira",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "17:35",
+   "ultima_partida": "17:35",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Monção",
+   "viagens_dias_uteis": 5,
+   "primeira_partida": "08:15",
+   "ultima_partida": "16:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Mondim de Basto",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:30",
+   "ultima_partida": "15:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Montargil",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "09:20",
+   "ultima_partida": "09:20",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Monte do Trigo",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "08:20",
+   "ultima_partida": "08:20",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Monte Gordo",
+   "viagens_dias_uteis": 10,
+   "primeira_partida": "00:20",
+   "ultima_partida": "15:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Monte Real",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:00",
+   "ultima_partida": "08:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Montemor-o-Novo",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "09:00",
+   "ultima_partida": "18:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Mora",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "09:00",
+   "ultima_partida": "09:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Moura",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:30",
+   "ultima_partida": "07:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Mourão",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "06:15",
+   "ultima_partida": "06:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Nazaré",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "06:50",
+   "ultima_partida": "16:10",
+   "ligacoes_por_viagem": "1 a 2"
+  },
+  {
+   "origem": "Nisa",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "15:45",
+   "ultima_partida": "21:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Odeceixe",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "09:50",
+   "ultima_partida": "14:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Odeleite",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:30",
+   "ultima_partida": "08:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Odemira",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "09:55",
+   "ultima_partida": "09:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Olhão",
+   "viagens_dias_uteis": 10,
+   "primeira_partida": "01:10",
+   "ultima_partida": "16:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Oliveira de Frades",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:20",
+   "ultima_partida": "13:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Oliveira do Hospital",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "18:05",
+   "ultima_partida": "18:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Ourique",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "14:00",
+   "ultima_partida": "14:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Paredes de Coura",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "09:05",
+   "ultima_partida": "17:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Paredes Velhas",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "06:30",
+   "ultima_partida": "06:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Pataias",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:40",
+   "ultima_partida": "09:10",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Pedras Salgadas",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "08:00",
+   "ultima_partida": "13:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Pedrogão Grande",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "14:30",
+   "ultima_partida": "19:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Penafiel",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "10:10",
+   "ultima_partida": "13:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Penedono",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:25",
+   "ultima_partida": "08:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Peniche",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "07:00",
+   "ultima_partida": "15:00",
+   "ligacoes_por_viagem": "1 a 2"
+  },
+  {
+   "origem": "Perdigão",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "15:25",
+   "ultima_partida": "20:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Pernes",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:15",
+   "ultima_partida": "08:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Peva",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "17:55",
+   "ultima_partida": "17:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Pico de Regalados",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:30",
+   "ultima_partida": "08:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Pocinho",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "09:30",
+   "ultima_partida": "14:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Ponte da Barca",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "08:10",
+   "ultima_partida": "14:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Ponte de Lima",
+   "viagens_dias_uteis": 7,
+   "primeira_partida": "06:15",
+   "ultima_partida": "17:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Ponte de Sor",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "09:50",
+   "ultima_partida": "09:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Porches",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "14:05",
+   "ultima_partida": "14:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Portel",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "08:05",
+   "ultima_partida": "15:10",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Portela do Vade",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:20",
+   "ultima_partida": "08:20",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Portimão",
+   "viagens_dias_uteis": 12,
+   "primeira_partida": "06:45",
+   "ultima_partida": "16:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Porto (Maia)",
+   "viagens_dias_uteis": 6,
+   "primeira_partida": "08:40",
+   "ultima_partida": "18:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Porto (Polo Universitário)",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "09:30",
+   "ultima_partida": "11:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Porto Covo",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "09:05",
+   "ultima_partida": "15:35",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Porto de Mós",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "11:25",
+   "ultima_partida": "11:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Póvoa de Varzim",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "11:45",
+   "ultima_partida": "18:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Praia da Areia Branca",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:20",
+   "ultima_partida": "12:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Praia da Rocha",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "13:40",
+   "ultima_partida": "13:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Rabaçal (Cruzamento)",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "10:05",
+   "ultima_partida": "10:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Redondo",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:45",
+   "ultima_partida": "09:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Régua",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "07:45",
+   "ultima_partida": "17:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Reguengos de Monsaraz",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:35",
+   "ultima_partida": "11:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Rio Maior",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:05",
+   "ultima_partida": "14:35",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Rogil",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "14:05",
+   "ultima_partida": "14:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Rosário",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:10",
+   "ultima_partida": "08:10",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Sagres",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:45",
+   "ultima_partida": "08:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Santa Comba Dão",
+   "viagens_dias_uteis": 11,
+   "primeira_partida": "08:10",
+   "ultima_partida": "19:10",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Santa Maria da Feira",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "13:55",
+   "ultima_partida": "13:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Santarém",
+   "viagens_dias_uteis": 6,
+   "primeira_partida": "08:45",
+   "ultima_partida": "19:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Santiago do Cacém",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "07:45",
+   "ultima_partida": "16:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Santo André",
+   "viagens_dias_uteis": 6,
+   "primeira_partida": "06:15",
+   "ultima_partida": "15:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "São Bartolomeu de Messines",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "09:15",
+   "ultima_partida": "11:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "São Luís",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "10:15",
+   "ultima_partida": "10:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "São Manços",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "08:30",
+   "ultima_partida": "08:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "São Martinho do Porto",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "07:10",
+   "ultima_partida": "15:50",
+   "ligacoes_por_viagem": "1 a 2"
+  },
+  {
+   "origem": "São Pedro do Sul",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:00",
+   "ultima_partida": "13:35",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "São Pedro do Sul (Termas)",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:05",
+   "ultima_partida": "13:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "São Teotónio",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "09:40",
+   "ultima_partida": "09:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Sátão",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:25",
+   "ultima_partida": "18:20",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Seia",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:45",
+   "ultima_partida": "18:35",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Seixas",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "10:15",
+   "ultima_partida": "17:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Sendim (Mogadouro)",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:50",
+   "ultima_partida": "07:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Serpa",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "07:30",
+   "ultima_partida": "14:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Setúbal",
+   "viagens_dias_uteis": 9,
+   "primeira_partida": "08:10",
+   "ultima_partida": "18:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Silves",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "08:55",
+   "ultima_partida": "11:10",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Sines",
+   "viagens_dias_uteis": 8,
+   "primeira_partida": "06:00",
+   "ultima_partida": "16:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Sintra",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "12:15",
+   "ultima_partida": "12:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Sobral da Adiça",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "05:25",
+   "ultima_partida": "05:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Tábua",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "17:45",
+   "ultima_partida": "17:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Tabuaço",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "17:00",
+   "ultima_partida": "17:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Tavira",
+   "viagens_dias_uteis": 10,
+   "primeira_partida": "00:45",
+   "ultima_partida": "15:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Terrugem",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:00",
+   "ultima_partida": "08:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Tolosa",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "10:40",
+   "ultima_partida": "10:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Tondela",
+   "viagens_dias_uteis": 10,
+   "primeira_partida": "08:25",
+   "ultima_partida": "19:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Torre de Moncorvo",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "08:30",
+   "ultima_partida": "09:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Torres Novas",
+   "viagens_dias_uteis": 5,
+   "primeira_partida": "11:45",
+   "ultima_partida": "20:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Torres Vedras",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "07:50",
+   "ultima_partida": "13:20",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Trancoso",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "10:20",
+   "ultima_partida": "10:20",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Turquel",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "06:45",
+   "ultima_partida": "14:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Valença",
+   "viagens_dias_uteis": 6,
+   "primeira_partida": "08:35",
+   "ultima_partida": "16:50",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Valpaços",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "07:30",
+   "ultima_partida": "07:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vendinha",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:45",
+   "ultima_partida": "11:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Viana do Castelo",
+   "viagens_dias_uteis": 10,
+   "primeira_partida": "05:30",
+   "ultima_partida": "18:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vidago",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "06:20",
+   "ultima_partida": "15:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vidigueira",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:10",
+   "ultima_partida": "14:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vieira de Leiria",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:10",
+   "ultima_partida": "08:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Boim",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:15",
+   "ultima_partida": "08:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila do Bispo",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:55",
+   "ultima_partida": "08:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Flor",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "06:30",
+   "ultima_partida": "14:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Nova de Cerveira",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "10:05",
+   "ultima_partida": "17:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Nova de Foz Côa",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "09:40",
+   "ultima_partida": "09:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Nova de Milfontes",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "08:45",
+   "ultima_partida": "15:15",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Nova de Paiva",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "18:05",
+   "ultima_partida": "18:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Nova de São Bento",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "07:10",
+   "ultima_partida": "13:55",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Pouca de Aguiar",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "06:40",
+   "ultima_partida": "15:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Praia de Âncora",
+   "viagens_dias_uteis": 3,
+   "primeira_partida": "10:30",
+   "ultima_partida": "17:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Real de Santo António",
+   "viagens_dias_uteis": 10,
+   "primeira_partida": "00:15",
+   "ultima_partida": "15:00",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Verde",
+   "viagens_dias_uteis": 1,
+   "primeira_partida": "08:40",
+   "ultima_partida": "08:40",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Verde de Ficalho",
+   "viagens_dias_uteis": 5,
+   "primeira_partida": "05:15",
+   "ultima_partida": "13:45",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vila Viçosa",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:20",
+   "ultima_partida": "09:05",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vimioso",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "07:30",
+   "ultima_partida": "07:30",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Vouzela",
+   "viagens_dias_uteis": 2,
+   "primeira_partida": "06:10",
+   "ultima_partida": "13:25",
+   "ligacoes_por_viagem": "1"
+  },
+  {
+   "origem": "Zambujeira do Mar",
+   "viagens_dias_uteis": 4,
+   "primeira_partida": "08:10",
+   "ultima_partida": "14:45",
+   "ligacoes_por_viagem": "1"
+  }
+ ],
+ "sem_viagens": [
+  {
+   "paragem": "Alcanena",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Alfândega da Fé",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Alferrarede",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Aljustrel",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Alter do Chão",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Amoreira Cimeira",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Ansiao",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Arraiolos",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Avelar",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Avis",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Bencatel",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Beringel",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Brejo da Zimbreira",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Cabaços",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Cabeço de Vide",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Canas de Senhorim",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Carrapateira",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Carregal do Sal",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Castanheira de Pêra",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Castelo de Vide",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Catraia do Mouronho",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Cernache do Bonjardim",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Cortes (Cruzamento)",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Coruche",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Crato",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Felgueiras",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Ferreira do Zêzere",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Fornos de Algodres",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Freixo de Espada à Cinta",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Fronteira",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Fundada",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Guia",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Lavos",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Loriga",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Mação",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Marinha das Ondas",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Marvão",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Minde",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Mira",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Moita da Serra",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Monte Redondo",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Murça",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Nelas",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Oleiros",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Ourém",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Pampilhosa da Serra",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Pinhanços",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Pombal",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Pontão",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Portagem",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Santo António das Areias",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Santo Tirso",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "São João da Pesqueira",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "São Miguel de Machede",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "São Romão",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Sardoal",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Sendim (Tabuaço)",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Sernancelhe",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Tocha",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Tomar",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Torrozelo",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Vagos",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Vendas de Galizes",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Vila da Ponte",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Vila de Rei",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Vila Nova de Gaia",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Vila Velha de Rodão",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Vimieiro",
+   "situacao": "Sem viagens para a Covilhã em dias úteis (provavelmente só paragem intermédia)"
+  },
+  {
+   "paragem": "Almada (Centro Sul)",
+   "situacao": "Não foi possível selecioná-la como origem no site"
+  },
+  {
+   "paragem": "Arez",
+   "situacao": "Não foi possível selecioná-la como origem no site"
+  }
+ ]
+}

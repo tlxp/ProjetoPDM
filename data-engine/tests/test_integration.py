@@ -49,9 +49,9 @@ def test_covilha_to_lisbon_by_train(router):
     assert 10 < options[0].price_euros < 30
 
 
-def test_covilha_to_porto_by_flixbus(router):
-    options = find_routes(STATION, Coordinates(41.1486, -8.5854), "09:00", router=router)
-    assert any(leg.line == "FlixBus" for o in options for leg in o.legs)
+def test_porto_to_covilha_by_rede_expressos(router):
+    options = find_routes(Coordinates(41.1486, -8.5854), STATION, "09:00", router=router)
+    assert any(leg.line == "Rede Expressos" for o in options for leg in o.legs)
 
 
 def test_urban_trip_inside_covilha(router):

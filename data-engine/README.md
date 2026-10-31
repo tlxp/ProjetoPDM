@@ -88,7 +88,7 @@ src/
     covilha_timetable.py      horários dos PDFs -> viagens (associa paragens, interpola, filtra o dia)
     cp_gtfs.py                feed GTFS da CP + comboios que passam na Covilhã -> viagens
     cp_fares.py               tarifário oficial CP (PDF -> cp_fares.json) para o preço dos comboios
-    intercity_scraper.py      FlixBus / Rede Expressos curados à mão -> viagens
+    intercity_scraper.py      Rede Expressos (data/horarios/*.json, por tipo de dia) -> viagens
 tests/                        pytest (rede sintética + testes com dados reais)
 data/                         tudo o que é descarregado/gerado — ignorado pelo git
 ```
@@ -111,7 +111,7 @@ Decisão tomada: **motor próprio (RAPTOR)** em vez de OpenTripPlanner — não 
   - Autocarro urbano: **1,85 €** por viagem (tarifário 2026 da Covilhã Mobilidade, bilhete de bordo). Serra Shuttle na subida à serra: 6,20 € (metade do ida e volta de 12,40 €, aproximação).
   - Comboio: **tabelas oficiais da CP** (preços de 01/01/2026, Intercidades em 2ª classe e Regional), extraídas dos PDFs para `src/sources/cp_fares.json` — ex: Lisboa Oriente–Covilhã 19,80 € (IC) / 18,95 € (Regional). Regenerar com `python src/sources/cp_fares.py`.
   - FlixBus/Rede Expressos: **sem tarifário público** — estimativa 0,05 €/km (Covilhã–Porto ≈ 12 €). A imprensa fala em bilhetes FlixBus desde 4,99 €; o preço real varia com a antecedência.
-- **Interurbano**: só as partidas FlixBus com hora exata (10:55 e 20:50 da Covilhã; 06:20 Campanhã, 15:30 Aeroporto — dos anúncios de lançamento da linha) entram no motor. A página da FlixBus mostra outras horas (7:25–18:10), por isso conferir na app. A Rede Expressos fica fora: só há frequência (~3 h, 3h25) e horas soltas em agregadores (Omio: Sete Rios 17:30 e 23:30), sem fonte oficial — o site bloqueia pedidos automáticos. Coordenadas dos terminais aproximadas.
+- **Interurbano**: só a Rede Expressos, viagens diretas origem → Covilhã (35 origens, `data/horarios/rede_expressos_covilha.json`), por tipo de dia: segunda a quinta (dados de terça), sexta, sábado, domingo. Feriados usam o tipo de dia da semana. Origens só com ligação não entram (só resumo — `describe_connection_only_origin`). Coordenadas das origens aproximadas. FlixBus não está incluído.
 - **Cobertura**: só a Covilhã e as paragens dos comboios que a servem (Lisboa, Guarda, Castelo Branco…). Fora disso (ex: centro da Guarda) devolve lista vazia.
 - A API da Covilhã Mobilidade é pública mas **não oficial** e dá 403 ao User-Agent por omissão do `requests` — `covilha_api.HEADERS` resolve; pode mudar sem aviso.
 
