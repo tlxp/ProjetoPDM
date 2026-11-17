@@ -71,7 +71,7 @@ e arrancar o motor do Zé, que já está nesta branch (ver `data-engine/README.m
 
 ```
 cd data-engine
-python -m venv venv && venv\Scriptsctivate   # Windows
+python -m venv venv && venv\Scripts\activate   # Windows
 pip install -r requirements.txt
 python src/bootstrap.py          # descarrega os dados (1.ª vez demora, usa OCR)
 python src/server.py --port 8001
