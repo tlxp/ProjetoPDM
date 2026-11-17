@@ -9,8 +9,8 @@ import java.text.Normalizer
 object PlaceCatalog {
     val covilhaCenter = Coordinates(40.2806, -7.5040)
 
-    val busTerminal = Place("Covilhã, Central de Camionagem", "Rede Expressos · FlixBus", Coordinates(40.2808, -7.5039))
-    val trainStation = Place("Covilhã, Estação CP", "Linha da Beira Baixa", Coordinates(40.2759, -7.4932))
+    val busTerminal = Place("Covilhã, Central de Camionagem", "Rede Expressos · FlixBus", Coordinates(40.2737, -7.4982))
+    val trainStation = Place("Covilhã, Estação CP", "Linha da Beira Baixa", Coordinates(40.2775, -7.4961))
 
     val cities = listOf(
         Place("Lisboa", "Sete Rios", Coordinates(38.7418, -9.1685)),
@@ -37,10 +37,15 @@ object PlaceCatalog {
 
     val all: List<Place> = cities + covilhaPlaces
 
+    /** Paragens da Covilhã Mobilidade (preenchido por BusNetwork.init). Entram na pesquisa por texto. */
+    var busStops: List<Place> = emptyList()
+
     fun search(query: String): List<Place> {
         val q = normalize(query)
         if (q.isBlank()) return emptyList()
-        return all.filter { normalize(it.name).contains(q) || normalize(it.subtitle).contains(q) }
+        val known = all.filter { normalize(it.name).contains(q) || normalize(it.subtitle).contains(q) }
+        val stops = busStops.filter { stop -> normalize(stop.name).contains(q) && known.none { it.name == stop.name } }
+        return known + stops.take(8)
     }
 
     /** "Geocoding inverso" mock: o local do catálogo mais próximo (< 400 m) ou as coordenadas. */

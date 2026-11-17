@@ -87,7 +87,16 @@ Se existirem ficheiros em `android/app/src/main/res/drawable/` com os nomes `com
 
 ### Estado e pontos de integração
 
-- **Mapas (Robalo):** `MapPickerScreen` e `RouteSketch` são placeholders. O mapa real entra no mesmo espaço, usando `legs[].path` de cada troço.
+- **Mapas (Robalo):** feito com **MapLibre** + tiles vetoriais do **OpenFreeMap** (grátis, sem chave). Código em `android/app/src/main/java/com/covilhadesloca/map/`, estilo do mapa (fundo branco, estradas pretas) em `app/src/main/assets/map_style.json`.
+  - **Início:** mapa em ecrã inteiro com o conteúdo do início num painel que se arrasta para cima (estilo Uber). "Chegar à Covilhã" mostra o país; "Dentro da Covilhã" mostra a cidade toda.
+  - **Escolher no mapa:** pino fixo ao centro; o nome do local vem do catálogo (se estiver a < 120 m) ou do **Nominatim** (OSM, máx. 1 pedido/s).
+  - **Mapa da rota em ecrã inteiro:** troços com cor por modo (a pé tracejado), paragens/transbordos e legenda.
+  - **Paragens da Covilhã Mobilidade:** 203 paragens (16 linhas, cores oficiais) em `app/src/main/assets/covilha_stops.json`, geradas por `android/scripts/update_covilha_stops.py` a partir da mesma API que o motor do Zé usa (voltar a correr o script se a rede mudar). Aparecem no mapa em "Dentro da Covilhã" e no separador Paragens; tocar numa abre um painel com as linhas e "Ir para aqui" / "Partir daqui". Também entram na pesquisa por texto do planear. Tocar numa linha do painel desenha essa linha no mapa (cor oficial, só as paragens dela). O traçado segue as ruas quando a API o tem; nas linhas 25, 27, N1, N2 e 21A o traçado da API está incompleto e a linha liga as paragens pela ordem.
+  - **Mini-mapa no detalhe da rota:** mapa fixo com o trajeto e legenda; tocar abre o ecrã inteiro.
+  - **Paragens (separador):** mapa com os terminais e as paragens; tocar num terminal planeia a viagem.
+  - Coordenadas da Central de Camionagem e da Estação CP corrigidas no `PlaceCatalog` (confirmadas no OpenStreetMap).
+  - **Localização:** Fused Location Provider (ponto azul nos mapas + "Localização atual"). No emulador, definir a posição em *Extended controls → Location*.
+  - **Trajeto pelas ruas** (`map/RouteGeometry.kt`): o motor só dá as paragens de cada troço, por isso o mapa troca o `path` por um que segue as ruas — autocarro urbano usa o traçado oficial da linha (Covilhã Mobilidade) entre a entrada e a saída; a pé e outros autocarros usam o routing do OpenStreetMap (OSRM em `routing.openstreetmap.de`, gratuito, uso moderado). Comboio fica como vem. Sem rede, fica a linha reta.
 - **Autocomplete (Diogo):** `PlaceCatalog.search` é um catálogo local; trocar por chamada à API.
 - **Contrato:** não traz preço por troço nem número de paragens, por isso o detalhe da rota só mostra a duração de cada troço.
 - As pesquisas recentes só existem em memória.

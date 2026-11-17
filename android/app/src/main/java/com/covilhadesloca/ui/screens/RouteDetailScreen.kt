@@ -4,7 +4,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,9 +38,7 @@ import com.covilhadesloca.ui.Ink
 import com.covilhadesloca.ui.Muted
 import com.covilhadesloca.ui.Paper
 import com.covilhadesloca.ui.Soft
-import com.covilhadesloca.ui.RouteSketch
 import com.covilhadesloca.ui.ScreenTitle
-import com.covilhadesloca.ui.BackButton
 import com.covilhadesloca.ui.formatDuration
 import com.covilhadesloca.ui.formatPrice
 import com.covilhadesloca.ui.formatTransfers
@@ -60,11 +56,8 @@ fun RouteDetailScreen(option: RouteOption, onBack: () -> Unit, onFullMap: () -> 
                 color = Muted, fontSize = 18.sp,
             )
             Spacer(Modifier.height(16.dp))
-            // Pré-visualização do trajeto. O Robalo troca isto pelo mapa real (mesmo tamanho).
-            RouteSketch(
-                option,
-                Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(20.dp)),
-            )
+            // Mini-mapa do trajeto (fixo); tocar abre o mapa em ecrã inteiro.
+            RouteMiniMap(option, Modifier.fillMaxWidth().height(200.dp), onClick = onFullMap)
             Spacer(Modifier.height(12.dp))
             Text(
                 "Ver mapa em ecrã inteiro",
@@ -75,14 +68,6 @@ fun RouteDetailScreen(option: RouteOption, onBack: () -> Unit, onFullMap: () -> 
             Timeline(option)
             Spacer(Modifier.height(32.dp))
         }
-    }
-}
-
-@Composable
-fun FullMapScreen(option: RouteOption, onBack: () -> Unit) {
-    Box(Modifier.fillMaxSize()) {
-        RouteSketch(option, Modifier.fillMaxSize())
-        BackButton(onBack, Modifier.statusBarsPadding().padding(16.dp))
     }
 }
 

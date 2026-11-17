@@ -36,4 +36,10 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.9.5")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
     implementation("androidx.core:core-ktx:1.17.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
+
+    // Mapas (Robalo): MapLibre + tiles vetoriais do OpenFreeMap (sem chave de API)
+    implementation("org.maplibre.gl:android-sdk:13.7.1")
+    // Localização atual (Fused Location Provider)
+    implementation("com.google.android.gms:play-services-location:21.3.0")
 }

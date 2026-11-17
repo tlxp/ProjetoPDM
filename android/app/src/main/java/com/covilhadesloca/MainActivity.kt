@@ -76,6 +76,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        com.covilhadesloca.data.BusNetwork.init(applicationContext)
         setContent {
             CovilhaTheme {
                 Surface(Modifier.fillMaxSize(), color = Paper) { AppRoot() }
@@ -103,10 +104,17 @@ private fun AppRoot(vm: AppViewModel = viewModel()) {
                 )
             }
             composable(Routes.STOPS) {
-                StopsScreen(onSelect = { place ->
-                    vm.presetDestination(place)
-                    nav.navigate(Routes.PLAN)
-                })
+                StopsScreen(
+                    onSelect = { place ->
+                        vm.presetDestination(place)
+                        nav.navigate(Routes.PLAN)
+                    },
+                    onPlanStop = { place, field ->
+                        vm.changeTripMode(TripMode.WITHIN)
+                        vm.setPlace(field, place)
+                        nav.navigate(Routes.PLAN)
+                    },
+                )
             }
             composable(Routes.HELP) { HelpScreen() }
             composable(Routes.PLAN) {
@@ -122,6 +130,7 @@ private fun AppRoot(vm: AppViewModel = viewModel()) {
                 MapPickerScreen(
                     field = field,
                     initial = (if (field == Field.ORIGIN) vm.origin else vm.destination)?.coordinates,
+                    tripMode = vm.tripMode,
                     onBack = { nav.popBackStack() },
                     onConfirm = { place -> vm.setPlace(field, place); nav.popBackStack() },
                 )
