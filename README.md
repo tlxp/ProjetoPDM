@@ -1,6 +1,6 @@
-# 🚌 App de Transportes Públicos Agregados
+# 🚌 Covilhã Desloca — App de Transportes Públicos Agregados
 
-Trabalho de grupo (PDM) — MVP de uma app que calcula rotas de transporte público (autocarro, metro, comboio) entre uma origem e um destino, mostrando opções ordenadas por preço, tempo e hora de chegada, com o trajeto desenhado num mapa.
+Trabalho de grupo (PDM) — MVP de uma app que ajuda as pessoas a **chegar à Covilhã** (de outras cidades) e a **deslocar-se dentro da Covilhã**. Calcula rotas de transporte público (autocarro urbano e interurbano, comboio) entre uma origem e um destino, mostrando opções ordenadas por preço, tempo e hora de chegada, com o trajeto desenhado num mapa.
 
 ## Divisão da equipa
 
@@ -13,22 +13,23 @@ Trabalho de grupo (PDM) — MVP de uma app que calcula rotas de transporte públ
 
 ## Âmbito do MVP
 
-- Pesquisa de origem → destino (texto ou localização atual)
+- Dois modos: **Chegar à Covilhã** (a partir de outra cidade) e **Dentro da Covilhã**
+- Pesquisa de origem → destino (texto, escolher no mapa ou localização atual)
 - Lista de 2–3 opções de rota ordenadas por critério (mais barato / mais rápido / chegada mais cedo)
 - Detalhe de uma rota: modos de transporte, tempos, preço estimado, nº de transbordos
 - Mapa com o trajeto desenhado (linha da rota + paragens)
-- Dados de uma cidade (Lisboa: Carris + Metro)
+- Dados da Covilhã: Covilhã Mobilidade (rede urbana), CP (Linha da Beira Baixa), Rede Expressos e FlixBus
 
 Fora do MVP: tempo real, compra de bilhetes, notificações push, multi-cidade, contas de utilizador, modo offline.
 
 ## Arquitetura
 
-App Mobile → Backend/API → Motor de cálculo de rotas (GTFS + OpenTripPlanner) → resultado devolvido ao mobile, desenhado no mapa via SDK de mapas.
+App Mobile → Backend/API → Motor de cálculo de rotas (GTFS + RAPTOR próprio, em `data-engine/`) → resultado devolvido ao mobile, desenhado no mapa via SDK de mapas.
 
 ## Responsabilidades por pessoa
 
 **Afonso — Frontend/UI Mobile**
-Ecrã de pesquisa (origem/destino, GPS), lista de resultados, ecrã de detalhe da rota, filtros de ordenação, estados de loading/erro/vazio, navegação. Stack sugerida: React Native / Flutter / Expo.
+Ecrã de pesquisa (origem/destino, GPS), lista de resultados, ecrã de detalhe da rota, filtros de ordenação, estados de loading/erro/vazio, navegação. Stack: **Kotlin + Jetpack Compose (Android Studio)**, em `android/`. A pasta `mobile/` é o scaffold inicial em React Native, que ficou de parte.
 
 **Diogo — Backend/API**
 API REST (`POST /rotas`), autocomplete de moradas, base de dados de paragens/linhas/horários, integração com o motor de rotas, ordenação/filtragem de resultados, documentação da API. Stack sugerida: Node.js+Express ou Python+FastAPI, PostgreSQL/PostGIS.
@@ -37,7 +38,7 @@ API REST (`POST /rotas`), autocomplete de moradas, base de dados de paragens/lin
 Integração do SDK de mapa, desenho do trajeto e marcadores de paragens/transbordos, geocoding e reverse geocoding, zoom automático ao trajeto. Stack sugerida: Mapbox ou Leaflet + OpenStreetMap.
 
 **Zé — Dados & Motor de Cálculo de Rotas**
-Download e importação dos feeds GTFS (Carris, Metro Lisboa, CP, ...), motor de cálculo multimodal (OpenTripPlanner ou Dijkstra simplificado), estimativa de preços, critérios de ordenação, exposição dos dados à API. Esta é a peça crítica de quem as outras três dependem — começar por aqui.
+Download e importação dos dados de transportes da Covilhã (rede urbana Covilhã Mobilidade/Transdev, GTFS da CP para a Linha da Beira Baixa, ligações interurbanas Rede Expressos/FlixBus), motor de cálculo multimodal (RAPTOR próprio, em `data-engine/`), estimativa de preços, critérios de ordenação, exposição dos dados à API (`data-engine/src/server.py`). Esta é a peça crítica de quem as outras três dependem — começar por aqui.
 
 ## Cronograma (5 semanas)
 
@@ -46,3 +47,47 @@ Download e importação dos feeds GTFS (Carris, Metro Lisboa, CP, ...), motor de
 3. Integração: API ↔ motor de rotas real ↔ frontend ↔ mapa dinâmico
 4. Testes ponta-a-ponta, tratamento de erros, polimento de UI
 5. Buffer: bugs e preparação da demo
+
+## App Android (`android/`)
+
+Frontend em Kotlin + Jetpack Compose que implementa os wireframes: Início, Planear viagem, Escolher no mapa, Resultados, Detalhe da rota e os estados (a carregar, sem resultados, sem ligação, localização negada). O Início tem ainda a secção **Companhias** (Rede Expressos, FlixBus, CP, Covilhã Mobilidade).
+
+### Como abrir e correr
+
+1. `git checkout afonso-frontend`
+2. No Android Studio: **File → Open** e escolher a pasta **`android/`** (não a raiz do repositório).
+3. Esperar pelo Gradle Sync (a primeira vez demora) e carregar em **Run ▶** com um emulador ou telemóvel (Android 8.0+).
+
+### Dados: mock ou API real
+
+A app usa por omissão **dados mock** (`MockRoutesRepository`), no mesmo formato do `POST /rotas` do motor do Zé, por isso funciona sem backend. Para usar o servidor real, em `data/RoutesRepository.kt`:
+
+```kotlin
+const val USE_MOCK = false
+const val BASE_URL = "http://10.0.2.2:8001"   // 10.0.2.2 = o localhost do PC visto pelo emulador
+```
+
+e arrancar o motor do Zé, que já está nesta branch (ver `data-engine/README.md` para instalar e descarregar os dados):
+
+```
+cd data-engine
+python -m venv venv && venv\Scripts\activate   # Windows
+pip install -r requirements.txt
+python src/bootstrap.py          # descarrega os dados (1.ª vez demora, usa OCR)
+python src/server.py --port 8001
+```
+
+Em alternativa, apontar `BASE_URL` para o backend do Diogo quando este reencaminhar o `POST /rotas` para o motor.
+
+O motor só cobre a Covilhã e as estações dos comboios que a servem (Lisboa, Guarda, Castelo Branco, ...). Os preços são estimativas não validadas.
+
+### Logótipos das companhias
+
+Se existirem ficheiros em `android/app/src/main/res/drawable/` com os nomes `company_rede_expressos.png`, `company_flixbus.png`, `company_cp.png` e `company_covilha_mobilidade.png`, a app usa-os. Sem eles, desenha um selo com as iniciais na cor da marca.
+
+### Estado e pontos de integração
+
+- **Mapas (Robalo):** `MapPickerScreen` e `RouteSketch` são placeholders. O mapa real entra no mesmo espaço, usando `legs[].path` de cada troço.
+- **Autocomplete (Diogo):** `PlaceCatalog.search` é um catálogo local; trocar por chamada à API.
+- **Contrato:** não traz preço por troço nem número de paragens, por isso o detalhe da rota só mostra a duração de cada troço.
+- As pesquisas recentes só existem em memória.

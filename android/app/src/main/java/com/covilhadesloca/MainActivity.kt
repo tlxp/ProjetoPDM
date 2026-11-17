@@ -1,0 +1,203 @@
+package com.covilhadesloca
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Help
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.covilhadesloca.data.PlaceCatalog
+import com.covilhadesloca.data.TripMode
+import com.covilhadesloca.ui.AppViewModel
+import com.covilhadesloca.ui.CovilhaTheme
+import com.covilhadesloca.ui.Field
+import com.covilhadesloca.ui.Ink
+import com.covilhadesloca.ui.Muted
+import com.covilhadesloca.ui.Paper
+import com.covilhadesloca.ui.ResultsState
+import com.covilhadesloca.ui.Soft
+import com.covilhadesloca.ui.screens.FullMapScreen
+import com.covilhadesloca.ui.screens.HelpScreen
+import com.covilhadesloca.ui.screens.HomeScreen
+import com.covilhadesloca.ui.screens.LocationDeniedScreen
+import com.covilhadesloca.ui.screens.MapPickerScreen
+import com.covilhadesloca.ui.screens.PlanScreen
+import com.covilhadesloca.ui.screens.ResultsScreen
+import com.covilhadesloca.ui.screens.RouteDetailScreen
+import com.covilhadesloca.ui.screens.StopsScreen
+
+object Routes {
+    const val HOME = "home"
+    const val STOPS = "stops"
+    const val HELP = "help"
+    const val PLAN = "plan"
+    const val MAP = "map/{field}"
+    const val RESULTS = "results"
+    const val DETAIL = "detail"
+    const val FULL_MAP = "fullmap"
+    const val LOCATION_DENIED = "location_denied"
+}
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            CovilhaTheme {
+                Surface(Modifier.fillMaxSize(), color = Paper) { AppRoot() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppRoot(vm: AppViewModel = viewModel()) {
+    val nav = rememberNavController()
+    val current by nav.currentBackStackEntryAsState()
+    val route = current?.destination?.route
+    val showBottomBar = route == Routes.HOME || route == Routes.STOPS || route == Routes.HELP
+
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
+        NavHost(nav, startDestination = Routes.HOME, modifier = Modifier.weight(1f)) {
+            composable(Routes.HOME) {
+                HomeScreen(
+                    vm,
+                    onSearch = { nav.navigate(Routes.PLAN) },
+                    onOpenRecent = { nav.navigate(Routes.PLAN) },
+                    onOpenGuide = { nav.navigateTab(Routes.HELP) },
+                    onLocationDenied = { nav.navigate(Routes.LOCATION_DENIED) },
+                )
+            }
+            composable(Routes.STOPS) {
+                StopsScreen(onSelect = { place ->
+                    vm.presetDestination(place)
+                    nav.navigate(Routes.PLAN)
+                })
+            }
+            composable(Routes.HELP) { HelpScreen() }
+            composable(Routes.PLAN) {
+                PlanScreen(
+                    vm,
+                    onBack = { nav.popBackStack() },
+                    onPickOnMap = { field -> nav.navigate("map/${field.name}") },
+                    onSearch = { vm.search(); nav.navigate(Routes.RESULTS) },
+                )
+            }
+            composable(Routes.MAP) { entry ->
+                val field = Field.valueOf(entry.arguments?.getString("field") ?: Field.DESTINATION.name)
+                MapPickerScreen(
+                    field = field,
+                    initial = (if (field == Field.ORIGIN) vm.origin else vm.destination)?.coordinates,
+                    onBack = { nav.popBackStack() },
+                    onConfirm = { place -> vm.setPlace(field, place); nav.popBackStack() },
+                )
+            }
+            composable(Routes.RESULTS) {
+                ResultsScreen(
+                    vm,
+                    onBack = { nav.popBackStack(Routes.HOME, inclusive = false) },
+                    onEdit = { nav.popBackStack(Routes.PLAN, inclusive = false) },
+                    onOpenRoute = { vm.select(it); nav.navigate(Routes.DETAIL) },
+                    onRetry = { vm.search() },
+                )
+            }
+            composable(Routes.DETAIL) {
+                val option = vm.selected
+                if (option == null) {
+                    LaunchedEffect(Unit) { nav.popBackStack() }
+                } else {
+                    RouteDetailScreen(option, onBack = { nav.popBackStack() }, onFullMap = { nav.navigate(Routes.FULL_MAP) })
+                }
+            }
+            composable(Routes.FULL_MAP) {
+                vm.selected?.let { FullMapScreen(it, onBack = { nav.popBackStack() }) }
+            }
+            composable(Routes.LOCATION_DENIED) {
+                LocationDeniedScreen(
+                    onBack = { nav.popBackStack() },
+                    onChooseManually = {
+                        nav.popBackStack()
+                        nav.navigate(Routes.PLAN)
+                    },
+                )
+            }
+        }
+        if (showBottomBar) BottomBar(route) { nav.navigateTab(it) }
+    }
+}
+
+private fun NavHostController.navigateTab(route: String) {
+    navigate(route) {
+        popUpTo(Routes.HOME) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
+@Composable
+private fun BottomBar(current: String?, onSelect: (String) -> Unit) {
+    val shape = RoundedCornerShape(50)
+    Row(
+        Modifier
+            .navigationBarsPadding()
+            .padding(horizontal = 20.dp, vertical = 12.dp)
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Soft)
+            .padding(6.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+    ) {
+        BarItem("Início", Icons.Outlined.Home, current == Routes.HOME, Modifier.weight(1f)) { onSelect(Routes.HOME) }
+        BarItem("Paragens", Icons.Outlined.LocationOn, current == Routes.STOPS, Modifier.weight(1f)) { onSelect(Routes.STOPS) }
+        BarItem("Ajuda", Icons.Outlined.Help, current == Routes.HELP, Modifier.weight(1f)) { onSelect(Routes.HELP) }
+    }
+}
+
+@Composable
+private fun BarItem(label: String, icon: ImageVector, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Column(
+        modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (selected) Paper else Soft)
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(icon, null, tint = if (selected) Ink else Muted)
+        Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (selected) Ink else Muted)
+    }
+}
