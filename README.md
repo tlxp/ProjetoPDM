@@ -38,7 +38,7 @@ API REST (`POST /rotas`), autocomplete de moradas, base de dados de paragens/lin
 Integração do SDK de mapa, desenho do trajeto e marcadores de paragens/transbordos, geocoding e reverse geocoding, zoom automático ao trajeto. Stack sugerida: Mapbox ou Leaflet + OpenStreetMap.
 
 **Zé — Dados & Motor de Cálculo de Rotas**
-Download e importação dos feeds GTFS (CP, Covilhã Mobilidade, ...), motor de cálculo multimodal (RAPTOR próprio), estimativa de preços, critérios de ordenação, exposição dos dados à API. Esta é a peça crítica de quem as outras três dependem — começar por aqui.
+Download e importação dos dados de transportes da Covilhã (rede urbana Covilhã Mobilidade/Transdev, GTFS da CP para a Linha da Beira Baixa, ligações interurbanas Rede Expressos/FlixBus), motor de cálculo multimodal (RAPTOR próprio, em `data-engine/`), estimativa de preços, critérios de ordenação, exposição dos dados à API (`data-engine/src/server.py`). Esta é a peça crítica de quem as outras três dependem — começar por aqui.
 
 ## Cronograma (5 semanas)
 
@@ -67,7 +67,19 @@ const val USE_MOCK = false
 const val BASE_URL = "http://10.0.2.2:8001"   // 10.0.2.2 = o localhost do PC visto pelo emulador
 ```
 
-e arrancar o serviço do motor (`python data-engine/src/server.py --port 8001`, na branch `ze-dados-rotas`) ou o backend do Diogo.
+e arrancar o motor do Zé, que já está nesta branch (ver `data-engine/README.md` para instalar e descarregar os dados):
+
+```
+cd data-engine
+python -m venv venv && venv\Scriptsctivate
+pip install -r requirements.txt
+python src/bootstrap.py          # descarrega os dados (1.ª vez demora, usa OCR)
+python src/server.py --port 8001
+```
+
+Em alternativa, apontar `BASE_URL` para o backend do Diogo quando este reencaminhar o `POST /rotas` para o motor.
+
+O motor só cobre a Covilhã e as estações dos comboios que a servem (Lisboa, Guarda, Castelo Branco, ...). Os preços são estimativas não validadas.
 
 ### Logótipos das companhias
 
