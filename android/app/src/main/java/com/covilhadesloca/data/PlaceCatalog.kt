@@ -3,37 +3,49 @@ package com.covilhadesloca.data
 import java.text.Normalizer
 
 /**
- * Catálogo local de locais (mock do autocomplete do Diogo).
- * Quando houver endpoint de autocomplete, substitui-se `search` por uma chamada à API.
+ * Catálogo de locais com as coordenadas das paragens reais da rede do motor do Zé (data-engine).
+ * A lista é a mesma de data-engine/src/export_mock.py: os nomes têm de coincidir com os do
+ * ficheiro assets/routes_mock.json (é por nome que o mock encontra as rotas).
  */
 object PlaceCatalog {
     val covilhaCenter = Coordinates(40.2806, -7.5040)
 
-    val busTerminal = Place("Covilhã, Central de Camionagem", "Rede Expressos · FlixBus", Coordinates(40.2808, -7.5039))
-    val trainStation = Place("Covilhã, Estação CP", "Linha da Beira Baixa", Coordinates(40.2759, -7.4932))
-
     val cities = listOf(
-        Place("Lisboa", "Sete Rios", Coordinates(38.7418, -9.1685)),
-        Place("Porto", "Campanhã", Coordinates(41.1488, -8.5855)),
-        Place("Coimbra", "Coimbra-B", Coordinates(40.2033, -8.4103)),
-        Place("Viseu", "Terminal rodoviário", Coordinates(40.6566, -7.9139)),
-        Place("Guarda", "Estação", Coordinates(40.5373, -7.2679)),
-        Place("Castelo Branco", "Estação", Coordinates(39.8222, -7.4909)),
-        Place("Fundão", "Estação", Coordinates(40.1383, -7.5001)),
-        Place("Belmonte", "Centro", Coordinates(40.3600, -7.3500)),
+        Place("Lisboa · Santa Apolónia", "Estação CP", Coordinates(38.7158, -9.1207)),
+        Place("Lisboa · Oriente", "Estação CP", Coordinates(38.7678, -9.0991)),
+        Place("Porto · Campanhã", "Estação CP · FlixBus", Coordinates(41.1486, -8.5854)),
+        Place("Porto · Aeroporto", "FlixBus", Coordinates(41.237, -8.67)),
+        Place("Guarda", "Estação CP", Coordinates(40.5515, -7.2393)),
+        Place("Castelo Branco", "Estação CP", Coordinates(39.8181, -7.4907)),
+        Place("Fundão", "Estação CP", Coordinates(40.1414, -7.4964)),
+        Place("Entroncamento", "Estação CP", Coordinates(39.4617, -8.4739)),
+        Place("Abrantes", "Estação CP", Coordinates(39.4402, -8.1943)),
+        Place("Belmonte · Manteigas", "Estação CP", Coordinates(40.3333, -7.3363)),
     )
 
     val covilhaPlaces = listOf(
-        busTerminal,
-        trainStation,
-        Place("UBI · Faculdade de Engenharia", "Covilhã", Coordinates(40.2775, -7.5095)),
-        Place("UBI · Pólo das Ciências Sociais", "Covilhã", Coordinates(40.2822, -7.5115)),
-        Place("Pelourinho", "Covilhã, centro histórico", Coordinates(40.2832, -7.5021)),
-        Place("Praça do Município", "Covilhã", Coordinates(40.2827, -7.5037)),
-        Place("Hospital Pêro da Covilhã", "Covilhã", Coordinates(40.2741, -7.5070)),
-        Place("Jardim Público", "Covilhã", Coordinates(40.2811, -7.5062)),
-        Place("Parque Industrial", "Covilhã", Coordinates(40.2610, -7.4890)),
+        Place("Covilhã · Terminal Rodoviário", "FlixBus · Autocarros urbanos", Coordinates(40.2738, -7.4984)),
+        Place("Covilhã · Estação CP", "Linha da Beira Baixa", Coordinates(40.2775, -7.4961)),
+        Place("UBI", "Covilhã", Coordinates(40.2779, -7.5086)),
+        Place("UBI · Pólo IV", "Covilhã", Coordinates(40.2888, -7.5151)),
+        Place("UBI · Pólo III", "Covilhã", Coordinates(40.2686, -7.4941)),
+        Place("UBI · Ação Social", "Covilhã", Coordinates(40.2737, -7.5074)),
+        Place("Praça do Município", "Covilhã", Coordinates(40.2805, -7.5042)),
+        Place("Jardim Público", "Covilhã", Coordinates(40.2841, -7.5051)),
+        Place("Mercado Municipal", "Covilhã", Coordinates(40.279, -7.5046)),
+        Place("Biblioteca Municipal", "Covilhã", Coordinates(40.2756, -7.4988)),
+        Place("Hospital", "Covilhã", Coordinates(40.2652, -7.4922)),
+        Place("Shopping Sporting", "Covilhã", Coordinates(40.2803, -7.5026)),
+        Place("Serra Shopping", "Covilhã", Coordinates(40.2704, -7.5016)),
+        Place("Estádio Municipal", "Covilhã", Coordinates(40.2832, -7.5128)),
+        Place("Parque Industrial Canhoso", "Covilhã", Coordinates(40.2899, -7.483)),
+        Place("Tortosendo", "Junta de Freguesia", Coordinates(40.2352, -7.5279)),
+        Place("Boidobra", "Terminal", Coordinates(40.2484, -7.497)),
+        Place("Pousada da Serra da Estrela", "Covilhã", Coordinates(40.2924, -7.5329)),
     )
+
+    val busTerminal: Place = covilhaPlaces.first { it.name == "Covilhã · Terminal Rodoviário" }
+    val trainStation: Place = covilhaPlaces.first { it.name == "Covilhã · Estação CP" }
 
     val all: List<Place> = cities + covilhaPlaces
 
@@ -51,6 +63,10 @@ object PlaceCatalog {
         }
         return Place("Local selecionado", "%.4f, %.4f".format(c.lat, c.lng), c)
     }
+
+    /** Local do catálogo mais próximo dentro de [maxKm], ou null. Usado para ligar pontos livres do mapa a rotas pré-calculadas. */
+    fun nearest(c: Coordinates, maxKm: Double): Place? =
+        all.minByOrNull { haversineKm(it.coordinates, c) }?.takeIf { haversineKm(it.coordinates, c) <= maxKm }
 
     fun isInCovilha(c: Coordinates): Boolean = haversineKm(c, covilhaCenter) < 8.0
 

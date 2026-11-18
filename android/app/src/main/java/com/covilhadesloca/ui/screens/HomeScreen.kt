@@ -43,6 +43,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -52,8 +54,10 @@ import androidx.compose.ui.unit.sp
 import com.covilhadesloca.data.Companies
 import com.covilhadesloca.data.Company
 import com.covilhadesloca.data.TripMode
+import com.covilhadesloca.ui.Accent
 import com.covilhadesloca.ui.AppViewModel
-import com.covilhadesloca.ui.CompanyLogo
+import com.covilhadesloca.ui.AccentDark
+import com.covilhadesloca.ui.LogoCircle
 import com.covilhadesloca.ui.Field
 import com.covilhadesloca.ui.Ink
 import com.covilhadesloca.ui.Muted
@@ -105,7 +109,7 @@ fun HomeScreen(
             Modifier.clip(RoundedCornerShape(50)).clickable { onLocationClick() }.padding(vertical = 8.dp, horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Outlined.NearMe, null, Modifier.size(22.dp))
+            Icon(Icons.Outlined.NearMe, null, Modifier.size(22.dp), tint = Accent)
             Spacer(Modifier.size(8.dp))
             Text("Localização atual", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
             Icon(Icons.Filled.KeyboardArrowDown, null, tint = Muted)
@@ -185,10 +189,10 @@ fun HomeScreen(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Companies.all.forEach { company ->
                 Column(
-                    Modifier.width(78.dp).clip(RoundedCornerShape(16.dp)).clickable { selectedCompany = company }.padding(vertical = 4.dp),
+                    Modifier.width(80.dp).clip(RoundedCornerShape(16.dp)).clickable { selectedCompany = company }.padding(vertical = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    CompanyLogo(company, 64.dp)
+                    LogoCircle(company, 68.dp)
                     Spacer(Modifier.height(8.dp))
                     Text(
                         company.name, fontSize = 13.sp, textAlign = TextAlign.Center, lineHeight = 16.sp,
@@ -204,7 +208,7 @@ fun HomeScreen(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(Ink)
+                .background(Brush.linearGradient(listOf(Ink, AccentDark)))
                 .padding(22.dp),
         ) {
             Text("GUIA", color = Paper.copy(alpha = 0.6f), fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = 2.sp)
@@ -219,7 +223,7 @@ fun HomeScreen(
                     .background(Paper)
                     .clickable(onClick = onOpenGuide)
                     .padding(horizontal = 22.dp, vertical = 11.dp),
-            ) { Text("Ver guia", fontWeight = FontWeight.Bold, fontSize = 16.sp) }
+            ) { Text("Ver guia", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Ink) }
         }
         Spacer(Modifier.height(24.dp))
     }
@@ -242,7 +246,7 @@ private fun CompanySheet(company: Company, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Paper) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                CompanyLogo(company, 56.dp)
+                LogoCircle(company, 60.dp)
                 Spacer(Modifier.size(16.dp))
                 Column {
                     Text(company.name, fontSize = 22.sp, fontWeight = FontWeight.Bold)
@@ -265,7 +269,7 @@ fun ModeToggle(mode: TripMode, onChange: (TripMode) -> Unit) {
                 Modifier
                     .weight(1f)
                     .clip(shape)
-                    .background(if (selected) Ink else Soft)
+                    .background(if (selected) Accent else Soft)
                     .clickable { onChange(m) }
                     .padding(vertical = 14.dp),
                 contentAlignment = Alignment.Center,

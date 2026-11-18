@@ -2,8 +2,14 @@ package com.covilhadesloca.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -22,26 +28,68 @@ import androidx.compose.ui.unit.sp
 import com.covilhadesloca.data.Company
 
 /**
- * Logótipo da companhia. Se existir um ficheiro res/drawable/<resName>.png (ou .webp/.xml),
- * usa-o; senão desenha um selo com as iniciais na cor da marca.
+ * Logótipo oficial da companhia (res/drawable/company_*.png), mantendo a proporção.
+ * Se o ficheiro não existir, mostra um selo com as iniciais na cor da marca.
  */
 @Composable
-fun CompanyLogo(company: Company, size: Dp = 64.dp) {
+fun CompanyLogo(company: Company, baseHeight: Dp = 40.dp, modifier: Modifier = Modifier) {
+    // O ícone da Covilhã Mobilidade é quadrado; precisa de mais altura para ter o mesmo peso visual.
+    val height = if (company.square) baseHeight * 1.5f else baseHeight
     val context = LocalContext.current
     val resId = context.resources.getIdentifier(company.resName, "drawable", context.packageName)
-    val shape = RoundedCornerShape(size / 4)
+    if (resId != 0) {
+        val painter = painterResource(resId)
+        val size = painter.intrinsicSize
+        val ratio = if (size.height > 0f) size.width / size.height else 1f
+        Image(
+            painter, company.name,
+            modifier.height(height).aspectRatio(ratio),
+            contentScale = ContentScale.Fit,
+        )
+    } else {
+        Box(
+            modifier.size(height).clip(RoundedCornerShape(height / 4)).background(Color(company.brandColor)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(company.short, color = Paper, fontWeight = FontWeight.ExtraBold, fontSize = (height.value * 0.36f).sp)
+        }
+    }
+}
+
+/** Logótipo sobre um cartão branco arredondado (para usar em fundos coloridos ou cinzentos). */
+@Composable
+fun LogoTile(company: Company, height: Dp = 32.dp, modifier: Modifier = Modifier) {
     Box(
-        Modifier.size(size).clip(shape).background(if (resId != 0) Paper else Color(company.brandColor)),
+        modifier.clip(RoundedCornerShape(12.dp)).background(Paper).padding(horizontal = 12.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) { CompanyLogo(company, height) }
+}
+
+/** Logótipo oficial dentro de um círculo branco pequeno e individual. */
+@Composable
+fun LogoCircle(company: Company, size: Dp = 64.dp, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val resId = context.resources.getIdentifier(company.resName, "drawable", context.packageName)
+    Box(
+        modifier
+            .size(size)
+            .shadow(2.dp, CircleShape)
+            .clip(CircleShape)
+            .background(Paper)
+            .border(1.dp, SoftDark, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         if (resId != 0) {
+            val painter = painterResource(resId)
+            val s = painter.intrinsicSize
+            val ratio = if (s.height > 0f) s.width / s.height else 1f
             Image(
-                painterResource(resId), company.name,
-                Modifier.fillMaxSize(), contentScale = ContentScale.Fit,
+                painter, company.name,
+                Modifier.fillMaxWidth(if (company.square) 0.62f else 0.8f).aspectRatio(ratio),
+                contentScale = ContentScale.Fit,
             )
         } else {
-            val onBrand = if (company.name == "FlixBus") Ink else Paper
-            Text(company.short, color = onBrand, fontWeight = FontWeight.ExtraBold, fontSize = (size.value * 0.36f).sp)
+            Text(company.short, color = Ink, fontWeight = FontWeight.ExtraBold, fontSize = (size.value * 0.3f).sp)
         }
     }
 }

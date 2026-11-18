@@ -31,6 +31,8 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.covilhadesloca.data.RouteOption
@@ -61,21 +63,23 @@ fun Pill(
     selected: Boolean = false,
     leading: ImageVector? = null,
     trailing: ImageVector? = null,
+    horizontalPadding: Dp = 18.dp,
+    fontSize: TextUnit = 16.sp,
     onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(50)
     Row(
         modifier
             .clip(shape)
-            .background(if (selected) Ink else Soft)
+            .background(if (selected) Accent else Soft)
             .clickable(onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 11.dp),
+            .padding(horizontal = horizontalPadding, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
     ) {
         val tint = if (selected) Paper else Ink
         if (leading != null) Icon(leading, null, Modifier.size(18.dp), tint = tint)
-        Text(text, color = tint, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+        Text(text, color = tint, fontWeight = FontWeight.SemiBold, fontSize = fontSize, maxLines = 1)
         if (trailing != null) Icon(trailing, null, Modifier.size(18.dp), tint = tint)
     }
 }
@@ -87,7 +91,7 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
             .fillMaxWidth()
             .height(56.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(if (enabled) Ink else LineGrey)
+            .background(if (enabled) Accent else LineGrey)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -109,14 +113,14 @@ fun OperatorChip(text: String) {
 }
 
 @Composable
-fun Badge(text: String) {
+fun Badge(text: String, color: Color = Accent) {
     Box(
         Modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(Ink)
+            .background(color)
             .padding(horizontal = 12.dp, vertical = 6.dp),
     ) {
-        Text(text, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Paper)
+        Text(text, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Paper, maxLines = 1, softWrap = false)
     }
 }
 

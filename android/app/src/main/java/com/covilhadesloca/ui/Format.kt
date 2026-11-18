@@ -7,7 +7,8 @@ import com.covilhadesloca.data.TransportMode
 import java.time.LocalTime
 import java.util.Locale
 
-fun formatDuration(minutes: Int): String = "${minutes / 60} h %02d min".format(minutes % 60)
+fun formatDuration(minutes: Int): String =
+    if (minutes < 60) "$minutes min" else "${minutes / 60} h %02d min".format(minutes % 60)
 
 fun formatPrice(euros: Double): String = String.format(Locale("pt", "PT"), "%.2f €", euros)
 
@@ -51,8 +52,9 @@ fun badgesFor(options: List<RouteOption>): Map<String, List<String>> {
     fun tag(o: RouteOption?, label: String) {
         if (o != null) result.getOrPut(o.id) { mutableListOf() }.add(label)
     }
-    tag(options.minByOrNull { it.durationMinutes }, "Mais rápido")
-    tag(options.minByOrNull { it.priceEuros }, "Mais barato")
-    tag(options.minByOrNull { it.absoluteArrivalMinutes }, "Chegada mais cedo")
+    // Em caso de empate, ganha a opção mais curta / mais barata.
+    tag(options.minWithOrNull(compareBy({ it.durationMinutes }, { it.priceEuros })), "Mais rápido")
+    tag(options.minWithOrNull(compareBy({ it.priceEuros }, { it.durationMinutes })), "Mais barato")
+    tag(options.minWithOrNull(compareBy({ it.absoluteArrivalMinutes }, { it.durationMinutes })), "Chegada mais cedo")
     return result
 }

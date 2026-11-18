@@ -60,7 +60,9 @@ Frontend em Kotlin + Jetpack Compose que implementa os wireframes: Início, Plan
 
 ### Dados: mock ou API real
 
-A app usa por omissão **dados mock** (`MockRoutesRepository`), no mesmo formato do `POST /rotas` do motor do Zé, por isso funciona sem backend. Para usar o servidor real, em `data/RoutesRepository.kt`:
+A app usa por omissão **dados pré-calculados pelo motor do Zé** (`MockRoutesRepository`), por isso funciona sem backend. O ficheiro `android/app/src/main/assets/routes_mock.json` é gerado por `data-engine/src/export_mock.py`: para cada par de locais do catálogo (10 cidades e 18 locais da Covilhã) e 8 horas de partida (06:00 a 20:00, de 2 em 2 h) guarda as rotas reais calculadas com os horários da CP, da FlixBus e da Covilhã Mobilidade. A app escolhe a primeira hora pré-calculada a seguir à pedida. Para o regenerar (depois de `bootstrap.py`, ver abaixo): `python src/export_mock.py`. Os horários são de dia útil e a Rede Expressos não aparece nas rotas (o motor não tem horários dela).
+
+Para usar o servidor em vez do ficheiro, em `data/RoutesRepository.kt`:
 
 ```kotlin
 const val USE_MOCK = false
@@ -83,11 +85,12 @@ O motor só cobre a Covilhã e as estações dos comboios que a servem (Lisboa, 
 
 ### Logótipos das companhias
 
-Se existirem ficheiros em `android/app/src/main/res/drawable/` com os nomes `company_rede_expressos.png`, `company_flixbus.png`, `company_cp.png` e `company_covilha_mobilidade.png`, a app usa-os. Sem eles, desenha um selo com as iniciais na cor da marca.
+Os logótipos estão em `android/app/src/main/res/drawable/` (`company_rede_expressos.png`, `company_flixbus.png`, `company_cp.png`, `company_covilha_mobilidade.png`), mostrados em círculos. Sem um ficheiro, a app desenha um selo com as iniciais. São marcas registadas das respetivas companhias.
 
 ### Estado e pontos de integração
 
 - **Mapas (Robalo):** `MapPickerScreen` e `RouteSketch` são placeholders. O mapa real entra no mesmo espaço, usando `legs[].path` de cada troço.
 - **Autocomplete (Diogo):** `PlaceCatalog.search` é um catálogo local; trocar por chamada à API.
 - **Contrato:** não traz preço por troço nem número de paragens, por isso o detalhe da rota só mostra a duração de cada troço.
-- As pesquisas recentes só existem em memória.
+- As pesquisas recentes (até 8) ficam guardadas no telemóvel; só se guardam pesquisas com locais do catálogo.
+- No Windows, o `pandas` 3.x pode ser bloqueado pelo "Controlo de Aplicações"; se acontecer, usar `pip install "pandas==2.3.3"` no `venv` do `data-engine`.

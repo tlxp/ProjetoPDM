@@ -25,7 +25,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
+import com.covilhadesloca.ui.SplashScreen
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,6 +49,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.covilhadesloca.data.PlaceCatalog
 import com.covilhadesloca.data.TripMode
+import com.covilhadesloca.ui.Accent
 import com.covilhadesloca.ui.AppViewModel
 import com.covilhadesloca.ui.CovilhaTheme
 import com.covilhadesloca.ui.Field
@@ -78,14 +86,24 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CovilhaTheme {
-                Surface(Modifier.fillMaxSize(), color = Paper) { AppRoot() }
+                Surface(Modifier.fillMaxSize(), color = Paper) {
+                    val vm: AppViewModel = viewModel() // criado já no loading: aquece os dados das rotas
+                    var splash by remember { mutableStateOf(true) }
+                    LaunchedEffect(Unit) {
+                        delay(1900)
+                        splash = false
+                    }
+                    Crossfade(splash, animationSpec = tween(400), label = "splash") { loading ->
+                        if (loading) SplashScreen() else AppRoot(vm)
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun AppRoot(vm: AppViewModel = viewModel()) {
+private fun AppRoot(vm: AppViewModel) {
     val nav = rememberNavController()
     val current by nav.currentBackStackEntryAsState()
     val route = current?.destination?.route
@@ -197,7 +215,7 @@ private fun BarItem(label: String, icon: ImageVector, selected: Boolean, modifie
             .padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(icon, null, tint = if (selected) Ink else Muted)
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (selected) Ink else Muted)
+        Icon(icon, null, tint = if (selected) Accent else Muted)
+        Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (selected) Accent else Muted)
     }
 }

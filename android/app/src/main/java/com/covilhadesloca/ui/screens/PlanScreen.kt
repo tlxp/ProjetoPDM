@@ -1,12 +1,13 @@
 package com.covilhadesloca.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,17 +22,21 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.NearMe
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Train
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,14 +47,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.covilhadesloca.data.Place
 import com.covilhadesloca.data.PlaceCatalog
+import com.covilhadesloca.data.RecentSearch
 import com.covilhadesloca.data.TripMode
+import com.covilhadesloca.ui.Accent
 import com.covilhadesloca.ui.AppViewModel
 import com.covilhadesloca.ui.Field
 import com.covilhadesloca.ui.Ink
@@ -62,8 +71,9 @@ import com.covilhadesloca.ui.ScreenTitle
 import com.covilhadesloca.ui.Soft
 import com.covilhadesloca.ui.TimeDialog
 import com.covilhadesloca.ui.formatDeparture
+import com.covilhadesloca.ui.placeIcon
 
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PlanScreen(
     vm: AppViewModel,
@@ -79,7 +89,12 @@ fun PlanScreen(
     val originFocus = remember { FocusRequester() }
     val destFocus = remember { FocusRequester() }
 
-    // Mantém os campos de texto alinhados com o estado do ViewModel (atalhos, mapa, trocar).
+    // Abre com o teclado no primeiro campo vazio.
+    LaunchedEffect(Unit) {
+        if (vm.origin == null) originFocus.requestFocus() else if (vm.destination == null) destFocus.requestFocus()
+    }
+
+    // Mantém os campos de texto alinhados com o estado do ViewModel (atalhos, mapa, recentes, trocar).
     val originName = vm.origin?.name
     val destName = vm.destination?.name
     if (originName != null && originName != originText) originText = originName
@@ -98,20 +113,33 @@ fun PlanScreen(
 
     val query = if (active == Field.ORIGIN) originText else destText
     val activeChosen = if (active == Field.ORIGIN) vm.origin?.name == originText else vm.destination?.name == destText
-    val suggestions: List<Place> = when {
-        query.isBlank() || activeChosen -> emptyList()
-        else -> PlaceCatalog.search(query)
+    val typing = query.isNotBlank() && !activeChosen
+    val matches: List<Place> = if (typing) PlaceCatalog.search(query) else emptyList()
+
+    // Destinos/origens sugeridos conforme o campo ativo e o modo.
+    val suggested: List<Place> = when {
+        active == Field.DESTINATION -> PlaceCatalog.covilhaPlaces.filter {
+            it.name in listOf(
+                "Covilhã · Terminal Rodoviário", "Covilhã · Estação CP", "UBI", "Praça do Município",
+                "Jardim Público", "Hospital", "Serra Shopping", "Shopping Sporting",
+            )
+        }
+        vm.tripMode == TripMode.ARRIVE -> PlaceCatalog.cities.take(8)
+        else -> PlaceCatalog.covilhaPlaces.take(8)
     }
-    val recentPlaces = vm.recents.flatMap { listOf(it.origin, it.destination) }
-        .filter { it.name != "Localização atual" }.distinctBy { it.name }.take(5)
+    val suggestedTitle = when {
+        active == Field.DESTINATION -> "Destinos sugeridos"
+        vm.tripMode == TripMode.ARRIVE -> "De onde vens?"
+        else -> "Locais da cidade"
+    }
 
     Column(Modifier.fillMaxSize().imePadding()) {
-        ScreenTitle("Planear a viagem", onBack)
+        ScreenTitle("Planear viagem", onBack)
 
-        Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Pill(
                 if (vm.departure == null) "Partir agora" else "Partir às ${formatDeparture(vm.departure)}",
-                trailing = Icons.Filled.KeyboardArrowDown,
+                leading = Icons.Outlined.Schedule, trailing = Icons.Filled.KeyboardArrowDown,
             ) { showTime = true }
             Box {
                 Pill(
@@ -129,80 +157,94 @@ fun PlanScreen(
             }
         }
 
+        // Campos origem / destino
         Spacer(Modifier.height(16.dp))
         Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(
                 Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(Soft),
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Soft)
+                    .padding(vertical = 6.dp),
             ) {
                 PlaceField(
                     value = originText,
-                    placeholder = if (vm.tripMode == TripMode.ARRIVE) "Escolher cidade de origem" else "Origem",
-                    marker = { Box(Modifier.size(22.dp).border(5.dp, Ink, CircleShape)) },
+                    placeholder = if (vm.tripMode == TripMode.ARRIVE) "De onde vens?" else "Origem",
+                    bubbleColor = Ink,
+                    icon = Icons.Filled.NearMe,
                     focusRequester = originFocus,
                     onFocus = { active = Field.ORIGIN },
                     onChange = {
                         originText = it
                         if (vm.origin?.name != it) vm.setPlace(Field.ORIGIN, null)
                     },
+                    onClear = { originText = ""; vm.setPlace(Field.ORIGIN, null); originFocus.requestFocus() },
                 )
-                HorizontalDivider(color = Paper, thickness = 2.dp)
+                // pontinhos a ligar a origem ao destino
+                Column(Modifier.padding(start = 34.dp)) {
+                    repeat(3) {
+                        Box(Modifier.padding(vertical = 1.5.dp).size(3.dp).clip(CircleShape).background(LineGrey))
+                    }
+                }
                 PlaceField(
                     value = destText,
-                    placeholder = "Para onde?",
-                    marker = { Box(Modifier.size(20.dp).background(Ink)) },
+                    placeholder = "Para onde vais?",
+                    bubbleColor = Accent,
+                    icon = Icons.Filled.Place,
                     focusRequester = destFocus,
                     onFocus = { active = Field.DESTINATION },
                     onChange = {
                         destText = it
                         if (vm.destination?.name != it) vm.setPlace(Field.DESTINATION, null)
                     },
+                    onClear = { destText = ""; vm.setPlace(Field.DESTINATION, null); destFocus.requestFocus() },
                 )
             }
-            Spacer(Modifier.size(12.dp))
+            Spacer(Modifier.size(10.dp))
             Box(
-                Modifier.size(52.dp).clip(CircleShape).background(Soft)
+                Modifier.size(48.dp).clip(CircleShape).background(Soft)
                     .clickable { vm.swap(); originText = vm.origin?.name ?: ""; destText = vm.destination?.name ?: "" },
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.SwapVert, "Trocar origem e destino") }
         }
 
-        Spacer(Modifier.height(14.dp))
-        FlowRow(
-            Modifier.padding(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Pill("Camionagem") { choose(PlaceCatalog.busTerminal) }
-            Pill("Comboio") { choose(PlaceCatalog.trainStation) }
-            Pill("Escolher no mapa", leading = Icons.Outlined.LocationOn) { onPickOnMap(active) }
+        if (!typing) {
+            Spacer(Modifier.height(14.dp))
+            FlowRow(
+                Modifier.padding(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Pill("Terminal", leading = Icons.Filled.DirectionsBus) { choose(PlaceCatalog.busTerminal) }
+                Pill("Estação", leading = Icons.Filled.Train) { choose(PlaceCatalog.trainStation) }
+                Pill("No mapa", leading = Icons.Outlined.LocationOn) { onPickOnMap(active) }
+            }
         }
 
-        Spacer(Modifier.height(18.dp))
-        val listTitle = if (suggestions.isNotEmpty()) "Sugestões" else "Recentes"
-        val items = if (suggestions.isNotEmpty()) suggestions else if (query.isBlank()) recentPlaces else emptyList()
-        if (items.isNotEmpty()) {
-            Text(listTitle, color = Muted, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
-        }
-        LazyColumn(Modifier.weight(1f)) {
-            items(items) { place ->
-                Row(
-                    Modifier.fillMaxWidth().clickable { choose(place) }.padding(horizontal = 20.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        if (suggestions.isNotEmpty()) Icons.Outlined.LocationOn else Icons.Outlined.Schedule,
-                        null, Modifier.size(28.dp),
-                    )
-                    Spacer(Modifier.size(16.dp))
-                    Column {
-                        Text(place.name, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                        if (place.subtitle.isNotBlank()) Text(place.subtitle, color = Muted)
+        // Conteúdo: sugestões enquanto escreve; senão recentes + sugeridos
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp)) {
+            if (typing) {
+                if (matches.isEmpty()) {
+                    item { Text("Nenhum local encontrado.", color = Muted, modifier = Modifier.padding(20.dp)) }
+                }
+                items(matches) { place -> PlaceRow(place, icon = placeIcon(place)) { choose(place) } }
+            } else {
+                if (vm.recents.isNotEmpty()) {
+                    item { SectionTitle("Recentes") }
+                    items(vm.recents.take(4)) { r ->
+                        RecentRow(r) { vm.openRecent(r); onSearch() }
                     }
                 }
-                HorizontalDivider(color = Soft)
+                item { SectionTitle(suggestedTitle) }
+                items(suggested.chunked(2)) { pair ->
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        pair.forEach { place -> PlaceCard(place, Modifier.weight(1f)) { choose(place) } }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
             }
         }
 
@@ -222,30 +264,102 @@ fun PlanScreen(
 }
 
 @Composable
+private fun SectionTitle(text: String) {
+    Text(text, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 10.dp))
+}
+
+@Composable
 private fun PlaceField(
     value: String,
     placeholder: String,
-    marker: @Composable () -> Unit,
+    bubbleColor: Color,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
     focusRequester: FocusRequester,
     onFocus: () -> Unit,
     onChange: (String) -> Unit,
+    onClear: () -> Unit,
 ) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-        marker()
-        Spacer(Modifier.size(16.dp))
+    Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(40.dp).clip(CircleShape).background(bubbleColor), contentAlignment = Alignment.Center) {
+            Icon(icon, null, Modifier.size(21.dp), tint = Paper)
+        }
+        Spacer(Modifier.size(14.dp))
         Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) Text(placeholder, color = LineGrey, fontSize = 20.sp)
+            if (value.isEmpty()) Text(placeholder, color = LineGrey, fontSize = 19.sp)
             BasicTextField(
                 value = value,
                 onValueChange = onChange,
                 singleLine = true,
-                textStyle = TextStyle(fontSize = 20.sp, color = Ink, fontWeight = FontWeight.Medium),
+                textStyle = TextStyle(fontSize = 19.sp, color = Ink, fontWeight = FontWeight.Medium),
                 cursorBrush = SolidColor(Ink),
                 modifier = Modifier
                     .fillMaxWidth()
                     .focusRequester(focusRequester)
                     .onFocusChanged { if (it.isFocused) onFocus() },
             )
+        }
+        if (value.isNotEmpty()) {
+            Box(Modifier.size(32.dp).clip(CircleShape).clickable(onClick = onClear), contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.Close, "Limpar", Modifier.size(18.dp), tint = Muted)
+            }
+        }
+    }
+}
+
+/** Cartão de local sugerido (grelha de 2 colunas, como as companhias no Início). */
+@Composable
+private fun PlaceCard(place: Place, modifier: Modifier, onClick: () -> Unit) {
+    Row(
+        modifier
+            .clip(RoundedCornerShape(18.dp))
+            .background(Soft)
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(38.dp).clip(CircleShape).background(Paper), contentAlignment = Alignment.Center) {
+            Icon(placeIcon(place), null, Modifier.size(20.dp), tint = Accent)
+        }
+        Spacer(Modifier.size(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                place.name.removePrefix("Covilhã · "), fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
+                maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 17.sp,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlaceRow(place: Place, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(44.dp).clip(CircleShape).background(Soft), contentAlignment = Alignment.Center) {
+            Icon(icon, null, Modifier.size(22.dp), tint = Ink)
+        }
+        Spacer(Modifier.size(14.dp))
+        Column {
+            Text(place.name, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
+            if (place.subtitle.isNotBlank()) Text(place.subtitle, color = Muted, fontSize = 14.sp)
+        }
+    }
+}
+
+@Composable
+private fun RecentRow(r: RecentSearch, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(44.dp).clip(CircleShape).background(Soft), contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.Schedule, null, Modifier.size(22.dp), tint = Ink)
+        }
+        Spacer(Modifier.size(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(r.destination.name, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text("de ${r.origin.name}", color = Muted, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

@@ -29,7 +29,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.covilhadesloca.ui.Accent
+import com.covilhadesloca.ui.LegChip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -71,7 +74,7 @@ fun ResultsScreen(
             Column(Modifier.weight(1f)) {
                 Text(
                     "${vm.origin?.name ?: "—"} → ${vm.destination?.name ?: "—"}",
-                    fontWeight = FontWeight.Bold, fontSize = 19.sp, maxLines = 2,
+                    fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 2,
                 )
                 val day = "Hoje · " + if (vm.departure == null) "Partir agora" else "Partir às ${formatDeparture(vm.departure)}"
                 Text(day, color = Muted)
@@ -96,14 +99,10 @@ fun ResultsScreen(
             )
             is ResultsState.Success -> {
                 val badges = badgesFor(state.options)
-                FlowRow(
-                    Modifier.padding(horizontal = 20.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Pill("Mais rápido", selected = vm.sortBy == SortBy.DURATION) { vm.changeSort(SortBy.DURATION) }
-                    Pill("Mais barato", selected = vm.sortBy == SortBy.PRICE) { vm.changeSort(SortBy.PRICE) }
-                    Pill("Chegada mais cedo", selected = vm.sortBy == SortBy.ARRIVAL) { vm.changeSort(SortBy.ARRIVAL) }
+                Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill("Mais rápido", Modifier.weight(1f), horizontalPadding = 6.dp, fontSize = 15.sp, selected = vm.sortBy == SortBy.DURATION) { vm.changeSort(SortBy.DURATION) }
+                    Pill("Mais barato", Modifier.weight(1f), horizontalPadding = 6.dp, fontSize = 15.sp, selected = vm.sortBy == SortBy.PRICE) { vm.changeSort(SortBy.PRICE) }
+                    Pill("Mais cedo", Modifier.weight(1f), horizontalPadding = 6.dp, fontSize = 15.sp, selected = vm.sortBy == SortBy.ARRIVAL) { vm.changeSort(SortBy.ARRIVAL) }
                 }
                 Spacer(Modifier.height(16.dp))
                 LazyColumn(
@@ -127,7 +126,7 @@ fun ResultsScreen(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RouteCard(option: RouteOption, badges: List<String>, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(24.dp)
     Column(
         Modifier
             .fillMaxWidth()
@@ -136,28 +135,29 @@ private fun RouteCard(option: RouteOption, badges: List<String>, onClick: () -> 
             .clickable(onClick = onClick)
             .padding(20.dp),
     ) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        if (badges.isNotEmpty()) {
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                badges.forEach { Badge(it, Ink) }
+            }
+            Spacer(Modifier.height(12.dp))
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text("${option.departureTime} → ${option.arrivalTime}", fontSize = 26.sp, fontWeight = FontWeight.Bold)
             Text(formatPrice(option.priceEuros), fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.height(6.dp))
-        Text("${formatDuration(option.durationMinutes)} · ${formatTransfers(option.transfers)}", color = Muted, fontSize = 17.sp)
-        Spacer(Modifier.height(12.dp))
+        Text("${formatDuration(option.durationMinutes)} · ${formatTransfers(option.transfers)}", color = Muted, fontSize = 16.sp)
+        Spacer(Modifier.height(14.dp))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            option.legs.forEachIndexed { i, leg ->
-                if (i > 0) Text("→", color = Muted, fontSize = 18.sp)
-                OperatorChip(legChipLabel(leg))
-            }
-        }
-        if (badges.isNotEmpty()) {
-            Spacer(Modifier.height(10.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-                badges.forEach { Badge(it) }
-            }
+            option.legs.forEach { LegChip(it) }
         }
     }
 }

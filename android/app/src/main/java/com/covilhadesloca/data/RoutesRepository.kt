@@ -1,5 +1,6 @@
 package com.covilhadesloca.data
 
+import android.content.Context
 import java.io.IOException
 
 object AppConfig {
@@ -14,6 +15,9 @@ object AppConfig {
 class NetworkException(message: String? = null, cause: Throwable? = null) : IOException(message, cause)
 
 interface RoutesRepository {
+    /** Prepara os dados em segundo plano (chamado durante o ecrã de loading). */
+    suspend fun warmUp() {}
+
     /**
      * @param departureTime "now" | "HH:MM" | "YYYY-MM-DDTHH:MM" (igual ao contrato da API)
      * @return lista vazia se não houver rotas
@@ -27,5 +31,5 @@ interface RoutesRepository {
     ): List<RouteOption>
 }
 
-fun createRepository(): RoutesRepository =
-    if (AppConfig.USE_MOCK) MockRoutesRepository() else RemoteRoutesRepository(AppConfig.BASE_URL)
+fun createRepository(context: Context): RoutesRepository =
+    if (AppConfig.USE_MOCK) MockRoutesRepository(context) else RemoteRoutesRepository(AppConfig.BASE_URL)
