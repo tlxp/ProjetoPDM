@@ -1,0 +1,7 @@
+{
+  "origin": "Covilha",
+  "destination": "Aeroporto de Lisboa",
+  "date": "2026-10-28",
+  "status": "err:RuntimeError:autocomplete '#DestinationStopSearchField' sem match para 'Aeroporto de Lisboa' (viu: [])",
+  "cards": []
+}

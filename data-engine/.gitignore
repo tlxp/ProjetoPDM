@@ -8,3 +8,5 @@ data/gtfs/**/*.txt
 data/covilha/*.json
 data/covilha/pdfs/*.pdf
 data/tessdata/*.traineddata
+data/intercity/*.json
+data/intercity/.cf_profile/

@@ -1,0 +1,7 @@
+{
+  "origin": "Covilha",
+  "destination": "Abrantes",
+  "date": "2026-10-28",
+  "status": "err:RuntimeError:set_date: dia 28 indisponível (dias vistos: [])",
+  "cards": []
+}

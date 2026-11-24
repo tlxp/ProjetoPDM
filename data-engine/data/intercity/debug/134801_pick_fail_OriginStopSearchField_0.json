@@ -1,0 +1,17 @@
+{
+  "url": "https://rede-expressos.pt/pt",
+  "value": "",
+  "readonly": false,
+  "disabled": false,
+  "placeholder": "",
+  "rect": {
+    "x": 368.5,
+    "y": 476,
+    "w": 182,
+    "h": 62
+  },
+  "opts": [],
+  "listbox_html": [],
+  "near_html": "<div class=\"MuiInputBase-root MuiOutlinedInput-root MuiAutocomplete-inputRoot jss35 MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd\"><input aria-invalid=\"false\" autocomplete=\"off\" id=\"OriginStopSearchField\" type=\"text\" class=\"MuiInputBase-input MuiOutlinedInput-input MuiAutocomplete-input jss34 MuiAutocomplete-inputFocused MuiInputBase-inputAdornedEnd MuiOutlinedInput-inputAdornedEnd\" aria-autocomplete=\"list\" autocapitalize=\"none\" spellcheck=\"false\" value=\"\"><div class=\"MuiAutocomplete-endAdornment\"><button class=\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator\" tabindex=\"-1\" type=\"button\" aria-label=\"Clear\" title=\"Clear\"><span class=\"MuiIconButton-label\"><svg class=\"MuiSvgIcon-root MuiSvgIcon-fontSizeSmall\" focusable=\"false\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z\"></path></svg></span><span class=\"MuiTouchRipple-root\"></span></button><button class=\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-popupIndicator\" tabindex=\"-1\" type=\"button\" aria-label=\"Open\" title=\"Open\"><span class=\"MuiIconButton-label\"><svg class=\"MuiSvgIcon-root\" focusable=\"false\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 10l5 5 5-5z\"></path></svg></span><span class=\"MuiTouchRipple-root\"></span></button></div><fieldset aria-hidden=\"true\" class=\"jss39 MuiOutlinedInput-notchedOutline\"><legend class=\"jss41\"><span>Se",
+  "body_preview": "Notícias\nRFlex\nRevalidações\nDescarregar\nSegue a tua Viagem\nReembolsos\nRede Expressos\nEntrar\n\nSem taxas e taxinhas!\n\nNós garantimos ZERO taxas de serviço na compra das tuas viagens! Sem surpresas\n\nPlanos mudam? Zero stress.\n\nMais flexibilidade na tua reserva, com reembolsos até 100% sem taxas adicionais\n\nPrevious\nNext\nNacional\nInternacional\nSelecione Origem\nSelecione Destino\n\nNavigate forward to interact with the calendar and select a date. Press the question mark key to get the keyboard shortcut"
+}

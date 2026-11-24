@@ -28,7 +28,11 @@ atualizá-lo à mão ocasionalmente — discutir com a equipa antes de escolher.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
+
+_CACHE = Path(__file__).resolve().parents[2] / "data" / "intercity" / "rede_expressos.json"
 
 
 @dataclass
@@ -89,18 +93,47 @@ KNOWN_DEPARTURES: list[IntercityDeparture] = [
 ]
 
 
+def _load_scraped_rede_expressos() -> list[IntercityDeparture]:
+    """Lê o cache produzido por `rede_expressos_scraper.py` (se existir).
+    Ignora os campos extra do scraper (date, duration_minutes)."""
+    if not _CACHE.exists():
+        return []
+    try:
+        rows = json.loads(_CACHE.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return []
+    out: list[IntercityDeparture] = []
+    for r in rows:
+        try:
+            out.append(IntercityDeparture(
+                operator=r["operator"],
+                origin=r["origin"],
+                destination=r["destination"],
+                departure_time=r["departure_time"],
+                arrival_time=r.get("arrival_time", ""),
+                price_euros=r.get("price_euros"),
+            ))
+        except KeyError:
+            continue
+    return out
+
+
 def load_intercity_routes() -> list[IntercityDeparture]:
-    """Lista curada à mão (ver KNOWN_DEPARTURES) — sem GTFS/API para nenhum
-    dos dois operadores, ver docstring do módulo."""
-    return KNOWN_DEPARTURES
+    """Scraped Rede Expressos (quando o cache existe) + KNOWN_DEPARTURES para
+    pares (operator, origem, destino) que o scrape não cobre. FlixBus continua
+    manual até existir fonte real."""
+    scraped = _load_scraped_rede_expressos()
+    covered = {(d.operator, d.origin, d.destination) for d in scraped}
+    return scraped + [k for k in KNOWN_DEPARTURES if (k.operator, k.origin, k.destination) not in covered]
 
 
 def scrape_rede_expressos(origin: str, destination: str) -> list[IntercityDeparture]:
-    """TODO(Zé, decisão de equipa): rede-expressos.pt bloqueia pedidos HTTP
-    simples (403, provável Cloudflare) — precisa de Playwright/Selenium para
-    passar por um browser real. Avaliar custo/benefício antes de implementar.
-    """
-    raise NotImplementedError("scrape_rede_expressos ainda não está implementado")
+    """Ver `src/sources/rede_expressos_scraper.py` — scraper nodriver que
+    descobre destinos e extrai horários. Correr à parte; o cache alimenta
+    `load_intercity_routes()`."""
+    raise NotImplementedError(
+        "Correr: python src/sources/rede_expressos_scraper.py --origin 'Covilhã'"
+    )
 
 
 def scrape_flixbus(origin: str, destination: str) -> list[IntercityDeparture]:
