@@ -42,16 +42,19 @@ object LocationService {
     suspend fun current(context: Context): Coordinates? {
         if (!hasPermission(context)) return null
         val client = LocationServices.getFusedLocationProviderClient(context)
-        val fresh = withTimeoutOrNull(8_000) {
-            val cts = CancellationTokenSource()
-            try {
-                client.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, cts.token).awaitOrNull()
-            } finally {
-                cts.cancel()
+        // Sem Google Play Services (ex.: LineageOS) o cliente falha: cai para o LocationManager.
+        val fresh = runCatching {
+            withTimeoutOrNull(8_000) {
+                val cts = CancellationTokenSource()
+                try {
+                    client.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, cts.token).awaitOrNull()
+                } finally {
+                    cts.cancel()
+                }
             }
-        }
-        val loc = fresh ?: client.lastLocation.awaitOrNull()
-        return loc?.let { Coordinates(it.latitude, it.longitude) } ?: lastKnownFromSystem(context)
+        }.getOrNull()
+        val loc = fresh ?: runCatching { client.lastLocation.awaitOrNull() }.getOrNull()
+        return loc?.let { Coordinates(it.latitude, it.longitude) } ?: lastKnownFromSystem(context) ?: freshFromSystem(context)
     }
 
     /** Atualizações contínuas (a cada ~5 s) enquanto houver quem esteja a recolher o Flow. */
@@ -78,6 +81,30 @@ object LocationService {
         } catch (_: SecurityException) {
         }
         awaitClose { client.removeLocationUpdates(callback) }
+    }
+
+    /** Leitura nova a todos os fornecedores ativos (o primeiro resultado ganha, 15 s de limite). */
+    @SuppressLint("MissingPermission")
+    private suspend fun freshFromSystem(context: Context): Coordinates? {
+        if (!hasPermission(context)) return null
+        val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val providers = lm.getProviders(true).filter { it != LocationManager.PASSIVE_PROVIDER }
+        if (providers.isEmpty()) return null
+        return withTimeoutOrNull(15_000) {
+            suspendCancellableCoroutine<Coordinates?> { cont ->
+                val signal = android.os.CancellationSignal()
+                var pending = providers.size
+                cont.invokeOnCancellation { signal.cancel() }
+                providers.forEach { p ->
+                    androidx.core.location.LocationManagerCompat.getCurrentLocation(
+                        lm, p, signal, androidx.core.content.ContextCompat.getMainExecutor(context),
+                    ) { loc ->
+                        if (loc != null && cont.isActive) { signal.cancel(); cont.resume(Coordinates(loc.latitude, loc.longitude)) }
+                        else if (--pending == 0 && cont.isActive) cont.resume(null)
+                    }
+                }
+            }
+        }
     }
 
     @SuppressLint("MissingPermission")
