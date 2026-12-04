@@ -58,6 +58,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
+import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
 import com.covilhadesloca.data.Companies
 import com.covilhadesloca.data.Company
 import com.covilhadesloca.data.TripMode
@@ -90,13 +95,14 @@ fun HomeScreen(
     var selectedCompany by remember { mutableStateOf<Company?>(null) }
 
     fun useCurrentLocation() {
-        val loc = lastKnownLocation(context)
-        if (loc == null) {
-            onLocationDenied()
-        } else {
+        fun apply(loc: Location) {
             vm.setPlace(Field.ORIGIN, vm.currentLocationPlace(loc.latitude, loc.longitude))
             onSearch()
         }
+        val last = lastKnownLocation(context)
+        if (last != null) return apply(last)
+        // Sem posição em cache (comum em telemóveis sem Google): pede uma leitura nova.
+        requestFreshLocation(context, onFix = ::apply, onFail = onLocationDenied)
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -339,4 +345,28 @@ private fun lastKnownLocation(context: Context): Location? {
     if (!granted) return null
     val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     return lm.getProviders(true).mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time }
+}
+
+/** Pede uma leitura nova a todos os fornecedores ativos; o primeiro resultado ganha, 15 s de limite. */
+@SuppressLint("MissingPermission")
+private fun requestFreshLocation(context: Context, onFix: (Location) -> Unit, onFail: () -> Unit) {
+    val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    val providers = lm.getProviders(true).filter { it != LocationManager.PASSIVE_PROVIDER }
+    if (providers.isEmpty()) return onFail()
+    val handler = Handler(Looper.getMainLooper())
+    val signal = CancellationSignal()
+    var done = false
+    var pending = providers.size
+    fun finish(loc: Location?) {
+        if (done) return
+        if (loc == null && --pending > 0) return
+        done = true
+        signal.cancel()
+        handler.removeCallbacksAndMessages(null)
+        if (loc != null) onFix(loc) else onFail()
+    }
+    handler.postDelayed({ pending = 1; finish(null) }, 15_000)
+    providers.forEach {
+        LocationManagerCompat.getCurrentLocation(lm, it, signal, ContextCompat.getMainExecutor(context)) { loc -> finish(loc) }
+    }
 }
