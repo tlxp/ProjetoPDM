@@ -15,7 +15,9 @@ function sortRoutes(routes: RouteOption[], sortBy: SearchRoutesRequest["sortBy"]
   }
 }
 
-export function postRotas(req: Request, res: Response) {
+const ENGINE_URL = process.env.ENGINE_URL ?? "http://127.0.0.1:8001";
+
+export async function postRotas(req: Request, res: Response) {
   const body = req.body as Partial<SearchRoutesRequest>;
 
   if (!body.origin || !body.destination) {

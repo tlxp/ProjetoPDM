@@ -2,6 +2,7 @@ import React from "react";
 import { View, Text, FlatList, StyleSheet } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../navigation";
+import RouteMap from "../components/RouteMap";
 
 type Props = NativeStackScreenProps<RootStackParamList, "RouteDetail">;
 
@@ -17,9 +18,8 @@ export default function RouteDetailScreen({ route }: Props) {
 
   return (
     <View style={styles.container}>
-      {/* TODO(Robalo): trocar por <RouteMap legs={routeOption.legs} /> quando o componente de mapa estiver pronto. */}
-      <View style={styles.mapPlaceholder}>
-        <Text style={styles.mapPlaceholderText}>Mapa do trajeto (a integrar)</Text>
+      <View style={styles.map}>
+        <RouteMap legs={routeOption.legs} />
       </View>
 
       <View style={styles.summary}>
@@ -49,13 +49,7 @@ export default function RouteDetailScreen({ route }: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  mapPlaceholder: {
-    height: 220,
-    backgroundColor: "#e5e7eb",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  mapPlaceholderText: { color: "#6b7280" },
+  map: { height: 260 },
   summary: {
     flexDirection: "row",
     justifyContent: "space-around",
