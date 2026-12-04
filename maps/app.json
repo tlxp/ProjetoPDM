@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Maps Demo",
+    "slug": "transportes-maps",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "config": {
+        "googleMaps": {
+          "apiKey": "SUBSTITUIR_PELA_TUA_CHAVE"
+        }
+      }
+    }
+  }
+}

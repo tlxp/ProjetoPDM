@@ -1,0 +1,2458 @@
+{
+ "operador": "CP - Comboios de Portugal",
+ "fonte": "GTFS publico.cp.pt/gtfs/gtfs.zip (igual aos PDFs Linha da Beira Baixa e Linha da Beira Alta, em vigor desde 2026-09-20)",
+ "linhas": [
+  "Linha da Beira Baixa",
+  "Linha da Beira Alta (ramal Guarda-Covilhã)"
+ ],
+ "servicos": {
+  "540_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "541_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "542_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "543_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "544_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "545_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261126"
+  },
+  "545_20261127": {
+   "dias_semana": [
+    "friday",
+    "saturday"
+   ],
+   "inicio": "20261127",
+   "fim": "20261128"
+  },
+  "545_20261129": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20261129",
+   "fim": "20261212"
+  },
+  "5620_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "5621_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "5670_20260920": {
+   "dias_semana": [
+    "monday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "5674_20251214": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20251214",
+   "fim": "20261212"
+  },
+  "5677_20260101": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260101",
+   "fim": "20261212"
+  },
+  "5682_20260810": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260810",
+   "fim": "20261212"
+  },
+  "5683_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "5684_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  },
+  "5685_20260920": {
+   "dias_semana": [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+   ],
+   "inicio": "20260920",
+   "fim": "20261212"
+  }
+ },
+ "excecoes": [
+  {
+   "servico": "5670_20260920",
+   "data": "20261005",
+   "tipo": "removido"
+  }
+ ],
+ "comboios": [
+  {
+   "numero": "5670",
+   "categoria": "R",
+   "destino": "Castelo Branco",
+   "servico": "5670_20260920",
+   "paragens": [
+    {
+     "paragem": "Covilha",
+     "chegada": "04:50",
+     "partida": "04:50",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Tortosendo",
+     "chegada": "04:54",
+     "partida": "04:55",
+     "lat": 40.23906464,
+     "lon": -7.512338617
+    },
+    {
+     "paragem": "Alcaria",
+     "chegada": "04:59",
+     "partida": "05:00",
+     "lat": 40.2004866,
+     "lon": -7.517460655
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "05:06",
+     "partida": "05:06",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Donas",
+     "chegada": "05:09",
+     "partida": "05:09",
+     "lat": 40.13262017,
+     "lon": -7.473607268
+    },
+    {
+     "paragem": "Alcaide",
+     "chegada": "05:11",
+     "partida": "05:12",
+     "lat": 40.13389703,
+     "lon": -7.448787673
+    },
+    {
+     "paragem": "Fatela - Penamacor",
+     "chegada": "05:15",
+     "partida": "05:16",
+     "lat": 40.14924761,
+     "lon": -7.410385433
+    },
+    {
+     "paragem": "Vale de Prazeres",
+     "chegada": "05:21",
+     "partida": "05:21",
+     "lat": 40.11474119,
+     "lon": -7.424148617
+    },
+    {
+     "paragem": "Alpedrinha",
+     "chegada": "05:25",
+     "partida": "05:25",
+     "lat": 40.09515928,
+     "lon": -7.461950864
+    },
+    {
+     "paragem": "Castelo Novo",
+     "chegada": "05:29",
+     "partida": "05:29",
+     "lat": 40.06440903,
+     "lon": -7.460744275
+    },
+    {
+     "paragem": "Soalheira",
+     "chegada": "05:33",
+     "partida": "05:34",
+     "lat": 40.02688727,
+     "lon": -7.455327712
+    },
+    {
+     "paragem": "Lardosa",
+     "chegada": "05:37",
+     "partida": "05:38",
+     "lat": 39.98865827,
+     "lon": -7.44091602
+    },
+    {
+     "paragem": "Alcains",
+     "chegada": "05:44",
+     "partida": "05:44",
+     "lat": 39.91996649,
+     "lon": -7.436148778
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "05:53",
+     "partida": "05:53",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    }
+   ]
+  },
+  {
+   "numero": "540",
+   "categoria": "IC",
+   "destino": "Lisboa Santa Apolonia",
+   "servico": "540_20260920",
+   "paragens": [
+    {
+     "paragem": "Guarda",
+     "chegada": "07:02",
+     "partida": "07:02",
+     "lat": 40.5515,
+     "lon": -7.23934
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "07:07",
+     "partida": "07:08",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "07:16",
+     "partida": "07:17",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "07:22",
+     "partida": "07:23",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "07:30",
+     "partida": "07:31",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "07:35",
+     "partida": "07:36",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "07:47",
+     "partida": "07:48",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "08:01",
+     "partida": "08:02",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "08:37",
+     "partida": "08:38",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "09:01",
+     "partida": "09:02",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "09:59",
+     "partida": "10:00",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Entroncamento",
+     "chegada": "10:20",
+     "partida": "10:21",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    },
+    {
+     "paragem": "Santarem",
+     "chegada": "10:39",
+     "partida": "10:40",
+     "lat": 39.24210129,
+     "lon": -8.675236816
+    },
+    {
+     "paragem": "Vila Franca de Xira",
+     "chegada": "11:00",
+     "partida": "11:01",
+     "lat": 38.95513471,
+     "lon": -8.986308476
+    },
+    {
+     "paragem": "Lisboa Oriente",
+     "chegada": "11:13",
+     "partida": "11:14",
+     "lat": 38.76775932,
+     "lon": -9.099094751
+    },
+    {
+     "paragem": "Lisboa Santa Apolonia",
+     "chegada": "11:20",
+     "partida": "11:20",
+     "lat": 38.71584,
+     "lon": -9.120748
+    }
+   ]
+  },
+  {
+   "numero": "5683",
+   "categoria": "R",
+   "destino": "Guarda",
+   "servico": "5683_20260920",
+   "paragens": [
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "06:49",
+     "partida": "06:49",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Alcains",
+     "chegada": "06:58",
+     "partida": "06:58",
+     "lat": 39.91996649,
+     "lon": -7.436148778
+    },
+    {
+     "paragem": "Lardosa",
+     "chegada": "07:04",
+     "partida": "07:04",
+     "lat": 39.98865827,
+     "lon": -7.44091602
+    },
+    {
+     "paragem": "Soalheira",
+     "chegada": "07:08",
+     "partida": "07:08",
+     "lat": 40.02688727,
+     "lon": -7.455327712
+    },
+    {
+     "paragem": "Castelo Novo",
+     "chegada": "07:13",
+     "partida": "07:13",
+     "lat": 40.06440903,
+     "lon": -7.460744275
+    },
+    {
+     "paragem": "Alpedrinha",
+     "chegada": "07:17",
+     "partida": "07:18",
+     "lat": 40.09515928,
+     "lon": -7.461950864
+    },
+    {
+     "paragem": "Vale de Prazeres",
+     "chegada": "07:22",
+     "partida": "07:22",
+     "lat": 40.11474119,
+     "lon": -7.424148617
+    },
+    {
+     "paragem": "Fatela - Penamacor",
+     "chegada": "07:27",
+     "partida": "07:28",
+     "lat": 40.14924761,
+     "lon": -7.410385433
+    },
+    {
+     "paragem": "Alcaide",
+     "chegada": "07:31",
+     "partida": "07:31",
+     "lat": 40.13389703,
+     "lon": -7.448787673
+    },
+    {
+     "paragem": "Donas",
+     "chegada": "07:34",
+     "partida": "07:34",
+     "lat": 40.13262017,
+     "lon": -7.473607268
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "07:37",
+     "partida": "07:37",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Alcaria",
+     "chegada": "07:43",
+     "partida": "07:43",
+     "lat": 40.2004866,
+     "lon": -7.517460655
+    },
+    {
+     "paragem": "Tortosendo",
+     "chegada": "07:48",
+     "partida": "07:53",
+     "lat": 40.23906464,
+     "lon": -7.512338617
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "07:58",
+     "partida": "07:59",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "08:10",
+     "partida": "08:10",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "08:14",
+     "partida": "08:15",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "08:23",
+     "partida": "08:23",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "08:29",
+     "partida": "08:29",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "08:37",
+     "partida": "08:38",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Guarda",
+     "chegada": "08:44",
+     "partida": "08:44",
+     "lat": 40.5515,
+     "lon": -7.23934
+    }
+   ]
+  },
+  {
+   "numero": "5620",
+   "categoria": "R",
+   "destino": "Entroncamento",
+   "servico": "5620_20260920",
+   "paragens": [
+    {
+     "paragem": "Covilha",
+     "chegada": "08:55",
+     "partida": "08:55",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Tortosendo",
+     "chegada": "08:59",
+     "partida": "09:00",
+     "lat": 40.23906464,
+     "lon": -7.512338617
+    },
+    {
+     "paragem": "Alcaria",
+     "chegada": "09:04",
+     "partida": "09:05",
+     "lat": 40.2004866,
+     "lon": -7.517460655
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "09:11",
+     "partida": "09:11",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Donas",
+     "chegada": "09:14",
+     "partida": "09:14",
+     "lat": 40.13262017,
+     "lon": -7.473607268
+    },
+    {
+     "paragem": "Alcaide",
+     "chegada": "09:16",
+     "partida": "09:17",
+     "lat": 40.13389703,
+     "lon": -7.448787673
+    },
+    {
+     "paragem": "Fatela - Penamacor",
+     "chegada": "09:20",
+     "partida": "09:21",
+     "lat": 40.14924761,
+     "lon": -7.410385433
+    },
+    {
+     "paragem": "Vale de Prazeres",
+     "chegada": "09:26",
+     "partida": "09:26",
+     "lat": 40.11474119,
+     "lon": -7.424148617
+    },
+    {
+     "paragem": "Alpedrinha",
+     "chegada": "09:30",
+     "partida": "09:30",
+     "lat": 40.09515928,
+     "lon": -7.461950864
+    },
+    {
+     "paragem": "Castelo Novo",
+     "chegada": "09:34",
+     "partida": "09:34",
+     "lat": 40.06440903,
+     "lon": -7.460744275
+    },
+    {
+     "paragem": "Soalheira",
+     "chegada": "09:38",
+     "partida": "09:39",
+     "lat": 40.02688727,
+     "lon": -7.455327712
+    },
+    {
+     "paragem": "Lardosa",
+     "chegada": "09:42",
+     "partida": "09:43",
+     "lat": 39.98865827,
+     "lon": -7.44091602
+    },
+    {
+     "paragem": "Alcains",
+     "chegada": "09:49",
+     "partida": "09:54",
+     "lat": 39.91996649,
+     "lon": -7.436148778
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "10:04",
+     "partida": "10:06",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Benquerencas",
+     "chegada": "10:11",
+     "partida": "10:12",
+     "lat": 39.78821962,
+     "lon": -7.562216282
+    },
+    {
+     "paragem": "Retaxo",
+     "chegada": "10:15",
+     "partida": "10:15",
+     "lat": 39.7696633,
+     "lon": -7.59124592
+    },
+    {
+     "paragem": "Sarnadas",
+     "chegada": "10:18",
+     "partida": "10:19",
+     "lat": 39.75638119,
+     "lon": -7.62375233
+    },
+    {
+     "paragem": "Tojeirinha",
+     "chegada": "10:25",
+     "partida": "10:25",
+     "lat": 39.71676094,
+     "lon": -7.681784545
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "10:33",
+     "partida": "10:39",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Fratel",
+     "chegada": "10:45",
+     "partida": "10:45",
+     "lat": 39.61401405,
+     "lon": -7.71573632
+    },
+    {
+     "paragem": "Barca da Amieira - Envendos",
+     "chegada": "10:58",
+     "partida": "10:59",
+     "lat": 39.5259749,
+     "lon": -7.835013933
+    },
+    {
+     "paragem": "Belver",
+     "chegada": "11:11",
+     "partida": "11:11",
+     "lat": 39.49198141,
+     "lon": -7.958705847
+    },
+    {
+     "paragem": "Barragem de Belver",
+     "chegada": "11:15",
+     "partida": "11:16",
+     "lat": 39.48197647,
+     "lon": -8.001238005
+    },
+    {
+     "paragem": "Alvega - Ortiga",
+     "chegada": "11:20",
+     "partida": "11:20",
+     "lat": 39.47233585,
+     "lon": -8.044685803
+    },
+    {
+     "paragem": "Mouriscas - A",
+     "chegada": "11:23",
+     "partida": "11:24",
+     "lat": 39.4678272,
+     "lon": -8.085016436
+    },
+    {
+     "paragem": "Alferrarede",
+     "chegada": "11:32",
+     "partida": "11:32",
+     "lat": 39.47369892,
+     "lon": -8.186865353
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "11:37",
+     "partida": "11:38",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Tramagal",
+     "chegada": "11:43",
+     "partida": "11:43",
+     "lat": 39.46042245,
+     "lon": -8.248029001
+    },
+    {
+     "paragem": "Santa Margarida",
+     "chegada": "11:49",
+     "partida": "11:54",
+     "lat": 39.44765983,
+     "lon": -8.296518118
+    },
+    {
+     "paragem": "Praia do Ribatejo",
+     "chegada": "11:59",
+     "partida": "12:00",
+     "lat": 39.46718193,
+     "lon": -8.347634954
+    },
+    {
+     "paragem": "Almourol",
+     "chegada": "12:03",
+     "partida": "12:03",
+     "lat": 39.46226484,
+     "lon": -8.374015632
+    },
+    {
+     "paragem": "Tancos",
+     "chegada": "12:06",
+     "partida": "12:06",
+     "lat": 39.46124096,
+     "lon": -8.395342037
+    },
+    {
+     "paragem": "Barquinha",
+     "chegada": "12:09",
+     "partida": "12:10",
+     "lat": 39.46158832,
+     "lon": -8.435216876
+    },
+    {
+     "paragem": "Entroncamento",
+     "chegada": "12:14",
+     "partida": "12:14",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    }
+   ]
+  },
+  {
+   "numero": "5621",
+   "categoria": "R",
+   "destino": "Covilha",
+   "servico": "5621_20260920",
+   "paragens": [
+    {
+     "paragem": "Entroncamento",
+     "chegada": "07:35",
+     "partida": "07:35",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    },
+    {
+     "paragem": "Barquinha",
+     "chegada": "07:39",
+     "partida": "07:40",
+     "lat": 39.46158832,
+     "lon": -8.435216876
+    },
+    {
+     "paragem": "Tancos",
+     "chegada": "07:43",
+     "partida": "07:43",
+     "lat": 39.46124096,
+     "lon": -8.395342037
+    },
+    {
+     "paragem": "Almourol",
+     "chegada": "07:45",
+     "partida": "07:46",
+     "lat": 39.46226484,
+     "lon": -8.374015632
+    },
+    {
+     "paragem": "Praia do Ribatejo",
+     "chegada": "07:49",
+     "partida": "07:49",
+     "lat": 39.46718193,
+     "lon": -8.347634954
+    },
+    {
+     "paragem": "Santa Margarida",
+     "chegada": "07:54",
+     "partida": "07:54",
+     "lat": 39.44765983,
+     "lon": -8.296518118
+    },
+    {
+     "paragem": "Tramagal",
+     "chegada": "07:59",
+     "partida": "08:00",
+     "lat": 39.46042245,
+     "lon": -8.248029001
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "08:04",
+     "partida": "08:05",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Alferrarede",
+     "chegada": "08:11",
+     "partida": "08:12",
+     "lat": 39.47369892,
+     "lon": -8.186865353
+    },
+    {
+     "paragem": "Mouriscas - A",
+     "chegada": "08:21",
+     "partida": "08:21",
+     "lat": 39.4678272,
+     "lon": -8.085016436
+    },
+    {
+     "paragem": "Alvega - Ortiga",
+     "chegada": "08:25",
+     "partida": "08:25",
+     "lat": 39.47233585,
+     "lon": -8.044685803
+    },
+    {
+     "paragem": "Barragem de Belver",
+     "chegada": "08:30",
+     "partida": "08:30",
+     "lat": 39.48197647,
+     "lon": -8.001238005
+    },
+    {
+     "paragem": "Belver",
+     "chegada": "08:35",
+     "partida": "08:35",
+     "lat": 39.49198141,
+     "lon": -7.958705847
+    },
+    {
+     "paragem": "Barca da Amieira - Envendos",
+     "chegada": "08:47",
+     "partida": "08:48",
+     "lat": 39.5259749,
+     "lon": -7.835013933
+    },
+    {
+     "paragem": "Fratel",
+     "chegada": "09:02",
+     "partida": "09:08",
+     "lat": 39.61401405,
+     "lon": -7.71573632
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "09:14",
+     "partida": "09:15",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Tojeirinha",
+     "chegada": "09:22",
+     "partida": "09:23",
+     "lat": 39.71676094,
+     "lon": -7.681784545
+    },
+    {
+     "paragem": "Sarnadas",
+     "chegada": "09:30",
+     "partida": "09:30",
+     "lat": 39.75638119,
+     "lon": -7.62375233
+    },
+    {
+     "paragem": "Retaxo",
+     "chegada": "09:33",
+     "partida": "09:34",
+     "lat": 39.7696633,
+     "lon": -7.59124592
+    },
+    {
+     "paragem": "Benquerencas",
+     "chegada": "09:37",
+     "partida": "09:37",
+     "lat": 39.78821962,
+     "lon": -7.562216282
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "09:43",
+     "partida": "09:44",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Alcains",
+     "chegada": "09:53",
+     "partida": "09:53",
+     "lat": 39.91996649,
+     "lon": -7.436148778
+    },
+    {
+     "paragem": "Lardosa",
+     "chegada": "09:59",
+     "partida": "09:59",
+     "lat": 39.98865827,
+     "lon": -7.44091602
+    },
+    {
+     "paragem": "Soalheira",
+     "chegada": "10:03",
+     "partida": "10:03",
+     "lat": 40.02688727,
+     "lon": -7.455327712
+    },
+    {
+     "paragem": "Castelo Novo",
+     "chegada": "10:08",
+     "partida": "10:08",
+     "lat": 40.06440903,
+     "lon": -7.460744275
+    },
+    {
+     "paragem": "Alpedrinha",
+     "chegada": "10:12",
+     "partida": "10:13",
+     "lat": 40.09515928,
+     "lon": -7.461950864
+    },
+    {
+     "paragem": "Vale de Prazeres",
+     "chegada": "10:17",
+     "partida": "10:17",
+     "lat": 40.11474119,
+     "lon": -7.424148617
+    },
+    {
+     "paragem": "Fatela - Penamacor",
+     "chegada": "10:22",
+     "partida": "10:23",
+     "lat": 40.14924761,
+     "lon": -7.410385433
+    },
+    {
+     "paragem": "Alcaide",
+     "chegada": "10:26",
+     "partida": "10:26",
+     "lat": 40.13389703,
+     "lon": -7.448787673
+    },
+    {
+     "paragem": "Donas",
+     "chegada": "10:29",
+     "partida": "10:29",
+     "lat": 40.13262017,
+     "lon": -7.473607268
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "10:32",
+     "partida": "10:32",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Alcaria",
+     "chegada": "10:38",
+     "partida": "10:38",
+     "lat": 40.2004866,
+     "lon": -7.517460655
+    },
+    {
+     "paragem": "Tortosendo",
+     "chegada": "10:43",
+     "partida": "10:43",
+     "lat": 40.23906464,
+     "lon": -7.512338617
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "10:48",
+     "partida": "10:48",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    }
+   ]
+  },
+  {
+   "numero": "541",
+   "categoria": "IC",
+   "destino": "Guarda",
+   "servico": "541_20260920",
+   "paragens": [
+    {
+     "paragem": "Lisboa Santa Apolonia",
+     "chegada": "08:15",
+     "partida": "08:15",
+     "lat": 38.71584,
+     "lon": -9.120748
+    },
+    {
+     "paragem": "Lisboa Oriente",
+     "chegada": "08:22",
+     "partida": "08:23",
+     "lat": 38.76775932,
+     "lon": -9.099094751
+    },
+    {
+     "paragem": "Vila Franca de Xira",
+     "chegada": "08:37",
+     "partida": "08:38",
+     "lat": 38.95513471,
+     "lon": -8.986308476
+    },
+    {
+     "paragem": "Santarem",
+     "chegada": "09:04",
+     "partida": "09:05",
+     "lat": 39.24210129,
+     "lon": -8.675236816
+    },
+    {
+     "paragem": "Entroncamento",
+     "chegada": "09:23",
+     "partida": "09:24",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "09:46",
+     "partida": "09:47",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "10:38",
+     "partida": "10:39",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "11:03",
+     "partida": "11:04",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "11:38",
+     "partida": "11:39",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "11:53",
+     "partida": "11:55",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "12:06",
+     "partida": "12:07",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "12:10",
+     "partida": "12:15",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "12:23",
+     "partida": "12:24",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "12:29",
+     "partida": "12:30",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "12:38",
+     "partida": "12:39",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Guarda",
+     "chegada": "12:45",
+     "partida": "12:45",
+     "lat": 40.5515,
+     "lon": -7.23934
+    }
+   ]
+  },
+  {
+   "numero": "5682",
+   "categoria": "R",
+   "destino": "Covilha",
+   "servico": "5682_20260810",
+   "paragens": [
+    {
+     "paragem": "Guarda",
+     "chegada": "11:47",
+     "partida": "11:47",
+     "lat": 40.5515,
+     "lon": -7.23934
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "11:52",
+     "partida": "11:53",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "12:01",
+     "partida": "12:01",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "12:07",
+     "partida": "12:07",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "12:14",
+     "partida": "12:15",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "12:19",
+     "partida": "12:19",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "12:30",
+     "partida": "12:30",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    }
+   ]
+  },
+  {
+   "numero": "5674",
+   "categoria": "R",
+   "destino": "Castelo Branco",
+   "servico": "5674_20251214",
+   "paragens": [
+    {
+     "paragem": "Covilha",
+     "chegada": "12:45",
+     "partida": "12:45",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Tortosendo",
+     "chegada": "12:49",
+     "partida": "12:50",
+     "lat": 40.23906464,
+     "lon": -7.512338617
+    },
+    {
+     "paragem": "Alcaria",
+     "chegada": "12:54",
+     "partida": "12:55",
+     "lat": 40.2004866,
+     "lon": -7.517460655
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "13:01",
+     "partida": "13:01",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Donas",
+     "chegada": "13:04",
+     "partida": "13:04",
+     "lat": 40.13262017,
+     "lon": -7.473607268
+    },
+    {
+     "paragem": "Alcaide",
+     "chegada": "13:06",
+     "partida": "13:07",
+     "lat": 40.13389703,
+     "lon": -7.448787673
+    },
+    {
+     "paragem": "Fatela - Penamacor",
+     "chegada": "13:10",
+     "partida": "13:11",
+     "lat": 40.14924761,
+     "lon": -7.410385433
+    },
+    {
+     "paragem": "Vale de Prazeres",
+     "chegada": "13:16",
+     "partida": "13:16",
+     "lat": 40.11474119,
+     "lon": -7.424148617
+    },
+    {
+     "paragem": "Alpedrinha",
+     "chegada": "13:20",
+     "partida": "13:20",
+     "lat": 40.09515928,
+     "lon": -7.461950864
+    },
+    {
+     "paragem": "Castelo Novo",
+     "chegada": "13:24",
+     "partida": "13:24",
+     "lat": 40.06440903,
+     "lon": -7.460744275
+    },
+    {
+     "paragem": "Soalheira",
+     "chegada": "13:28",
+     "partida": "13:29",
+     "lat": 40.02688727,
+     "lon": -7.455327712
+    },
+    {
+     "paragem": "Lardosa",
+     "chegada": "13:32",
+     "partida": "13:33",
+     "lat": 39.98865827,
+     "lon": -7.44091602
+    },
+    {
+     "paragem": "Alcains",
+     "chegada": "13:39",
+     "partida": "13:40",
+     "lat": 39.91996649,
+     "lon": -7.436148778
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "13:49",
+     "partida": "13:49",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    }
+   ]
+  },
+  {
+   "numero": "542",
+   "categoria": "IC",
+   "destino": "Lisboa Santa Apolonia",
+   "servico": "542_20260920",
+   "paragens": [
+    {
+     "paragem": "Guarda",
+     "chegada": "14:07",
+     "partida": "14:07",
+     "lat": 40.5515,
+     "lon": -7.23934
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "14:12",
+     "partida": "14:13",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "14:21",
+     "partida": "14:22",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "14:27",
+     "partida": "14:28",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "14:35",
+     "partida": "14:36",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "14:40",
+     "partida": "14:41",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "14:52",
+     "partida": "14:53",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "15:06",
+     "partida": "15:07",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "15:42",
+     "partida": "15:43",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "16:06",
+     "partida": "16:07",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "16:58",
+     "partida": "16:59",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Entroncamento",
+     "chegada": "17:20",
+     "partida": "17:21",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    },
+    {
+     "paragem": "Santarem",
+     "chegada": "17:39",
+     "partida": "17:40",
+     "lat": 39.24210129,
+     "lon": -8.675236816
+    },
+    {
+     "paragem": "Vila Franca de Xira",
+     "chegada": "18:00",
+     "partida": "18:01",
+     "lat": 38.95513471,
+     "lon": -8.986308476
+    },
+    {
+     "paragem": "Lisboa Oriente",
+     "chegada": "18:13",
+     "partida": "18:14",
+     "lat": 38.76775932,
+     "lon": -9.099094751
+    },
+    {
+     "paragem": "Lisboa Santa Apolonia",
+     "chegada": "18:20",
+     "partida": "18:20",
+     "lat": 38.71584,
+     "lon": -9.120748
+    }
+   ]
+  },
+  {
+   "numero": "5685",
+   "categoria": "R",
+   "destino": "Guarda",
+   "servico": "5685_20260920",
+   "paragens": [
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "14:41",
+     "partida": "14:41",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Alcains",
+     "chegada": "14:49",
+     "partida": "14:50",
+     "lat": 39.91996649,
+     "lon": -7.436148778
+    },
+    {
+     "paragem": "Lardosa",
+     "chegada": "14:55",
+     "partida": "14:56",
+     "lat": 39.98865827,
+     "lon": -7.44091602
+    },
+    {
+     "paragem": "Soalheira",
+     "chegada": "14:59",
+     "partida": "15:00",
+     "lat": 40.02688727,
+     "lon": -7.455327712
+    },
+    {
+     "paragem": "Castelo Novo",
+     "chegada": "15:04",
+     "partida": "15:05",
+     "lat": 40.06440903,
+     "lon": -7.460744275
+    },
+    {
+     "paragem": "Alpedrinha",
+     "chegada": "15:09",
+     "partida": "15:09",
+     "lat": 40.09515928,
+     "lon": -7.461950864
+    },
+    {
+     "paragem": "Vale de Prazeres",
+     "chegada": "15:13",
+     "partida": "15:19",
+     "lat": 40.11474119,
+     "lon": -7.424148617
+    },
+    {
+     "paragem": "Fatela - Penamacor",
+     "chegada": "15:24",
+     "partida": "15:25",
+     "lat": 40.14924761,
+     "lon": -7.410385433
+    },
+    {
+     "paragem": "Alcaide",
+     "chegada": "15:28",
+     "partida": "15:28",
+     "lat": 40.13389703,
+     "lon": -7.448787673
+    },
+    {
+     "paragem": "Donas",
+     "chegada": "15:31",
+     "partida": "15:31",
+     "lat": 40.13262017,
+     "lon": -7.473607268
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "15:34",
+     "partida": "15:34",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Alcaria",
+     "chegada": "15:40",
+     "partida": "15:40",
+     "lat": 40.2004866,
+     "lon": -7.517460655
+    },
+    {
+     "paragem": "Tortosendo",
+     "chegada": "15:45",
+     "partida": "15:45",
+     "lat": 40.23906464,
+     "lon": -7.512338617
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "15:50",
+     "partida": "15:55",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "16:06",
+     "partida": "16:07",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "16:11",
+     "partida": "16:12",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "16:19",
+     "partida": "16:20",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "16:25",
+     "partida": "16:26",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "16:34",
+     "partida": "16:34",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Guarda",
+     "chegada": "16:40",
+     "partida": "16:40",
+     "lat": 40.5515,
+     "lon": -7.23934
+    }
+   ]
+  },
+  {
+   "numero": "543",
+   "categoria": "IC",
+   "destino": "Guarda",
+   "servico": "543_20260920",
+   "paragens": [
+    {
+     "paragem": "Lisboa Santa Apolonia",
+     "chegada": "13:15",
+     "partida": "13:15",
+     "lat": 38.71584,
+     "lon": -9.120748
+    },
+    {
+     "paragem": "Lisboa Oriente",
+     "chegada": "13:22",
+     "partida": "13:23",
+     "lat": 38.76775932,
+     "lon": -9.099094751
+    },
+    {
+     "paragem": "Vila Franca de Xira",
+     "chegada": "13:37",
+     "partida": "13:38",
+     "lat": 38.95513471,
+     "lon": -8.986308476
+    },
+    {
+     "paragem": "Santarem",
+     "chegada": "14:01",
+     "partida": "14:02",
+     "lat": 39.24210129,
+     "lon": -8.675236816
+    },
+    {
+     "paragem": "Entroncamento",
+     "chegada": "14:22",
+     "partida": "14:23",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "14:43",
+     "partida": "14:44",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "15:34",
+     "partida": "15:35",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "16:05",
+     "partida": "16:06",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "16:40",
+     "partida": "16:41",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "16:55",
+     "partida": "16:56",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "17:07",
+     "partida": "17:08",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "17:11",
+     "partida": "17:12",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "17:20",
+     "partida": "17:21",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "17:26",
+     "partida": "17:27",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "17:35",
+     "partida": "17:36",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Guarda",
+     "chegada": "17:42",
+     "partida": "17:42",
+     "lat": 40.5515,
+     "lon": -7.23934
+    }
+   ]
+  },
+  {
+   "numero": "5684",
+   "categoria": "R",
+   "destino": "Castelo Branco",
+   "servico": "5684_20260920",
+   "paragens": [
+    {
+     "paragem": "Guarda",
+     "chegada": "17:43",
+     "partida": "17:43",
+     "lat": 40.5515,
+     "lon": -7.23934
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "17:48",
+     "partida": "17:49",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "17:57",
+     "partida": "17:57",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "18:03",
+     "partida": "18:03",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "18:10",
+     "partida": "18:11",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "18:15",
+     "partida": "18:15",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "18:26",
+     "partida": "18:27",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Tortosendo",
+     "chegada": "18:32",
+     "partida": "18:32",
+     "lat": 40.23906464,
+     "lon": -7.512338617
+    },
+    {
+     "paragem": "Alcaria",
+     "chegada": "18:37",
+     "partida": "18:37",
+     "lat": 40.2004866,
+     "lon": -7.517460655
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "18:43",
+     "partida": "18:44",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Donas",
+     "chegada": "18:46",
+     "partida": "18:47",
+     "lat": 40.13262017,
+     "lon": -7.473607268
+    },
+    {
+     "paragem": "Alcaide",
+     "chegada": "18:49",
+     "partida": "18:49",
+     "lat": 40.13389703,
+     "lon": -7.448787673
+    },
+    {
+     "paragem": "Fatela - Penamacor",
+     "chegada": "18:53",
+     "partida": "18:53",
+     "lat": 40.14924761,
+     "lon": -7.410385433
+    },
+    {
+     "paragem": "Vale de Prazeres",
+     "chegada": "18:58",
+     "partida": "18:59",
+     "lat": 40.11474119,
+     "lon": -7.424148617
+    },
+    {
+     "paragem": "Alpedrinha",
+     "chegada": "19:02",
+     "partida": "19:03",
+     "lat": 40.09515928,
+     "lon": -7.461950864
+    },
+    {
+     "paragem": "Castelo Novo",
+     "chegada": "19:06",
+     "partida": "19:07",
+     "lat": 40.06440903,
+     "lon": -7.460744275
+    },
+    {
+     "paragem": "Soalheira",
+     "chegada": "19:11",
+     "partida": "19:11",
+     "lat": 40.02688727,
+     "lon": -7.455327712
+    },
+    {
+     "paragem": "Lardosa",
+     "chegada": "19:15",
+     "partida": "19:15",
+     "lat": 39.98865827,
+     "lon": -7.44091602
+    },
+    {
+     "paragem": "Alcains",
+     "chegada": "19:21",
+     "partida": "19:22",
+     "lat": 39.91996649,
+     "lon": -7.436148778
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "19:31",
+     "partida": "19:31",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    }
+   ]
+  },
+  {
+   "numero": "544",
+   "categoria": "IC",
+   "destino": "Lisboa Santa Apolonia",
+   "servico": "544_20260920",
+   "paragens": [
+    {
+     "paragem": "Guarda",
+     "chegada": "18:25",
+     "partida": "18:25",
+     "lat": 40.5515,
+     "lon": -7.23934
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "18:30",
+     "partida": "18:31",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "18:39",
+     "partida": "18:40",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "18:45",
+     "partida": "18:46",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "18:53",
+     "partida": "18:54",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "18:58",
+     "partida": "18:59",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "19:10",
+     "partida": "19:11",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "19:24",
+     "partida": "19:25",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "20:03",
+     "partida": "20:04",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "20:29",
+     "partida": "20:30",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "21:20",
+     "partida": "21:21",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Entroncamento",
+     "chegada": "21:42",
+     "partida": "21:43",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    },
+    {
+     "paragem": "Santarem",
+     "chegada": "22:01",
+     "partida": "22:02",
+     "lat": 39.24210129,
+     "lon": -8.675236816
+    },
+    {
+     "paragem": "Vila Franca de Xira",
+     "chegada": "22:26",
+     "partida": "22:27",
+     "lat": 38.95513471,
+     "lon": -8.986308476
+    },
+    {
+     "paragem": "Lisboa Oriente",
+     "chegada": "22:40",
+     "partida": "22:41",
+     "lat": 38.76775932,
+     "lon": -9.099094751
+    },
+    {
+     "paragem": "Lisboa Santa Apolonia",
+     "chegada": "22:50",
+     "partida": "22:50",
+     "lat": 38.71584,
+     "lon": -9.120748
+    }
+   ]
+  },
+  {
+   "numero": "5677",
+   "categoria": "R",
+   "destino": "Covilha",
+   "servico": "5677_20260101",
+   "paragens": [
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "19:40",
+     "partida": "19:40",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Alcains",
+     "chegada": "19:49",
+     "partida": "19:54",
+     "lat": 39.91996649,
+     "lon": -7.436148778
+    },
+    {
+     "paragem": "Lardosa",
+     "chegada": "20:00",
+     "partida": "20:00",
+     "lat": 39.98865827,
+     "lon": -7.44091602
+    },
+    {
+     "paragem": "Soalheira",
+     "chegada": "20:04",
+     "partida": "20:04",
+     "lat": 40.02688727,
+     "lon": -7.455327712
+    },
+    {
+     "paragem": "Castelo Novo",
+     "chegada": "20:09",
+     "partida": "20:09",
+     "lat": 40.06440903,
+     "lon": -7.460744275
+    },
+    {
+     "paragem": "Alpedrinha",
+     "chegada": "20:13",
+     "partida": "20:14",
+     "lat": 40.09515928,
+     "lon": -7.461950864
+    },
+    {
+     "paragem": "Vale de Prazeres",
+     "chegada": "20:18",
+     "partida": "20:18",
+     "lat": 40.11474119,
+     "lon": -7.424148617
+    },
+    {
+     "paragem": "Fatela - Penamacor",
+     "chegada": "20:23",
+     "partida": "20:24",
+     "lat": 40.14924761,
+     "lon": -7.410385433
+    },
+    {
+     "paragem": "Alcaide",
+     "chegada": "20:27",
+     "partida": "20:27",
+     "lat": 40.13389703,
+     "lon": -7.448787673
+    },
+    {
+     "paragem": "Donas",
+     "chegada": "20:30",
+     "partida": "20:30",
+     "lat": 40.13262017,
+     "lon": -7.473607268
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "20:33",
+     "partida": "20:33",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Alcaria",
+     "chegada": "20:39",
+     "partida": "20:39",
+     "lat": 40.2004866,
+     "lon": -7.517460655
+    },
+    {
+     "paragem": "Tortosendo",
+     "chegada": "20:44",
+     "partida": "20:44",
+     "lat": 40.23906464,
+     "lon": -7.512338617
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "20:49",
+     "partida": "20:49",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    }
+   ]
+  },
+  {
+   "numero": "545",
+   "categoria": "IC",
+   "destino": "Covilha",
+   "servico": "545_20261127",
+   "paragens": [
+    {
+     "paragem": "Lisboa Santa Apolonia",
+     "chegada": "19:15",
+     "partida": "19:15",
+     "lat": 38.71584,
+     "lon": -9.120748
+    },
+    {
+     "paragem": "Lisboa Oriente",
+     "chegada": "19:22",
+     "partida": "19:23",
+     "lat": 38.76775932,
+     "lon": -9.099094751
+    },
+    {
+     "paragem": "Vila Franca de Xira",
+     "chegada": "19:37",
+     "partida": "19:38",
+     "lat": 38.95513471,
+     "lon": -8.986308476
+    },
+    {
+     "paragem": "Santarem",
+     "chegada": "20:04",
+     "partida": "20:05",
+     "lat": 39.24210129,
+     "lon": -8.675236816
+    },
+    {
+     "paragem": "Entroncamento",
+     "chegada": "20:25",
+     "partida": "20:26",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "20:46",
+     "partida": "20:47",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "21:48",
+     "partida": "21:49",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "22:13",
+     "partida": "22:14",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "22:48",
+     "partida": "22:49",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "23:03",
+     "partida": "23:03",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    }
+   ]
+  },
+  {
+   "numero": "545",
+   "categoria": "IC",
+   "destino": "Guarda",
+   "servico": "545_20260920",
+   "paragens": [
+    {
+     "paragem": "Lisboa Santa Apolonia",
+     "chegada": "19:15",
+     "partida": "19:15",
+     "lat": 38.71584,
+     "lon": -9.120748
+    },
+    {
+     "paragem": "Lisboa Oriente",
+     "chegada": "19:22",
+     "partida": "19:23",
+     "lat": 38.76775932,
+     "lon": -9.099094751
+    },
+    {
+     "paragem": "Vila Franca de Xira",
+     "chegada": "19:37",
+     "partida": "19:38",
+     "lat": 38.95513471,
+     "lon": -8.986308476
+    },
+    {
+     "paragem": "Santarem",
+     "chegada": "20:04",
+     "partida": "20:05",
+     "lat": 39.24210129,
+     "lon": -8.675236816
+    },
+    {
+     "paragem": "Entroncamento",
+     "chegada": "20:25",
+     "partida": "20:26",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "20:46",
+     "partida": "20:47",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "21:48",
+     "partida": "21:49",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "22:13",
+     "partida": "22:14",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "22:48",
+     "partida": "22:49",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "23:03",
+     "partida": "23:04",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "23:15",
+     "partida": "23:16",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "23:19",
+     "partida": "23:20",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "23:28",
+     "partida": "23:29",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "23:34",
+     "partida": "23:35",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "23:43",
+     "partida": "23:44",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Guarda",
+     "chegada": "23:50",
+     "partida": "23:50",
+     "lat": 40.5515,
+     "lon": -7.23934
+    }
+   ]
+  },
+  {
+   "numero": "545",
+   "categoria": "IC",
+   "destino": "Guarda",
+   "servico": "545_20261129",
+   "paragens": [
+    {
+     "paragem": "Lisboa Santa Apolonia",
+     "chegada": "19:15",
+     "partida": "19:15",
+     "lat": 38.71584,
+     "lon": -9.120748
+    },
+    {
+     "paragem": "Lisboa Oriente",
+     "chegada": "19:22",
+     "partida": "19:23",
+     "lat": 38.76775932,
+     "lon": -9.099094751
+    },
+    {
+     "paragem": "Vila Franca de Xira",
+     "chegada": "19:37",
+     "partida": "19:38",
+     "lat": 38.95513471,
+     "lon": -8.986308476
+    },
+    {
+     "paragem": "Santarem",
+     "chegada": "20:04",
+     "partida": "20:05",
+     "lat": 39.24210129,
+     "lon": -8.675236816
+    },
+    {
+     "paragem": "Entroncamento",
+     "chegada": "20:25",
+     "partida": "20:26",
+     "lat": 39.46170992,
+     "lon": -8.473884753
+    },
+    {
+     "paragem": "Abrantes",
+     "chegada": "20:46",
+     "partida": "20:47",
+     "lat": 39.44019135,
+     "lon": -8.194325048
+    },
+    {
+     "paragem": "Vila Velha de Rodao",
+     "chegada": "21:48",
+     "partida": "21:49",
+     "lat": 39.65518715,
+     "lon": -7.672794613
+    },
+    {
+     "paragem": "Castelo Branco",
+     "chegada": "22:13",
+     "partida": "22:14",
+     "lat": 39.81812048,
+     "lon": -7.490696354
+    },
+    {
+     "paragem": "Fundao",
+     "chegada": "22:48",
+     "partida": "22:49",
+     "lat": 40.14139028,
+     "lon": -7.496419006
+    },
+    {
+     "paragem": "Covilha",
+     "chegada": "23:03",
+     "partida": "23:04",
+     "lat": 40.2774919,
+     "lon": -7.49613386
+    },
+    {
+     "paragem": "Caria",
+     "chegada": "23:15",
+     "partida": "23:16",
+     "lat": 40.306031,
+     "lon": -7.370709107
+    },
+    {
+     "paragem": "Belmonte - Manteigas",
+     "chegada": "23:19",
+     "partida": "23:20",
+     "lat": 40.33330266,
+     "lon": -7.3362705
+    },
+    {
+     "paragem": "Macainhas",
+     "chegada": "23:28",
+     "partida": "23:29",
+     "lat": 40.38875756,
+     "lon": -7.287301395
+    },
+    {
+     "paragem": "Benespera",
+     "chegada": "23:34",
+     "partida": "23:35",
+     "lat": 40.43489707,
+     "lon": -7.268354684
+    },
+    {
+     "paragem": "Sabugal",
+     "chegada": "23:43",
+     "partida": "23:44",
+     "lat": 40.51155311,
+     "lon": -7.238927273
+    },
+    {
+     "paragem": "Guarda",
+     "chegada": "23:50",
+     "partida": "23:50",
+     "lat": 40.5515,
+     "lon": -7.23934
+    }
+   ]
+  }
+ ]
+}
