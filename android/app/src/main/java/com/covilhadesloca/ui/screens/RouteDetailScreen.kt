@@ -45,6 +45,10 @@ import com.covilhadesloca.ui.LogoCircle
 import com.covilhadesloca.ui.Ink
 import com.covilhadesloca.ui.Muted
 import com.covilhadesloca.ui.Paper
+import com.covilhadesloca.ui.Pill
+import com.covilhadesloca.ui.rememberNotificationGate
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Notifications
 import com.covilhadesloca.ui.RouteSketch
 import com.covilhadesloca.ui.ScreenTitle
 import com.covilhadesloca.ui.Soft
@@ -57,7 +61,14 @@ import com.covilhadesloca.ui.legTitle
 import com.covilhadesloca.ui.legVehicleName
 
 @Composable
-fun RouteDetailScreen(option: RouteOption, onBack: () -> Unit, onFullMap: () -> Unit) {
+fun RouteDetailScreen(
+    option: RouteOption,
+    watched: Boolean,
+    onToggleReminders: () -> Unit,
+    onBack: () -> Unit,
+    onFullMap: () -> Unit,
+) {
+    val gate = rememberNotificationGate()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         ScreenTitle("Detalhe da rota", onBack)
 
@@ -66,8 +77,10 @@ fun RouteDetailScreen(option: RouteOption, onBack: () -> Unit, onFullMap: () -> 
             Spacer(Modifier.height(2.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(formatDuration(option.durationMinutes), color = Muted, fontSize = 18.sp)
-                Text("  ·  ", color = Muted, fontSize = 18.sp)
-                Text(formatPrice(option.priceEuros), color = Ink, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                if (!option.isWalkOnly) {
+                    Text("  ·  ", color = Muted, fontSize = 18.sp)
+                    Text(formatPrice(option.priceEuros), color = Ink, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                }
                 Text("  ·  ", color = Muted, fontSize = 18.sp)
                 Text(formatTransfers(option.transfers), color = Muted, fontSize = 18.sp)
             }
@@ -80,6 +93,13 @@ fun RouteDetailScreen(option: RouteOption, onBack: () -> Unit, onFullMap: () -> 
                     VehicleBubble(leg, 44.dp)
                 }
             }
+
+            Spacer(Modifier.height(14.dp))
+            Pill(
+                if (watched) "Cancelar avisos desta viagem" else "Avisar-me desta viagem",
+                selected = watched,
+                leading = Icons.Outlined.Notifications,
+            ) { if (watched) onToggleReminders() else gate { onToggleReminders() } }
 
             Spacer(Modifier.height(18.dp))
             // Pré-visualização do trajeto (o mapa real é do Robalo)

@@ -18,6 +18,15 @@ interface RoutesRepository {
     /** Prepara os dados em segundo plano (chamado durante o ecrã de loading). */
     suspend fun warmUp() {}
 
+    /** Partidas programadas das paragens principais da Covilhã. */
+    suspend fun departures(): List<Departure> = emptyList()
+
+    /** Última partida do dia entre dois locais do catálogo, em minutos desde a meia-noite. */
+    suspend fun lastDeparture(from: Place, to: Place): Int? = null
+
+    /** Data de geração dos horários (muda quando os dados são atualizados). */
+    suspend fun dataVersion(): String? = null
+
     /**
      * @param departureTime "now" | "HH:MM" | "YYYY-MM-DDTHH:MM" (igual ao contrato da API)
      * @return lista vazia se não houver rotas

@@ -1,5 +1,8 @@
 package com.covilhadesloca.ui.screens
 
+import com.covilhadesloca.ui.OnAccent
+import com.covilhadesloca.ui.HeroStart
+import com.covilhadesloca.ui.LogoBackground
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -131,7 +134,7 @@ fun StopsScreen(onSelect: (Place) -> Unit) {
             Spacer(Modifier.height(24.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(32.dp).clip(CircleShape).background(group.color), contentAlignment = Alignment.Center) {
-                    Icon(group.icon, null, Modifier.size(18.dp), tint = Paper)
+                    Icon(group.icon, null, Modifier.size(18.dp), tint = OnAccent)
                 }
                 Spacer(Modifier.size(10.dp))
                 Text(group.title, fontSize = 19.sp, fontWeight = FontWeight.Bold)
@@ -173,7 +176,7 @@ private fun StopCard(place: Place, group: StopGroup, onSelect: (Place) -> Unit) 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 companies.forEach { c ->
                     Box(
-                        Modifier.clip(RoundedCornerShape(10.dp)).background(Paper).padding(horizontal = 10.dp, vertical = 6.dp),
+                        Modifier.clip(RoundedCornerShape(10.dp)).background(LogoBackground).padding(horizontal = 10.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center,
                     ) { CompanyLogo(c, 18.dp) }
                 }
@@ -219,16 +222,16 @@ fun HelpScreen() {
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(Brush.linearGradient(listOf(Ink, AccentDark)))
+                .background(Brush.linearGradient(listOf(HeroStart, AccentDark)))
                 .padding(22.dp),
         ) {
-            Text("AJUDA", color = Paper.copy(alpha = 0.7f), fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = 2.sp)
+            Text("AJUDA", color = OnAccent.copy(alpha = 0.7f), fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = 2.sp)
             Spacer(Modifier.height(6.dp))
-            Text("Chegar e andar na Covilhã", color = Paper, fontSize = 26.sp, fontWeight = FontWeight.Bold, lineHeight = 31.sp)
+            Text("Chegar e andar na Covilhã", color = OnAccent, fontSize = 26.sp, fontWeight = FontWeight.Bold, lineHeight = 31.sp)
             Spacer(Modifier.height(6.dp))
             Text(
                 "Comboio, autocarro expresso ou rede urbana: o que escolher, onde sair e quanto custa, mais ou menos.",
-                color = Paper.copy(alpha = 0.85f), fontSize = 16.sp,
+                color = OnAccent.copy(alpha = 0.85f), fontSize = 16.sp,
             )
         }
 

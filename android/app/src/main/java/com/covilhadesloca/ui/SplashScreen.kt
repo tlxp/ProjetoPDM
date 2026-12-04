@@ -66,7 +66,7 @@ fun SplashScreen() {
                     Modifier.size(112.dp).scale(pulse).clip(CircleShape).background(Accent),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.DirectionsBus, "Covilhã Desloca", Modifier.size(66.dp), tint = Paper)
+                    Icon(Icons.Filled.DirectionsBus, "Covilhã Desloca", Modifier.size(66.dp), tint = OnAccent)
                 }
             }
             Spacer(Modifier.height(28.dp))

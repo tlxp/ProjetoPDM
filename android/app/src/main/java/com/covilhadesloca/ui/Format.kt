@@ -4,6 +4,7 @@ import com.covilhadesloca.data.RouteLeg
 import com.covilhadesloca.data.RouteOption
 import com.covilhadesloca.data.SortBy
 import com.covilhadesloca.data.TransportMode
+import com.covilhadesloca.data.minutesOf
 import java.time.LocalTime
 import java.util.Locale
 
@@ -39,9 +40,20 @@ fun legTitle(leg: RouteLeg): String = when (leg.mode) {
         else "Autocarro urbano" + (leg.line?.let { " · linha $it" } ?: "")
 }
 
-fun sortOptions(options: List<RouteOption>, sortBy: SortBy): List<RouteOption> = when (sortBy) {
+/** Minutos a pé de uma opção. */
+fun walkingMinutes(option: RouteOption): Int = option.legs.filter { it.mode == TransportMode.WALK }
+    .sumOf { (minutesOf(it.arrivalTime) - minutesOf(it.departureTime) + 1440) % 1440 }
+
+/** Com "menos a pé" ligado, a caminhada conta primeiro e o critério escolhido desempata. */
+fun sortOptions(options: List<RouteOption>, sortBy: SortBy, lessWalking: Boolean): List<RouteOption> {
+    val sorted = sortByCriterion(options, sortBy)
+    return if (lessWalking) sorted.sortedBy { walkingMinutes(it) } else sorted
+}
+
+private fun sortByCriterion(options: List<RouteOption>, sortBy: SortBy): List<RouteOption> = when (sortBy) {
     SortBy.DURATION -> options.sortedWith(compareBy({ it.durationMinutes }, { it.priceEuros }))
-    SortBy.PRICE -> options.sortedWith(compareBy({ it.priceEuros }, { it.durationMinutes }))
+    // Os percursos só a pé não têm preço, por isso não competem com os bilhetes.
+    SortBy.PRICE -> options.sortedWith(compareBy({ it.isWalkOnly }, { it.priceEuros }, { it.durationMinutes }))
     SortBy.ARRIVAL -> options.sortedWith(compareBy({ it.absoluteArrivalMinutes }, { it.durationMinutes }))
 }
 
@@ -54,7 +66,7 @@ fun badgesFor(options: List<RouteOption>): Map<String, List<String>> {
     }
     // Em caso de empate, ganha a opção mais curta / mais barata.
     tag(options.minWithOrNull(compareBy({ it.durationMinutes }, { it.priceEuros })), "Mais rápido")
-    tag(options.minWithOrNull(compareBy({ it.priceEuros }, { it.durationMinutes })), "Mais barato")
+    tag(options.filterNot { it.isWalkOnly }.minWithOrNull(compareBy({ it.priceEuros }, { it.durationMinutes })), "Mais barato")
     tag(options.minWithOrNull(compareBy({ it.absoluteArrivalMinutes }, { it.durationMinutes })), "Chegada mais cedo")
     return result
 }

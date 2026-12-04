@@ -32,11 +32,21 @@ class MockRoutesRepository(private val context: Context) : RoutesRepository {
         val slots: List<String>,
         val paths: List<List<Coordinates>>,
         val pairs: Map<String, Map<String, List<RawOption>>>,
+        val version: String,
+        val last: Map<String, String>,
+        val departures: List<Departure>,
     )
 
     override suspend fun warmUp() {
         load()
     }
+
+    override suspend fun departures(): List<Departure> = load().departures
+
+    override suspend fun lastDeparture(from: Place, to: Place): Int? =
+        load().last["${from.name}>${to.name}"]?.let { minutesOf(it) }
+
+    override suspend fun dataVersion(): String = load().version
 
     override suspend fun search(
         origin: Coordinates,
@@ -93,9 +103,15 @@ class MockRoutesRepository(private val context: Context) : RoutesRepository {
         var slots = emptyList<String>()
         var paths = emptyList<List<Coordinates>>()
         var pairs = emptyMap<String, Map<String, List<RawOption>>>()
+        var version = ""
+        var last = emptyMap<String, String>()
+        var departures = emptyList<Departure>()
         r.beginObject()
         while (r.hasNext()) {
             when (r.nextName()) {
+                "generatedOn" -> version = r.nextString()
+                "last" -> last = readStrings(r)
+                "departures" -> departures = readList(r) { readDeparture(it) }
                 "slots" -> slots = readList(r) { it.nextString() }
                 "paths" -> paths = readList(r) { readPath(it) }
                 "pairs" -> pairs = readPairs(r)
@@ -103,7 +119,24 @@ class MockRoutesRepository(private val context: Context) : RoutesRepository {
             }
         }
         r.endObject()
-        return Data(slots, paths, pairs)
+        return Data(slots, paths, pairs, version, last, departures)
+    }
+
+    private fun readStrings(r: JsonReader): Map<String, String> {
+        val out = HashMap<String, String>()
+        r.beginObject()
+        while (r.hasNext()) out[r.nextName()] = r.nextString()
+        r.endObject()
+        return out
+    }
+
+    private fun readDeparture(r: JsonReader): Departure {
+        r.beginArray()
+        val departure = Departure(
+            TransportMode.valueOf(r.nextString()), r.nextString(), r.nextString(), r.nextString(), r.nextInt(),
+        )
+        r.endArray()
+        return departure
     }
 
     private fun <T> readList(r: JsonReader, item: (JsonReader) -> T): List<T> {

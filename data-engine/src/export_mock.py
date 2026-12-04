@@ -12,9 +12,10 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
+from calendar_pt import national_holidays
 from models import Coordinates
 from routing_engine import find_routes, get_router
 
@@ -72,10 +73,50 @@ def minutes(hhmm: str) -> int:
     return int(hhmm[:2]) * 60 + int(hhmm[3:5])
 
 
+# Paragens da Covilhã para o quadro "Próximas partidas" (id na rede do motor -> nome na app).
+DEPARTURE_STOPS = {
+    "cp:94_54007": "Estação CP",
+    "ic:covilha": "Terminal Rodoviário",
+    "cov:12": "Terminal Rodoviário",
+    "cov:121": "Terminal Rodoviário",
+    "cov:122": "Terminal Rodoviário",
+    "cov:111": "Praça do Município",
+    "cov:7204": "Praça do Município",
+}
+LAST_SLOTS = ["18:00", "19:00", "20:00", "21:00", "22:00", "23:00"]
+
+
+def next_ordinary_weekday(start: date) -> date:
+    """Dia útil normal (de segunda a sexta e fora de feriado) a partir de `start`."""
+    day = start
+    while day.weekday() >= 5 or day in national_holidays(day.year):
+        day += timedelta(days=1)
+    return day
+
+
+def departures_board(router) -> list[list]:
+    """[modo, linha, paragem, destino, minuto do dia] de todas as partidas das paragens principais."""
+    stops = router.network.stops
+    seen: set[tuple] = set()
+    for trip in router.network.trips:
+        for i, stop_id in enumerate(trip.stop_ids[:-1]):
+            name = DEPARTURE_STOPS.get(stop_id)
+            minute = trip.departures[i]
+            if name is None or not 0 <= minute < 1440:
+                continue
+            destination = stops[trip.stop_ids[-1]].name
+            if destination == stops[stop_id].name:
+                continue
+            mode = "TRAIN" if trip.kind == "train" else "BUS"
+            seen.add((mode, trip.line, name, destination, minute))
+    return [list(d) for d in sorted(seen, key=lambda d: d[4])]
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    router = get_router(date.today())
+    day = next_ordinary_weekday(date.today())
+    router = get_router(day)
 
     places = [{"name": n, "subtitle": s, "lat": la, "lng": lo, "city": True} for n, s, la, lo in CITIES]
     places += [{"name": n, "subtitle": s, "lat": la, "lng": lo, "city": False} for n, s, la, lo in COVILHA]
@@ -92,13 +133,14 @@ def main() -> None:
         return path_index[key]
 
     pairs: dict[str, dict[str, list]] = {}
+    last: dict[str, str] = {}
     sources = [(a, b) for a in CITIES for b in COVILHA] + [(b, a) for a in CITIES for b in COVILHA]
     sources += [(a, b) for a in COVILHA for b in COVILHA if a is not b]
 
     for origin, dest in sources:
         by_slot: dict[str, list] = {}
         for slot in SLOTS:
-            options = find_routes(Coordinates(origin[2], origin[3]), Coordinates(dest[2], dest[3]), slot, router=router)
+            options = find_routes(Coordinates(origin[2], origin[3]), Coordinates(dest[2], dest[3]), slot, on_date=day, router=router)
             encoded = []
             for o in options:
                 legs = []
@@ -118,14 +160,27 @@ def main() -> None:
                 by_slot[slot] = encoded
         if by_slot:
             pairs[f"{origin[0]}>{dest[0]}"] = by_slot
+            # Última partida do dia (hora do primeiro transporte, não do troço a pé).
+            starts = []
+            for slot in LAST_SLOTS:
+                for o in find_routes(Coordinates(origin[2], origin[3]), Coordinates(dest[2], dest[3]), slot,
+                                     on_date=day, router=router):
+                    ride = next((leg for leg in o.legs if leg.mode != "WALK"), None)
+                    if ride and minutes(ride.departure_time) >= minutes(slot):
+                        starts.append(ride.departure_time)
+            if starts:
+                last[f"{origin[0]}>{dest[0]}"] = max(starts)
 
     data = {
         "generatedOn": date.today().isoformat(),
+        "timetableDay": day.isoformat(),
         "note": "Gerado por data-engine/src/export_mock.py (motor RAPTOR + dados reais). Horários de dia útil.",
         "slots": SLOTS,
         "places": places,
         "paths": paths,
         "pairs": pairs,
+        "last": last,
+        "departures": departures_board(router),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

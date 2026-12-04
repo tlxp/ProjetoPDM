@@ -51,7 +51,7 @@ fun CompanyLogo(company: Company, baseHeight: Dp = 40.dp, modifier: Modifier = M
             modifier.size(height).clip(RoundedCornerShape(height / 4)).background(Color(company.brandColor)),
             contentAlignment = Alignment.Center,
         ) {
-            Text(company.short, color = Paper, fontWeight = FontWeight.ExtraBold, fontSize = (height.value * 0.36f).sp)
+            Text(company.short, color = OnAccent, fontWeight = FontWeight.ExtraBold, fontSize = (height.value * 0.36f).sp)
         }
     }
 }
@@ -60,7 +60,7 @@ fun CompanyLogo(company: Company, baseHeight: Dp = 40.dp, modifier: Modifier = M
 @Composable
 fun LogoTile(company: Company, height: Dp = 32.dp, modifier: Modifier = Modifier) {
     Box(
-        modifier.clip(RoundedCornerShape(12.dp)).background(Paper).padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier.clip(RoundedCornerShape(12.dp)).background(LogoBackground).padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) { CompanyLogo(company, height) }
 }
@@ -75,8 +75,8 @@ fun LogoCircle(company: Company, size: Dp = 64.dp, modifier: Modifier = Modifier
             .size(size)
             .shadow(2.dp, CircleShape)
             .clip(CircleShape)
-            .background(Paper)
-            .border(1.dp, SoftDark, CircleShape),
+            .background(LogoBackground)
+            .border(1.dp, LogoBorder, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         if (resId != 0) {
@@ -89,7 +89,7 @@ fun LogoCircle(company: Company, size: Dp = 64.dp, modifier: Modifier = Modifier
                 contentScale = ContentScale.Fit,
             )
         } else {
-            Text(company.short, color = Ink, fontWeight = FontWeight.ExtraBold, fontSize = (size.value * 0.3f).sp)
+            Text(company.short, color = LogoInk, fontWeight = FontWeight.ExtraBold, fontSize = (size.value * 0.3f).sp)
         }
     }
 }

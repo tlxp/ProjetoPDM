@@ -110,7 +110,7 @@ fun ResultsScreen(
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    items(sortOptions(state.options, vm.sortBy), key = { it.id }) { option ->
+                    items(sortOptions(state.options, vm.sortBy, vm.settings.lessWalking), key = { it.id }) { option ->
                         RouteCard(option, badges[option.id].orEmpty()) { onOpenRoute(option) }
                     }
                 }
@@ -147,7 +147,7 @@ private fun RouteCard(option: RouteOption, badges: List<String>, onClick: () -> 
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text("${option.departureTime} → ${option.arrivalTime}", fontSize = 26.sp, fontWeight = FontWeight.Bold)
-            Text(formatPrice(option.priceEuros), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            if (!option.isWalkOnly) Text(formatPrice(option.priceEuros), fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.height(6.dp))
         Text("${formatDuration(option.durationMinutes)} · ${formatTransfers(option.transfers)}", color = Muted, fontSize = 16.sp)

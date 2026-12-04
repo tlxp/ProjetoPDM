@@ -30,6 +30,9 @@ data class RouteOption(
 ) {
     val departureTime: String get() = legs.first().departureTime
 
+    /** Percurso feito só a pé: não tem preço. */
+    val isWalkOnly: Boolean get() = legs.all { it.mode == TransportMode.WALK }
+
     /** Chegada em minutos desde a meia-noite do dia da pesquisa (ordena bem depois da meia-noite). */
     val absoluteArrivalMinutes: Int
         get() = minutesOf(departureTime) + durationMinutes

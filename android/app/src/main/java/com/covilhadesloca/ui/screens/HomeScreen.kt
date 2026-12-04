@@ -1,5 +1,9 @@
 package com.covilhadesloca.ui.screens
 
+import com.covilhadesloca.ui.OnAccent
+import com.covilhadesloca.ui.HeroStart
+import com.covilhadesloca.ui.LogoBackground
+import com.covilhadesloca.ui.LogoInk
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -30,6 +34,9 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.NearMe
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -73,7 +80,11 @@ fun HomeScreen(
     onOpenRecent: () -> Unit,
     onOpenGuide: () -> Unit,
     onLocationDenied: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenNotifications: () -> Unit,
+    onOpenDepartures: () -> Unit,
 ) {
+    val now = rememberNowMinute()
     val context = LocalContext.current
     var showTime by remember { mutableStateOf(false) }
     var selectedCompany by remember { mutableStateOf<Company?>(null) }
@@ -105,14 +116,19 @@ fun HomeScreen(
             .padding(horizontal = 20.dp),
     ) {
         Spacer(Modifier.height(16.dp))
-        Row(
-            Modifier.clip(RoundedCornerShape(50)).clickable { onLocationClick() }.padding(vertical = 8.dp, horizontal = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Outlined.NearMe, null, Modifier.size(22.dp), tint = Accent)
-            Spacer(Modifier.size(8.dp))
-            Text("Localização atual", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-            Icon(Icons.Filled.KeyboardArrowDown, null, tint = Muted)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.weight(1f).clip(RoundedCornerShape(50)).clickable { onLocationClick() }.padding(vertical = 8.dp, horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Outlined.NearMe, null, Modifier.size(22.dp), tint = Accent)
+                Spacer(Modifier.size(8.dp))
+                Text("Localização atual", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                Icon(Icons.Filled.KeyboardArrowDown, null, tint = Muted)
+            }
+            TopButton(Icons.Outlined.Notifications, "Notificações", dot = vm.reminders.isNotEmpty(), onClick = onOpenNotifications)
+            Spacer(Modifier.size(9.dp))
+            TopButton(Icons.Outlined.Settings, "Definições", onClick = onOpenSettings)
         }
         Spacer(Modifier.height(12.dp))
 
@@ -208,23 +224,41 @@ fun HomeScreen(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(Brush.linearGradient(listOf(Ink, AccentDark)))
+                .background(Brush.linearGradient(listOf(HeroStart, AccentDark)))
                 .padding(22.dp),
         ) {
-            Text("GUIA", color = Paper.copy(alpha = 0.6f), fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = 2.sp)
+            Text("GUIA", color = OnAccent.copy(alpha = 0.6f), fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = 2.sp)
             Spacer(Modifier.height(6.dp))
-            Text("Como chegar à Covilhã", color = Paper, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Text("Como chegar à Covilhã", color = OnAccent, fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
-            Text("Comboio, Rede Expressos ou FlixBus: o que escolher e onde sair.", color = Paper.copy(alpha = 0.75f))
+            Text("Comboio, Rede Expressos ou FlixBus: o que escolher e onde sair.", color = OnAccent.copy(alpha = 0.75f))
             Spacer(Modifier.height(16.dp))
             Box(
                 Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(Paper)
+                    .background(LogoBackground)
                     .clickable(onClick = onOpenGuide)
                     .padding(horizontal = 22.dp, vertical = 11.dp),
-            ) { Text("Ver guia", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Ink) }
+            ) { Text("Ver guia", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = LogoInk) }
         }
+
+        // Próximas partidas (horários programados)
+        Spacer(Modifier.height(24.dp))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("Próximas partidas", fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text(
+                "Ver todas",
+                Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onOpenDepartures).padding(8.dp),
+                color = Accent, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
+            )
+        }
+        Spacer(Modifier.height(10.dp))
+        val next = nextByType(vm.departuresBoard, now)
+        if (next.isEmpty()) {
+            Text("A carregar os horários…", color = Muted)
+        }
+        next.forEach { DepartureRow(it, now) }
+        Text("Horários programados. Sem informação em tempo real.", color = Muted, fontSize = 13.sp)
         Spacer(Modifier.height(24.dp))
     }
 
@@ -238,6 +272,19 @@ fun HomeScreen(
     }
 
     selectedCompany?.let { CompanySheet(it) { selectedCompany = null } }
+}
+
+@Composable
+private fun TopButton(icon: ImageVector, label: String, dot: Boolean = false, onClick: () -> Unit) {
+    Box(
+        Modifier.size(42.dp).clip(CircleShape).background(Soft).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, label, Modifier.size(22.dp))
+        if (dot) {
+            Box(Modifier.align(Alignment.TopEnd).padding(9.dp).size(9.dp).clip(CircleShape).background(Accent))
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -276,7 +323,7 @@ fun ModeToggle(mode: TripMode, onChange: (TripMode) -> Unit) {
             ) {
                 Text(
                     label,
-                    color = if (selected) Paper else Muted,
+                    color = if (selected) OnAccent else Muted,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 16.sp,
                     textAlign = TextAlign.Center,

@@ -1,6 +1,16 @@
 package com.covilhadesloca
 
+import android.content.res.Configuration
 import android.os.Bundle
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.core.view.WindowCompat
+import com.covilhadesloca.data.Settings
+import com.covilhadesloca.data.ThemeMode
+import com.covilhadesloca.ui.ThemeState
+import com.covilhadesloca.ui.screens.DeparturesScreen
+import com.covilhadesloca.ui.screens.NotificationsScreen
+import com.covilhadesloca.ui.screens.SettingsScreen
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -78,16 +88,29 @@ object Routes {
     const val DETAIL = "detail"
     const val FULL_MAP = "fullmap"
     const val LOCATION_DENIED = "location_denied"
+    const val SETTINGS = "settings"
+    const val NOTIFICATIONS = "notifications"
+    const val DEPARTURES = "departures"
 }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Define o tema antes do primeiro desenho, para não haver um "flash" claro no modo escuro.
+        ThemeState.dark = isDark(Settings(this).theme, systemIsDark(resources.configuration))
         setContent {
+            val vm: AppViewModel = viewModel() // criado já no loading: aquece os dados das rotas
+            val dark = isDark(vm.settings.theme, systemIsDark(LocalConfiguration.current))
+            SideEffect {
+                ThemeState.dark = dark
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
+                }
+            }
             CovilhaTheme {
                 Surface(Modifier.fillMaxSize(), color = Paper) {
-                    val vm: AppViewModel = viewModel() // criado já no loading: aquece os dados das rotas
                     var splash by remember { mutableStateOf(true) }
                     LaunchedEffect(Unit) {
                         delay(1900)
@@ -100,6 +123,15 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
+
+private fun systemIsDark(configuration: Configuration) =
+    configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
+private fun isDark(mode: ThemeMode, systemDark: Boolean) = when (mode) {
+    ThemeMode.LIGHT -> false
+    ThemeMode.DARK -> true
+    ThemeMode.SYSTEM -> systemDark
 }
 
 @Composable
@@ -118,6 +150,9 @@ private fun AppRoot(vm: AppViewModel) {
                     onOpenRecent = { nav.navigate(Routes.PLAN) },
                     onOpenGuide = { nav.navigateTab(Routes.HELP) },
                     onLocationDenied = { nav.navigate(Routes.LOCATION_DENIED) },
+                    onOpenSettings = { nav.navigate(Routes.SETTINGS) },
+                    onOpenNotifications = { nav.navigate(Routes.NOTIFICATIONS) },
+                    onOpenDepartures = { nav.navigate(Routes.DEPARTURES) },
                 )
             }
             composable(Routes.STOPS) {
@@ -158,12 +193,27 @@ private fun AppRoot(vm: AppViewModel) {
                 if (option == null) {
                     LaunchedEffect(Unit) { nav.popBackStack() }
                 } else {
-                    RouteDetailScreen(option, onBack = { nav.popBackStack() }, onFullMap = { nav.navigate(Routes.FULL_MAP) })
+                    RouteDetailScreen(
+                        option,
+                        watched = vm.tripKey(option) in vm.watchedKeys,
+                        onToggleReminders = { vm.toggleTripReminders(option) },
+                        onBack = { nav.popBackStack() },
+                        onFullMap = { nav.navigate(Routes.FULL_MAP) },
+                    )
                 }
             }
             composable(Routes.FULL_MAP) {
                 vm.selected?.let { FullMapScreen(it, onBack = { nav.popBackStack() }) }
             }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(
+                    vm,
+                    onBack = { nav.popBackStack() },
+                    onOpenNotifications = { nav.navigate(Routes.NOTIFICATIONS) },
+                )
+            }
+            composable(Routes.NOTIFICATIONS) { NotificationsScreen(vm, onBack = { nav.popBackStack() }) }
+            composable(Routes.DEPARTURES) { DeparturesScreen(vm.departuresBoard, onBack = { nav.popBackStack() }) }
             composable(Routes.LOCATION_DENIED) {
                 LocationDeniedScreen(
                     onBack = { nav.popBackStack() },

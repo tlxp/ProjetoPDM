@@ -1,5 +1,6 @@
 package com.covilhadesloca.ui.screens
 
+import com.covilhadesloca.ui.OnAccent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -215,9 +216,9 @@ fun PlanScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Pill("Terminal", leading = Icons.Filled.DirectionsBus) { choose(PlaceCatalog.busTerminal) }
-                Pill("Estação", leading = Icons.Filled.Train) { choose(PlaceCatalog.trainStation) }
-                Pill("No mapa", leading = Icons.Outlined.LocationOn) { onPickOnMap(active) }
+                Pill("Terminal", leading = Icons.Filled.DirectionsBus, horizontalPadding = 12.dp, fontSize = 15.sp) { choose(PlaceCatalog.busTerminal) }
+                Pill("Estação", leading = Icons.Filled.Train, horizontalPadding = 12.dp, fontSize = 15.sp) { choose(PlaceCatalog.trainStation) }
+                Pill("No mapa", leading = Icons.Outlined.LocationOn, horizontalPadding = 12.dp, fontSize = 15.sp) { onPickOnMap(active) }
             }
         }
 
@@ -281,7 +282,7 @@ private fun PlaceField(
 ) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(40.dp).clip(CircleShape).background(bubbleColor), contentAlignment = Alignment.Center) {
-            Icon(icon, null, Modifier.size(21.dp), tint = Paper)
+            Icon(icon, null, Modifier.size(21.dp), tint = if (bubbleColor == Accent) OnAccent else Paper)
         }
         Spacer(Modifier.size(14.dp))
         Box(Modifier.weight(1f)) {

@@ -77,7 +77,7 @@ fun Pill(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
     ) {
-        val tint = if (selected) Paper else Ink
+        val tint = if (selected) OnAccent else Ink
         if (leading != null) Icon(leading, null, Modifier.size(18.dp), tint = tint)
         Text(text, color = tint, fontWeight = FontWeight.SemiBold, fontSize = fontSize, maxLines = 1)
         if (trailing != null) Icon(trailing, null, Modifier.size(18.dp), tint = tint)
@@ -95,7 +95,7 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = Paper, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        Text(text, color = OnAccent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
     }
 }
 
@@ -163,7 +163,7 @@ fun StripedBox(modifier: Modifier = Modifier, content: @Composable () -> Unit = 
  */
 @Composable
 fun RouteSketch(option: RouteOption, modifier: Modifier = Modifier) {
-    Box(modifier.background(Color(0xFFF0F0F0))) {
+    Box(modifier.background(Soft)) {
         Canvas(Modifier.fillMaxSize()) {
             val points = option.legs.flatMap { it.path }
             if (points.isEmpty()) return@Canvas
