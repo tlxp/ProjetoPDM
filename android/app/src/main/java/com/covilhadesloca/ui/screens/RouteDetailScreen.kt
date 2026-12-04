@@ -49,7 +49,6 @@ import com.covilhadesloca.ui.Pill
 import com.covilhadesloca.ui.rememberNotificationGate
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Notifications
-import com.covilhadesloca.ui.RouteSketch
 import com.covilhadesloca.ui.ScreenTitle
 import com.covilhadesloca.ui.Soft
 import com.covilhadesloca.ui.VehicleBubble
@@ -102,11 +101,8 @@ fun RouteDetailScreen(
             ) { if (watched) onToggleReminders() else gate { onToggleReminders() } }
 
             Spacer(Modifier.height(18.dp))
-            // Pré-visualização do trajeto (o mapa real é do Robalo)
-            RouteSketch(
-                option,
-                Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(20.dp)),
-            )
+            // Mini-mapa do trajeto (fixo); tocar abre o mapa em ecrã inteiro.
+            RouteMiniMap(option, Modifier.fillMaxWidth().height(200.dp), onClick = onFullMap)
             Spacer(Modifier.height(12.dp))
             Text(
                 "Ver mapa em ecrã inteiro",
@@ -118,14 +114,6 @@ fun RouteDetailScreen(
             Timeline(option)
             Spacer(Modifier.height(32.dp))
         }
-    }
-}
-
-@Composable
-fun FullMapScreen(option: RouteOption, onBack: () -> Unit) {
-    Box(Modifier.fillMaxSize()) {
-        RouteSketch(option, Modifier.fillMaxSize())
-        BackButton(onBack, Modifier.statusBarsPadding().padding(16.dp))
     }
 }
 

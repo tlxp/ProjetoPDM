@@ -97,6 +97,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        com.covilhadesloca.data.BusNetwork.init(applicationContext)
         // Define o tema antes do primeiro desenho, para não haver um "flash" claro no modo escuro.
         ThemeState.dark = isDark(Settings(this).theme, systemIsDark(resources.configuration))
         setContent {
@@ -156,10 +157,17 @@ private fun AppRoot(vm: AppViewModel) {
                 )
             }
             composable(Routes.STOPS) {
-                StopsScreen(onSelect = { place ->
-                    vm.presetDestination(place)
-                    nav.navigate(Routes.PLAN)
-                })
+                StopsScreen(
+                    onSelect = { place ->
+                        vm.presetDestination(place)
+                        nav.navigate(Routes.PLAN)
+                    },
+                    onPlanStop = { place, field ->
+                        vm.changeTripMode(TripMode.WITHIN)
+                        vm.setPlace(field, place)
+                        nav.navigate(Routes.PLAN)
+                    },
+                )
             }
             composable(Routes.HELP) { HelpScreen() }
             composable(Routes.PLAN) {
@@ -175,6 +183,7 @@ private fun AppRoot(vm: AppViewModel) {
                 MapPickerScreen(
                     field = field,
                     initial = (if (field == Field.ORIGIN) vm.origin else vm.destination)?.coordinates,
+                    tripMode = vm.tripMode,
                     onBack = { nav.popBackStack() },
                     onConfirm = { place -> vm.setPlace(field, place); nav.popBackStack() },
                 )

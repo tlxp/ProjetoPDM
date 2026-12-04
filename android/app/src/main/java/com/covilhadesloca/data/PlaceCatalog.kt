@@ -49,10 +49,15 @@ object PlaceCatalog {
 
     val all: List<Place> = cities + covilhaPlaces
 
+    /** Paragens da Covilhã Mobilidade (preenchido por BusNetwork.init). Entram na pesquisa por texto. */
+    var busStops: List<Place> = emptyList()
+
     fun search(query: String): List<Place> {
         val q = normalize(query)
         if (q.isBlank()) return emptyList()
-        return all.filter { normalize(it.name).contains(q) || normalize(it.subtitle).contains(q) }
+        val known = all.filter { normalize(it.name).contains(q) || normalize(it.subtitle).contains(q) }
+        val stops = busStops.filter { stop -> normalize(stop.name).contains(q) && known.none { it.name == stop.name } }
+        return known + stops.take(8)
     }
 
     /** "Geocoding inverso" mock: o local do catálogo mais próximo (< 400 m) ou as coordenadas. */

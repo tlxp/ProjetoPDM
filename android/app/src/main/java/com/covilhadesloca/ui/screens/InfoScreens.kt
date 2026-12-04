@@ -1,5 +1,18 @@
 package com.covilhadesloca.ui.screens
 
+import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.platform.LocalDensity
+import com.covilhadesloca.data.BusLine
+import com.covilhadesloca.data.BusNetwork
+import com.covilhadesloca.data.BusStop
+import com.covilhadesloca.map.BaseMap
+import com.covilhadesloca.map.MapHandle
+import com.covilhadesloca.map.MapInsets
+import com.covilhadesloca.map.rememberLocationPermission
+import com.covilhadesloca.map.rememberUserLocation
+import com.covilhadesloca.ui.Field
 import com.covilhadesloca.ui.OnAccent
 import com.covilhadesloca.ui.HeroStart
 import com.covilhadesloca.ui.LogoBackground
@@ -71,117 +84,93 @@ import com.covilhadesloca.ui.Soft
 // PARAGENS
 // ======================================================================================
 
-private data class StopGroup(val title: String, val icon: ImageVector, val color: Color, val places: List<Place>)
-
-private fun stopGroups(): List<StopGroup> {
-    val all = PlaceCatalog.covilhaPlaces
-    fun named(vararg names: String) = all.filter { p -> names.any { p.name.startsWith(it) } }
-    return listOf(
-        StopGroup("Terminais", Icons.Filled.DirectionsBus, Color(0xFF0BA5E0), listOf(PlaceCatalog.busTerminal, PlaceCatalog.trainStation)),
-        StopGroup("Universidade (UBI)", Icons.Filled.School, Color(0xFF7C3AED), named("UBI")),
-        StopGroup("Centro da cidade", Icons.Filled.LocationCity, Color(0xFFEA7A0C), named("Praça do Município", "Mercado", "Biblioteca")),
-        StopGroup("Jardins e lazer", Icons.Filled.Park, Color(0xFF16A34A), named("Jardim", "Estádio", "Pousada")),
-        StopGroup("Compras", Icons.Filled.ShoppingBag, Color(0xFFDB2777), named("Shopping", "Serra Shopping")),
-        StopGroup("Saúde", Icons.Filled.LocalHospital, Color(0xFFE0242E), named("Hospital")),
-        StopGroup("Zonas de trabalho", Icons.Filled.Work, Color(0xFF5B6779), named("Parque Industrial")),
-        StopGroup("Freguesias", Icons.Filled.Place, Color(0xFF0D9488), named("Tortosendo", "Boidobra")),
-    )
-}
-
-/** Companhias que servem cada terminal (o resto da rede urbana não está listado por paragem). */
-private fun companiesAt(place: Place): List<Company> = when (place.name) {
-    PlaceCatalog.busTerminal.name -> listOf(Companies.redeExpressos, Companies.flixbus, Companies.covilhaMobilidade)
-    PlaceCatalog.trainStation.name -> listOf(Companies.cp, Companies.covilhaMobilidade)
-    else -> emptyList()
-}
-
+/**
+ * "Paragens": mapa da Covilhã com os terminais e as paragens da Covilhã Mobilidade.
+ * Terminal (marcador ou cartão) -> planear viagem até lá; paragem -> painel com as linhas.
+ */
 @Composable
-fun StopsScreen(onSelect: (Place) -> Unit) {
-    var query by remember { mutableStateOf("") }
-    val matches = remember(query) { PlaceCatalog.search(query).map { it.name }.toSet() }
-    val groups = stopGroups()
-        .map { g -> if (query.isBlank()) g else g.copy(places = g.places.filter { it.name in matches }) }
-        .filter { it.places.isNotEmpty() }
+fun StopsScreen(onSelect: (Place) -> Unit, onPlanStop: (Place, Field) -> Unit) {
+    val stops = listOf(PlaceCatalog.busTerminal, PlaceCatalog.trainStation)
+    val density = LocalDensity.current
+    var map by remember { mutableStateOf<MapHandle?>(null) }
+    val userLocation = rememberUserLocation(rememberLocationPermission().granted)
+    val currentOnSelect by rememberUpdatedState(onSelect)
+    var selectedStop by remember { mutableStateOf<BusStop?>(null) }
+    var shownLine by remember { mutableStateOf<BusLine?>(null) }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-        Spacer(Modifier.height(20.dp))
-        Text("Paragens e locais", fontSize = 28.sp, fontWeight = FontWeight.Bold)
-        Text("Escolhe um sítio da Covilhã para planear a viagem até lá.", color = Muted, fontSize = 16.sp)
+    LaunchedEffect(map, shownLine) {
+        val m = map ?: return@LaunchedEffect
+        val line = shownLine
+        m.showBusLine(line)
+        if (line == null) m.showBusStops(BusNetwork.stops) else {
+            m.showBusStops(BusNetwork.stopsOf(line), line.colorHex)
+            val pad = with(density) { 24.dp.roundToPx() }
+            m.fit(line.path, MapInsets(pad, with(density) { 96.dp.roundToPx() }, pad, pad))
+        }
+    }
+
+    LaunchedEffect(map) {
+        val m = map ?: return@LaunchedEffect
+        m.showPlaces(stops)
+        val pad = with(density) { 24.dp.roundToPx() }
+        m.fit(PlaceCatalog.covilhaPlaces.map { it.coordinates }, MapInsets(pad, pad, pad, pad), animate = false)
+        m.map.addOnMapClickListener { latLng ->
+            m.placeNameAt(latLng)?.let { name ->
+                stops.firstOrNull { it.name == name }?.let { currentOnSelect(it) }
+                return@addOnMapClickListener true
+            }
+            val stop = m.busStopIdAt(latLng)?.let { BusNetwork.byId(it) } ?: return@addOnMapClickListener false
+            selectedStop = stop
+            true
+        }
+    }
+    LaunchedEffect(map, userLocation) { map?.showUserLocation(userLocation) }
+
+    Column(Modifier.fillMaxSize().padding(20.dp)) {
+        Text("Paragens", fontSize = 28.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(4.dp))
+        Text("Toca numa paragem para ver as linhas, ou num terminal para planear a viagem.", color = Muted)
         Spacer(Modifier.height(16.dp))
-
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Soft).padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Filled.Search, null, tint = Muted)
-            Spacer(Modifier.size(12.dp))
-            Box(Modifier.weight(1f)) {
-                if (query.isEmpty()) Text("Procurar local…", color = LineGrey, fontSize = 17.sp)
-                BasicTextField(
-                    value = query, onValueChange = { query = it }, singleLine = true,
-                    textStyle = TextStyle(fontSize = 17.sp, color = Ink),
-                    cursorBrush = SolidColor(Ink), modifier = Modifier.fillMaxWidth(),
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+            BaseMap(Modifier.fillMaxSize(), cornerRadius = 20.dp) { map = it }
+            shownLine?.let { line ->
+                LineChip(
+                    line, BusNetwork.stopsOf(line).size,
+                    onClose = { shownLine = null },
+                    modifier = Modifier.align(Alignment.TopCenter).padding(10.dp),
                 )
             }
         }
-
-        if (groups.isEmpty()) {
-            Spacer(Modifier.height(32.dp))
-            Text("Nenhum local encontrado.", color = Muted, fontSize = 17.sp)
-        }
-
-        groups.forEach { group ->
-            Spacer(Modifier.height(24.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(32.dp).clip(CircleShape).background(group.color), contentAlignment = Alignment.Center) {
-                    Icon(group.icon, null, Modifier.size(18.dp), tint = OnAccent)
+        Spacer(Modifier.height(16.dp))
+        stops.forEach { place ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 12.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Soft)
+                    .clickable { onSelect(place) }
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Outlined.LocationOn, null, Modifier.size(30.dp))
+                Spacer(Modifier.size(14.dp))
+                Column {
+                    Text(place.name, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                    Text(place.subtitle, color = Muted)
                 }
-                Spacer(Modifier.size(10.dp))
-                Text(group.title, fontSize = 19.sp, fontWeight = FontWeight.Bold)
             }
-            Spacer(Modifier.height(10.dp))
-            group.places.forEach { place -> StopCard(place, group, onSelect) }
         }
-        Spacer(Modifier.height(24.dp))
     }
-}
 
-@Composable
-private fun StopCard(place: Place, group: StopGroup, onSelect: (Place) -> Unit) {
-    val companies = companiesAt(place)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(bottom = 10.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(Soft)
-            .clickable { onSelect(place) }
-            .padding(16.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            val icon = if (place.name == PlaceCatalog.trainStation.name) Icons.Filled.Train else group.icon
-            Box(
-                Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(group.color.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center,
-            ) { Icon(icon, null, tint = group.color) }
-            Spacer(Modifier.size(14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(place.name, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-                if (place.subtitle.isNotBlank()) Text(place.subtitle, color = Muted, fontSize = 14.sp)
-            }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Muted)
-        }
-        if (companies.isNotEmpty()) {
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                companies.forEach { c ->
-                    Box(
-                        Modifier.clip(RoundedCornerShape(10.dp)).background(LogoBackground).padding(horizontal = 10.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center,
-                    ) { CompanyLogo(c, 18.dp) }
-                }
-            }
-        }
+    selectedStop?.let { stop ->
+        StopSheet(
+            stop,
+            onDismiss = { selectedStop = null },
+            onGoTo = { selectedStop = null; onPlanStop(stop.toPlace(), Field.DESTINATION) },
+            onStartFrom = { selectedStop = null; onPlanStop(stop.toPlace(), Field.ORIGIN) },
+            onShowLine = { shownLine = it; selectedStop = null },
+        )
     }
 }
 
