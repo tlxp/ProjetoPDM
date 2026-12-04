@@ -39,6 +39,33 @@ object Geocoder {
         return found ?: PlaceCatalog.reverseGeocode(c)
     }
 
+    /** Geocoding direto: texto (rua, morada, sítio) -> locais reais em Portugal, com preferência pela Covilhã. */
+    suspend fun search(query: String): List<Place> = withContext(Dispatchers.IO) {
+        val q = query.trim()
+        if (q.length < 3) return@withContext emptyList()
+        val url = URL(
+            "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=pt" +
+                "&viewbox=-7.75,40.40,-7.30,40.15&q=" + java.net.URLEncoder.encode(q, "UTF-8"),
+        )
+        val conn = url.openConnection() as HttpURLConnection
+        try {
+            conn.connectTimeout = 6_000
+            conn.readTimeout = 6_000
+            conn.setRequestProperty("User-Agent", USER_AGENT)
+            conn.setRequestProperty("Accept-Language", "pt-PT,pt")
+            if (conn.responseCode !in 200..299) return@withContext emptyList()
+            val arr = org.json.JSONArray(conn.inputStream.bufferedReader().use { it.readText() })
+            (0 until arr.length()).mapNotNull { i ->
+                val o = arr.getJSONObject(i)
+                parse(o, Coordinates(o.getDouble("lat"), o.getDouble("lon")))
+            }
+        } catch (_: Exception) {
+            emptyList()
+        } finally {
+            conn.disconnect()
+        }
+    }
+
     private fun nominatim(c: Coordinates): Place? {
         val url = URL(
             "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1" +

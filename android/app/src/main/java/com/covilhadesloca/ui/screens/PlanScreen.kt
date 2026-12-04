@@ -115,7 +115,16 @@ fun PlanScreen(
     val query = if (active == Field.ORIGIN) originText else destText
     val activeChosen = if (active == Field.ORIGIN) vm.origin?.name == originText else vm.destination?.name == destText
     val typing = query.isNotBlank() && !activeChosen
-    val matches: List<Place> = if (typing) PlaceCatalog.search(query) else emptyList()
+    // Moradas e ruas reais (OpenStreetMap), com debounce: o Nominatim limita a 1 pedido/s.
+    var remote by remember { mutableStateOf<List<Place>>(emptyList()) }
+    LaunchedEffect(query, typing) {
+        remote = emptyList()
+        if (!typing) return@LaunchedEffect
+        kotlinx.coroutines.delay(700)
+        remote = com.covilhadesloca.map.Geocoder.search(query)
+    }
+    val local = if (typing) PlaceCatalog.search(query) else emptyList()
+    val matches: List<Place> = local + remote.filter { r -> local.none { it.name == r.name } }
 
     // Destinos/origens sugeridos conforme o campo ativo e o modo.
     val suggested: List<Place> = when {

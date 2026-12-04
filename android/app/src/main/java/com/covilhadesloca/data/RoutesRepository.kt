@@ -5,10 +5,10 @@ import java.io.IOException
 
 object AppConfig {
     /** true = dados mock locais; false = chama o backend/motor em BASE_URL. */
-    const val USE_MOCK = true
+    const val USE_MOCK = false
 
-    /** 10.0.2.2 é o "localhost" do PC visto pelo emulador Android. Motor do Zé: porta 8001. */
-    const val BASE_URL = "http://10.0.2.2:8001"
+    /** Motor do Zé: porta 8001. No telemóvel por USB: `adb reverse tcp:8001 tcp:8001` (no emulador usar 10.0.2.2). */
+    const val BASE_URL = "http://localhost:8001"
 }
 
 /** Falha de ligação (sem Internet, servidor em baixo, timeout). */
