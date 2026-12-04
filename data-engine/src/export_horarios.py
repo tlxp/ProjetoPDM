@@ -24,6 +24,9 @@ from sources import cp_gtfs
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "data" / "horarios"
 XLSX = ROOT / "data" / "rede_expressos_covilha" / "horarios_rede_expressos_covilha.xlsx"
+LEGEND_START = re.compile(r"\s*[”\"]?\s*\b(?:A|E|FE)-(?:U|S|DF)\b.*$")
+LEGEND_ONLY = re.compile(r"^(?:A|E|FE)-(?:U|S|DF)\b")
+OCR_FIXES = [(re.compile(r"\b(?:Il|ll|I1)$"), "II"), (re.compile(r"Herminios"), "Hermínios")]
 SCHEDULES = ROOT / "data" / "covilha" / "schedules.json"
 DAY_RE = re.compile(r"(\d{2})/(\d{2})/(\d{4})")
 
@@ -156,12 +159,28 @@ def export_cp() -> None:
     )
 
 
+def clean_stop_name(name: str) -> str:
+    """Tira o lixo de OCR dos nomes de paragem: legenda do calendário colada ao
+    nome, "= = =", horas/números soltos no fim, "º", e "Il" lido em vez de "II"."""
+    name = LEGEND_START.sub("", name)
+    name = re.sub(r"\s*(=\s*)+\w?$", "", name)
+    name = re.sub(r"(\s+[-º=.]*)+$", "", name)
+    name = re.sub(r"(\s+(?:\d{2,}|0|\w?:\d+|\d+[:/.º-]+\d*)[\d:/.º-]*)+$", "", name)  # horas coladas; "Terminal 3" fica
+    name = re.sub(r"[\s=º-]+$", "", name)
+    for pattern, repl in OCR_FIXES:
+        name = pattern.sub(repl, name)
+    return name
+
+
 def export_covilha_mobilidade() -> None:
     raw = json.loads(SCHEDULES.read_text(encoding="utf-8"))
     lines = {}
     for line_id, items in raw.items():
         lines[line_id] = []
         for it in items:
+            # linhas só de legenda (sem horas, texto de rodapé lido como paragem) saem
+            keep = [n for n, name in enumerate(it["stops"]) if not (LEGEND_ONLY.match(name) and not any(it["times"][n]))]
+            it = {**it, "stops": [clean_stop_name(it["stops"][n]) for n in keep], "times": [it["times"][n] for n in keep]}
             viagens = []
             for col, tipo_dia in enumerate(it["day_type_headers"]):
                 viagens.append(

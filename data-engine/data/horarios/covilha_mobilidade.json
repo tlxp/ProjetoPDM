@@ -1745,8 +1745,8 @@
     "sentido": "Ida",
     "paragens": [
      "UBI Polo IV",
-     "Modatex 0-0 0 0 0",
-     "Dr. José Valério Cruz 1443 0",
+     "Modatex",
+     "Dr. José Valério Cruz",
      "Praça do Município",
      "Shopping Sporting",
      "Garagem São João Lateral",
@@ -1763,7 +1763,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "07:30",
-       "Dr. José Valério Cruz 1443 0": "07:33",
+       "Dr. José Valério Cruz": "07:33",
        "Praça do Município": "07:37",
        "Shopping Sporting": "07:39",
        "Garagem São João Lateral": "07:42",
@@ -1780,7 +1780,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "08:20",
-       "Modatex 0-0 0 0 0": "08:23",
+       "Modatex": "08:23",
        "Praça do Município": "08:27",
        "Shopping Sporting": "08:29",
        "Garagem São João Lateral": "08:32",
@@ -1797,7 +1797,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "08:45",
-       "Dr. José Valério Cruz 1443 0": "08:48",
+       "Dr. José Valério Cruz": "08:48",
        "Praça do Município": "08:52",
        "Shopping Sporting": "08:54",
        "Garagem São João Lateral": "08:57",
@@ -1814,7 +1814,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "09:35",
-       "Modatex 0-0 0 0 0": "09:38",
+       "Modatex": "09:38",
        "Praça do Município": "09:42",
        "Shopping Sporting": "09:44",
        "Garagem São João Lateral": "09:47",
@@ -1831,7 +1831,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "10:00",
-       "Dr. José Valério Cruz 1443 0": "10:03",
+       "Dr. José Valério Cruz": "10:03",
        "Praça do Município": "10:07",
        "Shopping Sporting": "10:09",
        "Garagem São João Lateral": "10:12",
@@ -1848,7 +1848,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "10:50",
-       "Modatex 0-0 0 0 0": "10:53",
+       "Modatex": "10:53",
        "Praça do Município": "10:57",
        "Shopping Sporting": "10:59",
        "Garagem São João Lateral": "11:02",
@@ -1865,7 +1865,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "11:15",
-       "Dr. José Valério Cruz 1443 0": "11:18",
+       "Dr. José Valério Cruz": "11:18",
        "Praça do Município": "11:22",
        "Shopping Sporting": "11:24",
        "Garagem São João Lateral": "11:27",
@@ -1882,7 +1882,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "12:05",
-       "Modatex 0-0 0 0 0": "12:08",
+       "Modatex": "12:08",
        "Praça do Município": "12:12",
        "Shopping Sporting": "12:14",
        "Garagem São João Lateral": "12:17",
@@ -1899,7 +1899,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "12:30",
-       "Dr. José Valério Cruz 1443 0": "12:33",
+       "Dr. José Valério Cruz": "12:33",
        "Praça do Município": "12:37",
        "Shopping Sporting": "12:39",
        "Garagem São João Lateral": "12:42",
@@ -1916,7 +1916,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "13:00",
-       "Modatex 0-0 0 0 0": "13:03",
+       "Modatex": "13:03",
        "Praça do Município": "13:07",
        "Shopping Sporting": "13:09",
        "Garagem São João Lateral": "13:12",
@@ -1933,7 +1933,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "13:20",
-       "Dr. José Valério Cruz 1443 0": "13:23",
+       "Dr. José Valério Cruz": "13:23",
        "Praça do Município": "13:27",
        "Shopping Sporting": "13:29",
        "Garagem São João Lateral": "13:32",
@@ -1950,7 +1950,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "13:50",
-       "Modatex 0-0 0 0 0": "13:53",
+       "Modatex": "13:53",
        "Praça do Município": "13:57",
        "Shopping Sporting": "13:59",
        "Garagem São João Lateral": "14:02",
@@ -1983,7 +1983,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "15:10",
-       "Modatex 0-0 0 0 0": "15:13",
+       "Modatex": "15:13",
        "Praça do Município": "15:17",
        "Shopping Sporting": "15:19",
        "Garagem São João Lateral": "15:22",
@@ -2000,7 +2000,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "16:00",
-       "Dr. José Valério Cruz 1443 0": "16:03",
+       "Dr. José Valério Cruz": "16:03",
        "Praça do Município": "16:07",
        "Shopping Sporting": "16:09",
        "Garagem São João Lateral": "16:12",
@@ -2017,7 +2017,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "16:30",
-       "Modatex 0-0 0 0 0": "16:33",
+       "Modatex": "16:33",
        "Praça do Município": "16:37",
        "Shopping Sporting": "16:39",
        "Garagem São João Lateral": "16:42",
@@ -2034,7 +2034,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "16:50",
-       "Dr. José Valério Cruz 1443 0": "16:53",
+       "Dr. José Valério Cruz": "16:53",
        "Praça do Município": "16:57",
        "Shopping Sporting": "16:59",
        "Garagem São João Lateral": "17:02",
@@ -2051,7 +2051,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "17:20",
-       "Modatex 0-0 0 0 0": "17:23",
+       "Modatex": "17:23",
        "Praça do Município": "17:27",
        "Shopping Sporting": "17:29",
        "Garagem São João Lateral": "17:32",
@@ -2068,7 +2068,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "17:50",
-       "Dr. José Valério Cruz 1443 0": "17:53",
+       "Dr. José Valério Cruz": "17:53",
        "Praça do Município": "17:57",
        "Shopping Sporting": "17:59",
        "Garagem São João Lateral": "18:02",
@@ -2085,7 +2085,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "UBI Polo IV": "18:40",
-       "Modatex 0-0 0 0 0": "18:43",
+       "Modatex": "18:43",
        "Praça do Município": "18:47",
        "Shopping Sporting": "18:49",
        "Garagem São João Lateral": "18:52",
@@ -2789,9 +2789,7 @@
      "Praça do Município",
      "Mercado Municipal",
      "Praça do Município",
-     "Bairro Biquinha Terminal",
-     "E-U Escolar Dias Úteis (período coincidente com o calendário escolar em vigor) School Days Business Days A paragem Mercado Municipal funciona apenas às 5ª e 6ª feira",
-     "FE-U Férias Escolares Dias Úteis School Holidays Business Days The Mercado Municipal stop only operates on Thursdays and Fridays"
+     "Bairro Biquinha Terminal"
     ],
     "viagens": [
      {
@@ -3548,15 +3546,13 @@
      "Académico Penedos Altos",
      "Garagem São João Lateral",
      "Praça do Município",
-     "UBI 17.01",
+     "UBI",
      "Esc. Frei Heitor Pinto",
      "Esc. Palmeiras",
      "Centro de Saúde",
      "Galp",
      "Hospital (Parque)",
-     "Rua dos Cedros (Covelo)",
-     "E-U Escolar Dias Úteis (período coincidente com o calendário escolar em vigor) School Days Business Days A paragem Mercado Municipal funciona apenas às 5º e 6º feira",
-     "FE-U Férias Escolares Dias Úteis School Holidays Business Days"
+     "Rua dos Cedros (Covelo)"
     ],
     "viagens": [
      {
@@ -3568,7 +3564,7 @@
        "Lanofabril": "06:03",
        "Garagem São João Lateral": "06:09",
        "Praça do Município": "06:13",
-       "UBI 17.01": "06:16",
+       "UBI": "06:16",
        "Centro de Saúde": "06:18",
        "Galp": "06:24"
       }
@@ -3582,7 +3578,7 @@
        "Lanofabril": "06:43",
        "Garagem São João Lateral": "06:49",
        "Praça do Município": "06:53",
-       "UBI 17.01": "06:56",
+       "UBI": "06:56",
        "Centro de Saúde": "06:58",
        "Galp": "07:04"
       }
@@ -3596,7 +3592,7 @@
        "Lanofabril": "07:13",
        "Garagem São João Lateral": "07:19",
        "Praça do Município": "07:25",
-       "UBI 17.01": "07:29",
+       "UBI": "07:29",
        "Centro de Saúde": "07:35",
        "Galp": "07:40",
        "Rua dos Cedros (Covelo)": "07:45"
@@ -3620,7 +3616,7 @@
        "Académico Penedos Altos": "07:48",
        "Garagem São João Lateral": "07:57",
        "Praça do Município": "08:01",
-       "UBI 17.01": "08:04",
+       "UBI": "08:04",
        "Esc. Frei Heitor Pinto": "08:10",
        "Esc. Palmeiras": "08:12",
        "Centro de Saúde": "08:17",
@@ -3638,7 +3634,7 @@
        "Académico Penedos Altos": "07:48",
        "Garagem São João Lateral": "07:57",
        "Praça do Município": "08:01",
-       "UBI 17.01": "08:04",
+       "UBI": "08:04",
        "Centro de Saúde": "08:10",
        "Galp": "08:15",
        "Rua dos Cedros (Covelo)": "08:20"
@@ -3653,7 +3649,7 @@
        "Lanofabril": "08:13",
        "Garagem São João Lateral": "08:19",
        "Praça do Município": "08:23",
-       "UBI 17.01": "08:26",
+       "UBI": "08:26",
        "Centro de Saúde": "08:28",
        "Galp": "08:34"
       }
@@ -3669,7 +3665,7 @@
        "Lanofabril": "08:29",
        "Garagem São João Lateral": "08:37",
        "Praça do Município": "08:41",
-       "UBI 17.01": "08:44",
+       "UBI": "08:44",
        "Centro de Saúde": "08:50",
        "Galp": "08:55",
        "Hospital (Parque)": "09:00"
@@ -3684,7 +3680,7 @@
        "Lanofabril": "08:40",
        "Garagem São João Lateral": "08:46",
        "Praça do Município": "08:50",
-       "UBI 17.01": "08:54",
+       "UBI": "08:54",
        "Centro de Saúde": "09:00",
        "Galp": "09:05",
        "Rua dos Cedros (Covelo)": "09:10"
@@ -3700,7 +3696,7 @@
        "Académico Penedos Altos": "09:08",
        "Garagem São João Lateral": "09:17",
        "Praça do Município": "09:21",
-       "UBI 17.01": "09:24",
+       "UBI": "09:24",
        "Centro de Saúde": "09:30",
        "Galp": "09:35",
        "Rua dos Cedros (Covelo)": "09:40"
@@ -3715,7 +3711,7 @@
        "Lanofabril": "09:35",
        "Garagem São João Lateral": "09:41",
        "Praça do Município": "09:45",
-       "UBI 17.01": "09:49",
+       "UBI": "09:49",
        "Centro de Saúde": "09:55",
        "Galp": "10:00"
       }
@@ -3729,7 +3725,7 @@
        "Lanofabril": "10:15",
        "Garagem São João Lateral": "10:21",
        "Praça do Município": "10:25",
-       "UBI 17.01": "10:29",
+       "UBI": "10:29",
        "Centro de Saúde": "10:35",
        "Galp": "10:40",
        "Rua dos Cedros (Covelo)": "10:45"
@@ -3745,7 +3741,7 @@
        "Académico Penedos Altos": "10:48",
        "Garagem São João Lateral": "10:57",
        "Praça do Município": "11:01",
-       "UBI 17.01": "11:04",
+       "UBI": "11:04",
        "Centro de Saúde": "11:10",
        "Galp": "11:14"
       }
@@ -3760,7 +3756,7 @@
        "Académico Penedos Altos": "11:13",
        "Garagem São João Lateral": "11:22",
        "Praça do Município": "11:26",
-       "UBI 17.01": "11:29",
+       "UBI": "11:29",
        "Centro de Saúde": "11:35",
        "Galp": "11:40",
        "Rua dos Cedros (Covelo)": "11:45"
@@ -3775,7 +3771,7 @@
        "Lanofabril": "11:45",
        "Garagem São João Lateral": "11:51",
        "Praça do Município": "11:55",
-       "UBI 17.01": "11:59",
+       "UBI": "11:59",
        "Centro de Saúde": "12:05",
        "Galp": "12:10",
        "Rua dos Cedros (Covelo)": "12:15"
@@ -3791,7 +3787,7 @@
        "Académico Penedos Altos": "12:18",
        "Garagem São João Lateral": "12:27",
        "Praça do Município": "12:31",
-       "UBI 17.01": "12:34",
+       "UBI": "12:34",
        "Centro de Saúde": "12:40",
        "Galp": "12:45",
        "Rua dos Cedros (Covelo)": "12:50"
@@ -3806,7 +3802,7 @@
        "Lanofabril": "12:50",
        "Garagem São João Lateral": "12:56",
        "Praça do Município": "13:00",
-       "UBI 17.01": "13:04",
+       "UBI": "13:04",
        "Centro de Saúde": "13:10",
        "Galp": "13:15",
        "Rua dos Cedros (Covelo)": "13:20"
@@ -3823,7 +3819,7 @@
        "Académico Penedos Altos": "13:29",
        "Garagem São João Lateral": "13:38",
        "Praça do Município": "13:42",
-       "UBI 17.01": "13:45",
+       "UBI": "13:45",
        "Centro de Saúde": "13:51",
        "Galp": "13:56"
       }
@@ -3838,7 +3834,7 @@
        "Académico Penedos Altos": "13:28",
        "Garagem São João Lateral": "13:37",
        "Praça do Município": "13:41",
-       "UBI 17.01": "13:44",
+       "UBI": "13:44",
        "Centro de Saúde": "13:50",
        "Galp": "13:54"
       }
@@ -3852,7 +3848,7 @@
        "Lanofabril": "13:55",
        "Garagem São João Lateral": "14:01",
        "Praça do Município": "14:05",
-       "UBI 17.01": "14:09",
+       "UBI": "14:09",
        "Centro de Saúde": "14:15",
        "Galp": "14:20",
        "Rua dos Cedros (Covelo)": "14:25"
@@ -3868,7 +3864,7 @@
        "Académico Penedos Altos": "14:28",
        "Garagem São João Lateral": "14:37",
        "Praça do Município": "14:41",
-       "UBI 17.01": "14:44",
+       "UBI": "14:44",
        "Centro de Saúde": "14:50",
        "Galp": "14:55",
        "Rua dos Cedros (Covelo)": "15:00"
@@ -3883,7 +3879,7 @@
        "Lanofabril": "14:53",
        "Garagem São João Lateral": "14:59",
        "Praça do Município": "15:03",
-       "UBI 17.01": "15:06",
+       "UBI": "15:06",
        "Centro de Saúde": "15:08",
        "Galp": "15:14"
       }
@@ -3898,7 +3894,7 @@
        "Académico Penedos Altos": "15:28",
        "Garagem São João Lateral": "15:37",
        "Praça do Município": "15:41",
-       "UBI 17.01": "15:44",
+       "UBI": "15:44",
        "Centro de Saúde": "15:50",
        "Galp": "15:55",
        "Rua dos Cedros (Covelo)": "16:00"
@@ -3913,7 +3909,7 @@
        "Lanofabril": "16:00",
        "Garagem São João Lateral": "16:06",
        "Praça do Município": "16:10",
-       "UBI 17.01": "16:14",
+       "UBI": "16:14",
        "Centro de Saúde": "16:20",
        "Galp": "16:25",
        "Rua dos Cedros (Covelo)": "16:30"
@@ -3929,7 +3925,7 @@
        "Académico Penedos Altos": "16:33",
        "Garagem São João Lateral": "16:42",
        "Praça do Município": "16:46",
-       "UBI 17.01": "16:49",
+       "UBI": "16:49",
        "Centro de Saúde": "16:55",
        "Galp": "16:59"
       }
@@ -3960,7 +3956,7 @@
        "Académico Penedos Altos": "17:08",
        "Garagem São João Lateral": "17:17",
        "Praça do Município": "17:21",
-       "UBI 17.01": "17:24",
+       "UBI": "17:24",
        "Centro de Saúde": "17:30",
        "Galp": "17:35",
        "Rua dos Cedros (Covelo)": "17:40"
@@ -3977,7 +3973,7 @@
        "Académico Penedos Altos": "17:24",
        "Garagem São João Lateral": "17:33",
        "Praça do Município": "17:37",
-       "UBI 17.01": "17:40",
+       "UBI": "17:40",
        "Centro de Saúde": "17:46",
        "Galp": "17:51"
       }
@@ -3992,7 +3988,7 @@
        "Académico Penedos Altos": "17:33",
        "Garagem São João Lateral": "17:42",
        "Praça do Município": "17:46",
-       "UBI 17.01": "17:49",
+       "UBI": "17:49",
        "Centro de Saúde": "17:55",
        "Galp": "18:00",
        "Rua dos Cedros (Covelo)": "18:05"
@@ -4008,7 +4004,7 @@
        "Académico Penedos Altos": "17:38",
        "Garagem São João Lateral": "17:47",
        "Praça do Município": "17:51",
-       "UBI 17.01": "17:54",
+       "UBI": "17:54",
        "Centro de Saúde": "18:00",
        "Galp": "18:05",
        "Rua dos Cedros (Covelo)": "18:10"
@@ -4024,7 +4020,7 @@
        "Académico Penedos Altos": "18:08",
        "Garagem São João Lateral": "18:17",
        "Praça do Município": "18:21",
-       "UBI 17.01": "18:24",
+       "UBI": "18:24",
        "Centro de Saúde": "18:30",
        "Galp": "18:35",
        "Rua dos Cedros (Covelo)": "18:40"
@@ -4041,7 +4037,7 @@
        "Académico Penedos Altos": "18:25",
        "Garagem São João Lateral": "18:34",
        "Praça do Município": "18:38",
-       "UBI 17.01": "18:41",
+       "UBI": "18:41",
        "Centro de Saúde": "18:47",
        "Galp": "18:52",
        "Rua dos Cedros (Covelo)": "18:57"
@@ -4057,7 +4053,7 @@
        "Académico Penedos Altos": "18:43",
        "Garagem São João Lateral": "18:52",
        "Praça do Município": "18:56",
-       "UBI 17.01": "18:59",
+       "UBI": "18:59",
        "Centro de Saúde": "19:05",
        "Galp": "19:09"
       }
@@ -4072,7 +4068,7 @@
        "Lanofabril": "19:06",
        "Garagem São João Lateral": "19:14",
        "Praça do Município": "19:18",
-       "UBI 17.01": "19:21",
+       "UBI": "19:21",
        "Centro de Saúde": "19:27",
        "Galp": "19:32"
       }
@@ -4086,7 +4082,7 @@
        "Lanofabril": "19:15",
        "Garagem São João Lateral": "19:21",
        "Praça do Município": "19:25",
-       "UBI 17.01": "19:29",
+       "UBI": "19:29",
        "Centro de Saúde": "19:35",
        "Galp": "19:40",
        "Rua dos Cedros (Covelo)": "19:45"
@@ -4101,7 +4097,7 @@
        "Lanofabril": "19:50",
        "Garagem São João Lateral": "19:56",
        "Praça do Município": "20:00",
-       "UBI 17.01": "20:04",
+       "UBI": "20:04",
        "Centro de Saúde": "20:10",
        "Galp": "20:15",
        "Rua dos Cedros (Covelo)": "20:20"
@@ -4116,7 +4112,7 @@
        "Lanofabril": "20:00",
        "Garagem São João Lateral": "20:06",
        "Praça do Município": "20:10",
-       "UBI 17.01": "20:14",
+       "UBI": "20:14",
        "Centro de Saúde": "20:20",
        "Galp": "20:25",
        "Rua dos Cedros (Covelo)": "20:30"
@@ -4604,9 +4600,7 @@
      "Tortosendo Zé Carioca",
      "PIT Cascalhal",
      "Bairro do Cabeço",
-     "Sítio da Pousada",
-     "E-U Escolar Dias Úteis (período coincidente com o calendário escolar em vigor) School Days Business Days",
-     "FE-U Férias Escolares Dias Úteis School Holidays Business Days"
+     "Sítio da Pousada"
     ],
     "viagens": [
      {
@@ -5024,7 +5018,7 @@
     "sentido": "Ida",
     "paragens": [
      "Casal da Serra",
-     "Esc. Básica Montes Herminios",
+     "Esc. Básica Montes Hermínios",
      "Quinta Nova",
      "UBI",
      "Garagem São João Largo",
@@ -5037,7 +5031,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "Casal da Serra": "09:10",
-       "Esc. Básica Montes Herminios": "09:12",
+       "Esc. Básica Montes Hermínios": "09:12",
        "Quinta Nova": "09:19",
        "UBI": "09:25",
        "Garagem São João Largo": "09:27",
@@ -5050,7 +5044,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "Casal da Serra": "12:10",
-       "Esc. Básica Montes Herminios": "12:12",
+       "Esc. Básica Montes Hermínios": "12:12",
        "Quinta Nova": "12:19",
        "UBI": "12:25",
        "Garagem São João Largo": "12:27",
@@ -5294,10 +5288,10 @@
      "Garagem São João Largo",
      "Penedos Altos",
      "Parque Industrial Canhoso",
-     "PIC Ramalha =",
+     "PIC Ramalha",
      "Canhoso",
-     "Qta. Ponte Terra Il",
-     "Bairro São Salvador Il",
+     "Qta. Ponte Terra II",
+     "Bairro São Salvador II",
      "Esc. Teixoso",
      "Teixoso GNR"
     ],
@@ -5307,7 +5301,7 @@
       "horas": {
        "Terminal Rodoviário": "06:15",
        "Parque Industrial Canhoso": "06:19",
-       "PIC Ramalha =": "06:23"
+       "PIC Ramalha": "06:23"
       }
      },
      {
@@ -5321,9 +5315,9 @@
        "Garagem São João Largo": "07:18",
        "Penedos Altos": "07:24",
        "Parque Industrial Canhoso": "07:30",
-       "PIC Ramalha =": "07:36",
+       "PIC Ramalha": "07:36",
        "Canhoso": "07:37",
-       "Bairro São Salvador Il": "07:41",
+       "Bairro São Salvador II": "07:41",
        "Teixoso GNR": "07:44"
       }
      },
@@ -5338,9 +5332,9 @@
        "Garagem São João Largo": "07:53",
        "Penedos Altos": "07:59",
        "Parque Industrial Canhoso": "08:05",
-       "PIC Ramalha =": "08:11",
+       "PIC Ramalha": "08:11",
        "Canhoso": "08:12",
-       "Bairro São Salvador Il": "08:16",
+       "Bairro São Salvador II": "08:16",
        "Esc. Teixoso": "08:17",
        "Teixoso GNR": "08:21"
       }
@@ -5356,9 +5350,9 @@
        "Garagem São João Largo": "07:53",
        "Penedos Altos": "07:59",
        "Parque Industrial Canhoso": "08:05",
-       "PIC Ramalha =": "08:11",
+       "PIC Ramalha": "08:11",
        "Canhoso": "08:12",
-       "Bairro São Salvador Il": "08:16",
+       "Bairro São Salvador II": "08:16",
        "Teixoso GNR": "08:19"
       }
      },
@@ -5373,9 +5367,9 @@
        "Garagem São João Largo": "08:18",
        "Penedos Altos": "08:24",
        "Parque Industrial Canhoso": "08:30",
-       "PIC Ramalha =": "08:36",
+       "PIC Ramalha": "08:36",
        "Canhoso": "08:37",
-       "Bairro São Salvador Il": "08:41",
+       "Bairro São Salvador II": "08:41",
        "Teixoso GNR": "08:44"
       }
      },
@@ -5390,9 +5384,9 @@
        "Garagem São João Largo": "08:43",
        "Penedos Altos": "08:49",
        "Parque Industrial Canhoso": "08:55",
-       "PIC Ramalha =": "09:01",
+       "PIC Ramalha": "09:01",
        "Canhoso": "09:02",
-       "Bairro São Salvador Il": "09:07",
+       "Bairro São Salvador II": "09:07",
        "Teixoso GNR": "09:11"
       }
      },
@@ -5407,7 +5401,7 @@
        "Garagem São João Largo": "09:25",
        "Penedos Altos": "09:30",
        "Canhoso": "09:37",
-       "Bairro São Salvador Il": "09:42",
+       "Bairro São Salvador II": "09:42",
        "Teixoso GNR": "09:46"
       }
      },
@@ -5422,7 +5416,7 @@
        "Garagem São João Largo": "10:11",
        "Penedos Altos": "10:18",
        "Canhoso": "10:25",
-       "Bairro São Salvador Il": "10:31",
+       "Bairro São Salvador II": "10:31",
        "Teixoso GNR": "10:35"
       }
      },
@@ -5437,7 +5431,7 @@
        "Garagem São João Largo": "10:45",
        "Penedos Altos": "10:52",
        "Canhoso": "10:59",
-       "Bairro São Salvador Il": "11:05",
+       "Bairro São Salvador II": "11:05",
        "Teixoso GNR": "11:09"
       }
      },
@@ -5452,7 +5446,7 @@
        "Garagem São João Largo": "11:35",
        "Penedos Altos": "11:42",
        "Canhoso": "11:49",
-       "Bairro São Salvador Il": "11:55",
+       "Bairro São Salvador II": "11:55",
        "Teixoso GNR": "11:59"
       }
      },
@@ -5467,7 +5461,7 @@
        "Garagem São João Largo": "12:05",
        "Penedos Altos": "12:12",
        "Canhoso": "12:19",
-       "Bairro São Salvador Il": "12:25",
+       "Bairro São Salvador II": "12:25",
        "Teixoso GNR": "12:29"
       }
      },
@@ -5482,9 +5476,9 @@
        "Garagem São João Largo": "12:31",
        "Penedos Altos": "12:37",
        "Parque Industrial Canhoso": "12:43",
-       "PIC Ramalha =": "12:49",
+       "PIC Ramalha": "12:49",
        "Canhoso": "12:50",
-       "Bairro São Salvador Il": "12:55",
+       "Bairro São Salvador II": "12:55",
        "Teixoso GNR": "12:59"
       }
      },
@@ -5499,7 +5493,7 @@
        "Garagem São João Largo": "13:07",
        "Penedos Altos": "13:15",
        "Canhoso": "13:22",
-       "Bairro São Salvador Il": "13:29",
+       "Bairro São Salvador II": "13:29",
        "Teixoso GNR": "13:33"
       }
      },
@@ -5514,10 +5508,10 @@
        "Garagem São João Largo": "13:39",
        "Penedos Altos": "13:46",
        "Parque Industrial Canhoso": "13:52",
-       "PIC Ramalha =": "13:58",
+       "PIC Ramalha": "13:58",
        "Canhoso": "13:59",
-       "Qta. Ponte Terra Il": "14:02",
-       "Bairro São Salvador Il": "14:06",
+       "Qta. Ponte Terra II": "14:02",
+       "Bairro São Salvador II": "14:06",
        "Teixoso GNR": "14:10"
       }
      },
@@ -5532,9 +5526,9 @@
        "Garagem São João Largo": "13:39",
        "Penedos Altos": "13:46",
        "Parque Industrial Canhoso": "13:52",
-       "PIC Ramalha =": "13:58",
+       "PIC Ramalha": "13:58",
        "Canhoso": "13:59",
-       "Bairro São Salvador Il": "14:04",
+       "Bairro São Salvador II": "14:04",
        "Teixoso GNR": "14:08"
       }
      },
@@ -5549,9 +5543,9 @@
        "Garagem São João Largo": "14:35",
        "Penedos Altos": "14:42",
        "Parque Industrial Canhoso": "14:48",
-       "PIC Ramalha =": "14:54",
+       "PIC Ramalha": "14:54",
        "Canhoso": "14:55",
-       "Bairro São Salvador Il": "15:00",
+       "Bairro São Salvador II": "15:00",
        "Teixoso GNR": "15:04"
       }
      },
@@ -5566,7 +5560,7 @@
        "Garagem São João Largo": "15:17",
        "Penedos Altos": "15:25",
        "Canhoso": "15:32",
-       "Bairro São Salvador Il": "15:39",
+       "Bairro São Salvador II": "15:39",
        "Teixoso GNR": "15:43"
       }
      },
@@ -5581,7 +5575,7 @@
        "Garagem São João Largo": "16:07",
        "Penedos Altos": "16:15",
        "Canhoso": "16:22",
-       "Bairro São Salvador Il": "16:29",
+       "Bairro São Salvador II": "16:29",
        "Teixoso GNR": "16:33"
       }
      },
@@ -5596,7 +5590,7 @@
        "Garagem São João Largo": "16:39",
        "Penedos Altos": "16:44",
        "Canhoso": "16:51",
-       "Bairro São Salvador Il": "16:56",
+       "Bairro São Salvador II": "16:56",
        "Teixoso GNR": "17:00"
       }
      },
@@ -5607,7 +5601,7 @@
        "Biblioteca Municipal": "17:01",
        "Esc. Frei Heitor Pinto": "17:01",
        "Canhoso": "17:09",
-       "Bairro São Salvador Il": "17:15",
+       "Bairro São Salvador II": "17:15",
        "Teixoso GNR": "17:20"
       }
      },
@@ -5622,7 +5616,7 @@
        "Garagem São João Largo": "17:37",
        "Penedos Altos": "17:45",
        "Canhoso": "17:52",
-       "Bairro São Salvador Il": "17:59",
+       "Bairro São Salvador II": "17:59",
        "Teixoso GNR": "18:03"
       }
      },
@@ -5637,8 +5631,8 @@
        "Garagem São João Largo": "18:02",
        "Penedos Altos": "18:10",
        "Canhoso": "18:17",
-       "Qta. Ponte Terra Il": "18:21",
-       "Bairro São Salvador Il": "18:26",
+       "Qta. Ponte Terra II": "18:21",
+       "Bairro São Salvador II": "18:26",
        "Teixoso GNR": "18:30"
       }
      },
@@ -5653,7 +5647,7 @@
        "Garagem São João Largo": "18:08",
        "Penedos Altos": "18:16",
        "Canhoso": "18:23",
-       "Bairro São Salvador Il": "18:30",
+       "Bairro São Salvador II": "18:30",
        "Teixoso GNR": "18:34"
       }
      },
@@ -5668,9 +5662,9 @@
        "Garagem São João Largo": "18:30",
        "Penedos Altos": "18:37",
        "Parque Industrial Canhoso": "18:43",
-       "PIC Ramalha =": "18:49",
+       "PIC Ramalha": "18:49",
        "Canhoso": "18:50",
-       "Bairro São Salvador Il": "18:55",
+       "Bairro São Salvador II": "18:55",
        "Teixoso GNR": "18:59"
       }
      },
@@ -5685,7 +5679,7 @@
        "Garagem São João Largo": "19:15",
        "Penedos Altos": "19:22",
        "Canhoso": "19:29",
-       "Bairro São Salvador Il": "19:35",
+       "Bairro São Salvador II": "19:35",
        "Teixoso GNR": "19:39"
       }
      },
@@ -5700,7 +5694,7 @@
        "Garagem São João Largo": "19:45",
        "Penedos Altos": "19:52",
        "Canhoso": "19:59",
-       "Bairro São Salvador Il": "20:05",
+       "Bairro São Salvador II": "20:05",
        "Teixoso GNR": "20:09"
       }
      },
@@ -5715,7 +5709,7 @@
        "Garagem São João Largo": "20:35",
        "Penedos Altos": "20:42",
        "Canhoso": "20:49",
-       "Bairro São Salvador Il": "20:55",
+       "Bairro São Salvador II": "20:55",
        "Teixoso GNR": "20:59"
       }
      }
@@ -5725,9 +5719,9 @@
     "sentido": "Volta",
     "paragens": [
      "Teixoso GNR",
-     "Esc. Teixoso = a",
-     "Bairro São Salvador Il",
-     "Qta. Ponte Terra ll",
+     "Esc. Teixoso",
+     "Bairro São Salvador II",
+     "Qta. Ponte Terra II",
      "Canhoso",
      "Parque Industrial Canhoso",
      "PIC Ramalha",
@@ -5735,7 +5729,7 @@
      "Garagem São João Largo",
      "Esc. Frei Heitor Pinto",
      "Terminal Rodoviário",
-     "UBI Polo III 14/11",
+     "UBI Polo III",
      "Galp",
      "Hospital (Parque)"
     ],
@@ -5744,7 +5738,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "05:45",
-       "Bairro São Salvador Il": "05:51",
+       "Bairro São Salvador II": "05:51",
        "Canhoso": "05:56",
        "Penedos Altos": "06:04",
        "Garagem São João Largo": "06:08",
@@ -5756,7 +5750,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "06:55",
-       "Bairro São Salvador Il": "07:00",
+       "Bairro São Salvador II": "07:00",
        "Canhoso": "07:06",
        "Parque Industrial Canhoso": "07:07",
        "PIC Ramalha": "07:11",
@@ -5764,7 +5758,7 @@
        "Garagem São João Largo": "07:22",
        "Esc. Frei Heitor Pinto": "07:26",
        "Terminal Rodoviário": "07:28",
-       "UBI Polo III 14/11": "07:31",
+       "UBI Polo III": "07:31",
        "Galp": "07:34"
       }
      },
@@ -5772,13 +5766,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "07:45",
-       "Bairro São Salvador Il": "07:50",
+       "Bairro São Salvador II": "07:50",
        "Canhoso": "07:57",
        "Penedos Altos": "08:04",
        "Garagem São João Largo": "08:09",
        "Esc. Frei Heitor Pinto": "08:13",
        "Terminal Rodoviário": "08:15",
-       "UBI Polo III 14/11": "08:18",
+       "UBI Polo III": "08:18",
        "Galp": "08:21"
       }
      },
@@ -5786,13 +5780,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "08:23",
-       "Bairro São Salvador Il": "08:28",
+       "Bairro São Salvador II": "08:28",
        "Canhoso": "08:34",
        "Penedos Altos": "08:42",
        "Garagem São João Largo": "08:48",
        "Esc. Frei Heitor Pinto": "08:54",
        "Terminal Rodoviário": "08:56",
-       "UBI Polo III 14/11": "09:01",
+       "UBI Polo III": "09:01",
        "Galp": "09:05"
       }
      },
@@ -5800,13 +5794,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "08:45",
-       "Bairro São Salvador Il": "08:50",
+       "Bairro São Salvador II": "08:50",
        "Canhoso": "08:56",
        "Penedos Altos": "09:04",
        "Garagem São João Largo": "09:10",
        "Esc. Frei Heitor Pinto": "09:16",
        "Terminal Rodoviário": "09:18",
-       "UBI Polo III 14/11": "09:23",
+       "UBI Polo III": "09:23",
        "Galp": "09:27",
        "Hospital (Parque)": "09:29"
       }
@@ -5815,13 +5809,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "09:16",
-       "Bairro São Salvador Il": "09:21",
+       "Bairro São Salvador II": "09:21",
        "Canhoso": "09:27",
        "Penedos Altos": "09:34",
        "Garagem São João Largo": "09:39",
        "Esc. Frei Heitor Pinto": "09:44",
        "Terminal Rodoviário": "09:46",
-       "UBI Polo III 14/11": "09:50",
+       "UBI Polo III": "09:50",
        "Galp": "09:54"
       }
      },
@@ -5829,13 +5823,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "09:48",
-       "Bairro São Salvador Il": "09:53",
+       "Bairro São Salvador II": "09:53",
        "Canhoso": "09:59",
        "Penedos Altos": "10:06",
        "Garagem São João Largo": "10:11",
        "Esc. Frei Heitor Pinto": "10:16",
        "Terminal Rodoviário": "10:18",
-       "UBI Polo III 14/11": "10:22",
+       "UBI Polo III": "10:22",
        "Galp": "10:26"
       }
      },
@@ -5843,13 +5837,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "10:37",
-       "Bairro São Salvador Il": "10:42",
+       "Bairro São Salvador II": "10:42",
        "Canhoso": "10:48",
        "Penedos Altos": "10:55",
        "Garagem São João Largo": "11:00",
        "Esc. Frei Heitor Pinto": "11:05",
        "Terminal Rodoviário": "11:07",
-       "UBI Polo III 14/11": "11:11",
+       "UBI Polo III": "11:11",
        "Galp": "11:15"
       }
      },
@@ -5857,13 +5851,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "11:10",
-       "Bairro São Salvador Il": "11:15",
+       "Bairro São Salvador II": "11:15",
        "Canhoso": "11:21",
        "Penedos Altos": "11:28",
        "Garagem São João Largo": "11:33",
        "Esc. Frei Heitor Pinto": "11:38",
        "Terminal Rodoviário": "11:40",
-       "UBI Polo III 14/11": "11:44",
+       "UBI Polo III": "11:44",
        "Galp": "11:48"
       }
      },
@@ -5871,13 +5865,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "11:35",
-       "Bairro São Salvador Il": "11:40",
+       "Bairro São Salvador II": "11:40",
        "Canhoso": "11:46",
        "Penedos Altos": "11:53",
        "Garagem São João Largo": "11:58",
        "Esc. Frei Heitor Pinto": "12:03",
        "Terminal Rodoviário": "12:05",
-       "UBI Polo III 14/11": "12:09",
+       "UBI Polo III": "12:09",
        "Galp": "12:13"
       }
      },
@@ -5885,7 +5879,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "12:05",
-       "Bairro São Salvador Il": "12:10",
+       "Bairro São Salvador II": "12:10",
        "Canhoso": "12:16",
        "Parque Industrial Canhoso": "12:17",
        "PIC Ramalha": "12:21",
@@ -5893,7 +5887,7 @@
        "Garagem São João Largo": "12:32",
        "Esc. Frei Heitor Pinto": "12:36",
        "Terminal Rodoviário": "12:38",
-       "UBI Polo III 14/11": "12:41",
+       "UBI Polo III": "12:41",
        "Galp": "12:44"
       }
      },
@@ -5901,13 +5895,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "12:45",
-       "Bairro São Salvador Il": "12:50",
+       "Bairro São Salvador II": "12:50",
        "Canhoso": "12:56",
        "Penedos Altos": "13:03",
        "Garagem São João Largo": "13:08",
        "Esc. Frei Heitor Pinto": "13:13",
        "Terminal Rodoviário": "13:15",
-       "UBI Polo III 14/11": "13:19",
+       "UBI Polo III": "13:19",
        "Galp": "13:23"
       }
      },
@@ -5915,8 +5909,8 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "13:35",
-       "Esc. Teixoso = a": "13:40",
-       "Bairro São Salvador Il": "13:41",
+       "Esc. Teixoso": "13:40",
+       "Bairro São Salvador II": "13:41",
        "Canhoso": "13:45",
        "Penedos Altos": "13:52",
        "Garagem São João Largo": "13:58",
@@ -5929,13 +5923,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "14:10",
-       "Bairro São Salvador Il": "14:22",
+       "Bairro São Salvador II": "14:22",
        "Canhoso": "14:28",
        "Penedos Altos": "14:36",
        "Garagem São João Largo": "14:42",
        "Esc. Frei Heitor Pinto": "14:48",
        "Terminal Rodoviário": "14:50",
-       "UBI Polo III 14/11": "14:55",
+       "UBI Polo III": "14:55",
        "Galp": "14:59"
       }
      },
@@ -5943,7 +5937,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "15:05",
-       "Bairro São Salvador Il": "15:09",
+       "Bairro São Salvador II": "15:09",
        "Canhoso": "15:14",
        "Parque Industrial Canhoso": "15:15",
        "PIC Ramalha": "15:21",
@@ -5951,7 +5945,7 @@
        "Garagem São João Largo": "15:34",
        "Esc. Frei Heitor Pinto": "15:39",
        "Terminal Rodoviário": "15:41",
-       "UBI Polo III 14/11": "15:45",
+       "UBI Polo III": "15:45",
        "Galp": "15:49"
       }
      },
@@ -5959,13 +5953,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "15:45",
-       "Bairro São Salvador Il": "15:50",
+       "Bairro São Salvador II": "15:50",
        "Canhoso": "15:56",
        "Penedos Altos": "16:03",
        "Garagem São João Largo": "16:08",
        "Esc. Frei Heitor Pinto": "16:13",
        "Terminal Rodoviário": "16:15",
-       "UBI Polo III 14/11": "16:19",
+       "UBI Polo III": "16:19",
        "Galp": "16:23"
       }
      },
@@ -5973,14 +5967,14 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "16:35",
-       "Esc. Teixoso = a": "16:40",
-       "Bairro São Salvador Il": "16:41",
+       "Esc. Teixoso": "16:40",
+       "Bairro São Salvador II": "16:41",
        "Canhoso": "16:45",
        "Penedos Altos": "16:52",
        "Garagem São João Largo": "16:58",
        "Esc. Frei Heitor Pinto": "17:04",
        "Terminal Rodoviário": "17:06",
-       "UBI Polo III 14/11": "17:11",
+       "UBI Polo III": "17:11",
        "Galp": "17:15"
       }
      },
@@ -5988,7 +5982,7 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "17:00",
-       "Bairro São Salvador Il": "17:04",
+       "Bairro São Salvador II": "17:04",
        "Canhoso": "17:09",
        "Parque Industrial Canhoso": "17:10",
        "PIC Ramalha": "17:16",
@@ -5996,7 +5990,7 @@
        "Garagem São João Largo": "17:29",
        "Esc. Frei Heitor Pinto": "17:34",
        "Terminal Rodoviário": "17:36",
-       "UBI Polo III 14/11": "17:40",
+       "UBI Polo III": "17:40",
        "Galp": "17:44"
       }
      },
@@ -6004,14 +5998,14 @@
       "tipo_dia": "E-U",
       "horas": {
        "Teixoso GNR": "17:20",
-       "Esc. Teixoso = a": "17:25",
-       "Bairro São Salvador Il": "17:26",
+       "Esc. Teixoso": "17:25",
+       "Bairro São Salvador II": "17:26",
        "Canhoso": "17:30",
        "Penedos Altos": "17:37",
        "Garagem São João Largo": "17:43",
        "Esc. Frei Heitor Pinto": "17:49",
        "Terminal Rodoviário": "17:51",
-       "UBI Polo III 14/11": "17:56",
+       "UBI Polo III": "17:56",
        "Galp": "18:00"
       }
      },
@@ -6019,13 +6013,13 @@
       "tipo_dia": "FE-U",
       "horas": {
        "Teixoso GNR": "17:20",
-       "Bairro São Salvador Il": "17:25",
+       "Bairro São Salvador II": "17:25",
        "Canhoso": "17:31",
        "Penedos Altos": "17:39",
        "Garagem São João Largo": "17:45",
        "Esc. Frei Heitor Pinto": "17:51",
        "Terminal Rodoviário": "17:53",
-       "UBI Polo III 14/11": "17:58",
+       "UBI Polo III": "17:58",
        "Galp": "18:02"
       }
      },
@@ -6033,13 +6027,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "18:15",
-       "Bairro São Salvador Il": "18:20",
+       "Bairro São Salvador II": "18:20",
        "Canhoso": "18:26",
        "Penedos Altos": "18:34",
        "Garagem São João Largo": "18:40",
        "Esc. Frei Heitor Pinto": "18:46",
        "Terminal Rodoviário": "18:48",
-       "UBI Polo III 14/11": "18:53",
+       "UBI Polo III": "18:53",
        "Galp": "18:57"
       }
      },
@@ -6047,13 +6041,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "18:45",
-       "Bairro São Salvador Il": "18:50",
+       "Bairro São Salvador II": "18:50",
        "Canhoso": "18:56",
        "Penedos Altos": "19:04",
        "Garagem São João Largo": "19:10",
        "Esc. Frei Heitor Pinto": "19:16",
        "Terminal Rodoviário": "19:18",
-       "UBI Polo III 14/11": "19:23",
+       "UBI Polo III": "19:23",
        "Galp": "19:27"
       }
      },
@@ -6061,13 +6055,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "19:40",
-       "Bairro São Salvador Il": "19:45",
+       "Bairro São Salvador II": "19:45",
        "Canhoso": "19:51",
        "Penedos Altos": "19:58",
        "Garagem São João Largo": "20:03",
        "Esc. Frei Heitor Pinto": "20:08",
        "Terminal Rodoviário": "20:10",
-       "UBI Polo III 14/11": "20:14",
+       "UBI Polo III": "20:14",
        "Galp": "20:18"
       }
      },
@@ -6075,13 +6069,13 @@
       "tipo_dia": "A-U",
       "horas": {
        "Teixoso GNR": "20:10",
-       "Bairro São Salvador Il": "20:15",
+       "Bairro São Salvador II": "20:15",
        "Canhoso": "20:21",
        "Penedos Altos": "20:28",
        "Garagem São João Largo": "20:33",
        "Esc. Frei Heitor Pinto": "20:38",
        "Terminal Rodoviário": "20:40",
-       "UBI Polo III 14/11": "20:44",
+       "UBI Polo III": "20:44",
        "Galp": "20:48"
       }
      }
@@ -6366,11 +6360,11 @@
    {
     "sentido": "Ida",
     "paragens": [
-     "Rua dos Cedros (Covelo) = = = = = = = = = = = =",
+     "Rua dos Cedros (Covelo)",
      "Hospital",
      "Serra Shopping",
      "Terminal Rodoviário",
-     "Quinta das Rosas 11/11",
+     "Quinta das Rosas",
      "Esc. Frei Heitor Pinto",
      "Penedos Altos",
      "Garagem São João Lateral",
@@ -6379,7 +6373,7 @@
      "Largo de Santo António",
      "Mercado Municipal",
      "Praça do Município",
-     "Bairro Biquinha Terminal =",
+     "Bairro Biquinha Terminal",
      "UBI Polo IV",
      "Garagem São João Lateral",
      "Penedos Altos",
@@ -6388,9 +6382,9 @@
      "Garagem São João Lateral",
      "Esc. Frei Heitor Pinto",
      "Terminal Rodoviário",
-     "UBI M:47º.-",
-     "Largo de Santo António 22119.",
-     "Esc. Palmeiras 1510",
+     "UBI",
+     "Largo de Santo António",
+     "Esc. Palmeiras",
      "Serra Shopping",
      "Galp",
      "Rua dos Cedros (Covelo)"
@@ -6405,7 +6399,7 @@
        "Esc. Frei Heitor Pinto": "19:45",
        "Garagem São João Lateral": "19:38",
        "Praça do Município": "19:33",
-       "Bairro Biquinha Terminal =": "19:21",
+       "Bairro Biquinha Terminal": "19:21",
        "UBI Polo IV": "19:27",
        "Dr. José Valério Cruz": "19:29",
        "Galp": "20:00"
@@ -6420,7 +6414,7 @@
        "Esc. Frei Heitor Pinto": "21:01",
        "Garagem São João Lateral": "20:53",
        "Praça do Município": "20:49",
-       "Bairro Biquinha Terminal =": "20:36",
+       "Bairro Biquinha Terminal": "20:36",
        "UBI Polo IV": "20:42",
        "Dr. José Valério Cruz": "20:45",
        "Galp": "21:15"
@@ -6437,9 +6431,9 @@
        "Praça do Município": "21:58",
        "UBI Polo IV": "21:51",
        "Dr. José Valério Cruz": "21:54",
-       "UBI M:47º.-": "22:02",
-       "Largo de Santo António 22119.": "22:09",
-       "Esc. Palmeiras 1510": "22:15",
+       "UBI": "22:02",
+       "Largo de Santo António": "22:09",
+       "Esc. Palmeiras": "22:15",
        "Galp": "22:25"
       }
      },
@@ -6479,7 +6473,7 @@
        "Esc. Frei Heitor Pinto": "00:18",
        "Garagem São João Lateral": "00:42",
        "Praça do Município": "00:27",
-       "Bairro Biquinha Terminal =": "00:32",
+       "Bairro Biquinha Terminal": "00:32",
        "UBI Polo IV": "00:38"
       }
      },
@@ -6498,18 +6492,16 @@
      {
       "tipo_dia": "A-S",
       "horas": {
-       "Rua dos Cedros (Covelo) = = = = = = = = = = = =": "07:20",
+       "Rua dos Cedros (Covelo)": "07:20",
        "Hospital": "07:24",
        "Serra Shopping": "08:33",
-       "Esc. Palmeiras": "07:35",
+       "Esc. Palmeiras": "08:32",
        "Centro de Saúde": "07:39",
-       "Largo de Santo António": "07:48",
+       "Largo de Santo António": "08:25",
        "Mercado Municipal": "07:59",
        "Praça do Município": "08:18",
        "UBI Polo IV": "08:10",
-       "UBI M:47º.-": "08:20",
-       "Largo de Santo António 22119.": "08:25",
-       "Esc. Palmeiras 1510": "08:32",
+       "UBI": "08:20",
        "Galp": "08:40"
       }
      },
@@ -6518,7 +6510,7 @@
       "horas": {
        "Mercado Municipal": "07:35",
        "Praça do Município": "07:36",
-       "Bairro Biquinha Terminal =": "07:41",
+       "Bairro Biquinha Terminal": "07:41",
        "UBI Polo IV": "07:48",
        "Dr. José Valério Cruz": "07:51",
        "Garagem São João Lateral": "07:59",
@@ -6533,7 +6525,7 @@
        "Hospital": "08:00",
        "Serra Shopping": "08:59",
        "Terminal Rodoviário": "08:10",
-       "Quinta das Rosas 11/11": "08:14",
+       "Quinta das Rosas": "08:14",
        "Esc. Frei Heitor Pinto": "08:56",
        "Garagem São João Lateral": "08:26",
        "Praça do Município": "08:30",
@@ -6551,7 +6543,7 @@
        "Esc. Frei Heitor Pinto": "09:09",
        "Garagem São João Lateral": "09:03",
        "Praça do Município": "09:00",
-       "Bairro Biquinha Terminal =": "08:48",
+       "Bairro Biquinha Terminal": "08:48",
        "Galp": "09:17"
       }
      },
@@ -6566,9 +6558,9 @@
        "Praça do Município": "09:17",
        "UBI Polo IV": "09:10",
        "Dr. José Valério Cruz": "09:12",
-       "UBI M:47º.-": "09:20",
-       "Largo de Santo António 22119.": "09:25",
-       "Esc. Palmeiras 1510": "09:31",
+       "UBI": "09:20",
+       "Largo de Santo António": "09:25",
+       "Esc. Palmeiras": "09:31",
        "Galp": "09:39"
       }
      },
@@ -6578,7 +6570,7 @@
        "Hospital": "09:10",
        "Serra Shopping": "10:07",
        "Terminal Rodoviário": "09:20",
-       "Quinta das Rosas 11/11": "09:24",
+       "Quinta das Rosas": "09:24",
        "Esc. Frei Heitor Pinto": "10:05",
        "Garagem São João Lateral": "09:36",
        "Praça do Município": "09:39",
@@ -6596,7 +6588,7 @@
        "Esc. Frei Heitor Pinto": "10:19",
        "Garagem São João Lateral": "10:13",
        "Praça do Município": "10:10",
-       "Bairro Biquinha Terminal =": "09:58",
+       "Bairro Biquinha Terminal": "09:58",
        "Galp": "10:27"
       }
      },
@@ -6611,16 +6603,16 @@
        "Praça do Município": "10:22",
        "UBI Polo IV": "10:15",
        "Dr. José Valério Cruz": "10:17",
-       "UBI M:47º.-": "10:25",
-       "Largo de Santo António 22119.": "10:30",
-       "Esc. Palmeiras 1510": "10:36",
+       "UBI": "10:25",
+       "Largo de Santo António": "10:30",
+       "Esc. Palmeiras": "10:36",
        "Galp": "10:44"
       }
      },
      {
       "tipo_dia": "A-S",
       "horas": {
-       "Rua dos Cedros (Covelo) = = = = = = = = = = = =": "10:25",
+       "Rua dos Cedros (Covelo)": "10:25",
        "Hospital": "10:29",
        "Serra Shopping": "11:18",
        "Terminal Rodoviário": "10:40",
@@ -6641,7 +6633,7 @@
        "Esc. Frei Heitor Pinto": "11:29",
        "Garagem São João Lateral": "11:23",
        "Praça do Município": "11:20",
-       "Bairro Biquinha Terminal =": "11:08",
+       "Bairro Biquinha Terminal": "11:08",
        "Galp": "11:37"
       }
      },
@@ -6656,8 +6648,8 @@
        "Praça do Município": "11:44",
        "UBI Polo IV": "11:37",
        "Dr. José Valério Cruz": "11:40",
-       "Largo de Santo António 22119.": "11:54",
-       "Esc. Palmeiras 1510": "12:00",
+       "Largo de Santo António": "11:54",
+       "Esc. Palmeiras": "12:00",
        "Galp": "12:09"
       }
      },
@@ -6684,7 +6676,7 @@
        "Esc. Frei Heitor Pinto": "12:43",
        "Garagem São João Lateral": "12:37",
        "Praça do Município": "12:33",
-       "Bairro Biquinha Terminal =": "12:20",
+       "Bairro Biquinha Terminal": "12:20",
        "UBI Polo IV": "12:26",
        "Dr. José Valério Cruz": "12:29",
        "Galp": "12:55",
@@ -6697,15 +6689,15 @@
        "Hospital": "12:10",
        "Serra Shopping": "13:16",
        "Terminal Rodoviário": "12:21",
-       "Quinta das Rosas 11/11": "12:26",
+       "Quinta das Rosas": "12:26",
        "Esc. Frei Heitor Pinto": "12:32",
        "Garagem São João Lateral": "12:38",
        "Praça do Município": "12:59",
        "UBI Polo IV": "12:52",
        "Dr. José Valério Cruz": "12:55",
-       "UBI M:47º.-": "13:02",
-       "Largo de Santo António 22119.": "13:09",
-       "Esc. Palmeiras 1510": "13:15",
+       "UBI": "13:02",
+       "Largo de Santo António": "13:09",
+       "Esc. Palmeiras": "13:15",
        "Galp": "13:24"
       }
      },
@@ -6726,14 +6718,14 @@
      {
       "tipo_dia": "A-S",
       "horas": {
-       "Rua dos Cedros (Covelo) = = = = = = = = = = = =": "13:00",
+       "Rua dos Cedros (Covelo)": "13:00",
        "Hospital": "13:03",
        "Serra Shopping": "13:11",
        "Terminal Rodoviário": "14:04",
        "Esc. Frei Heitor Pinto": "14:01",
        "Garagem São João Lateral": "13:55",
        "Praça do Município": "13:51",
-       "Bairro Biquinha Terminal =": "13:38",
+       "Bairro Biquinha Terminal": "13:38",
        "UBI Polo IV": "13:44",
        "Dr. José Valério Cruz": "13:47",
        "Galp": "14:13"
@@ -6750,8 +6742,8 @@
        "Praça do Município": "14:53",
        "UBI Polo IV": "14:46",
        "Dr. José Valério Cruz": "14:49",
-       "UBI M:47º.-": "14:57",
-       "Largo de Santo António 22119.": "15:04",
+       "UBI": "14:57",
+       "Largo de Santo António": "15:04",
        "Galp": "15:20"
       }
      },
@@ -6773,7 +6765,7 @@
      {
       "tipo_dia": "A-?",
       "horas": {
-       "Rua dos Cedros (Covelo) = = = = = = = = = = = =": "16:10",
+       "Rua dos Cedros (Covelo)": "16:10",
        "Hospital": "16:14",
        "Serra Shopping": "17:06",
        "Terminal Rodoviário": "16:24",
@@ -6782,9 +6774,9 @@
        "Praça do Município": "16:51",
        "UBI Polo IV": "16:44",
        "Dr. José Valério Cruz": "16:46",
-       "UBI M:47º.-": "16:54",
-       "Largo de Santo António 22119.": "16:59",
-       "Esc. Palmeiras 1510": "17:05",
+       "UBI": "16:54",
+       "Largo de Santo António": "16:59",
+       "Esc. Palmeiras": "17:05",
        "Galp": "17:13"
       }
      },
@@ -6797,7 +6789,7 @@
        "Esc. Frei Heitor Pinto": "18:15",
        "Garagem São João Lateral": "18:08",
        "Praça do Município": "18:03",
-       "Bairro Biquinha Terminal =": "17:51",
+       "Bairro Biquinha Terminal": "17:51",
        "UBI Polo IV": "17:57",
        "Dr. José Valério Cruz": "17:59",
        "Galp": "18:30"
@@ -6828,9 +6820,9 @@
        "Praça do Município": "19:48",
        "UBI Polo IV": "19:41",
        "Dr. José Valério Cruz": "19:44",
-       "UBI M:47º.-": "19:52",
-       "Largo de Santo António 22119.": "19:59",
-       "Esc. Palmeiras 1510": "20:05",
+       "UBI": "19:52",
+       "Largo de Santo António": "19:59",
+       "Esc. Palmeiras": "20:05",
        "Galp": "20:15"
       }
      },
@@ -6843,7 +6835,7 @@
        "Esc. Frei Heitor Pinto": "21:15",
        "Garagem São João Lateral": "21:08",
        "Praça do Município": "21:03",
-       "Bairro Biquinha Terminal =": "20:51",
+       "Bairro Biquinha Terminal": "20:51",
        "UBI Polo IV": "20:57",
        "Dr. José Valério Cruz": "20:59",
        "Galp": "21:30"
@@ -6860,8 +6852,8 @@
        "Praça do Município": "22:08",
        "UBI Polo IV": "22:01",
        "Dr. José Valério Cruz": "22:04",
-       "UBI M:47º.-": "22:12",
-       "Esc. Palmeiras 1510": "22:25",
+       "UBI": "22:12",
+       "Esc. Palmeiras": "22:25",
        "Galp": "22:35"
       }
      },
@@ -6907,27 +6899,27 @@
    {
     "sentido": "Ida",
     "paragens": [
-     "Rua dos Cedros (Covelo) = = = =",
+     "Rua dos Cedros (Covelo)",
      "Hospital",
      "Serra Shopping",
      "Terminal Rodoviário",
      "Esc. Frei Heitor Pinto",
      "Garagem São João Lateral",
      "Praça do Município",
-     "Bairro Biquinha Terminal =",
+     "Bairro Biquinha Terminal",
      "UBI Polo IV",
      "Penedos Altos",
      "Dr. José Valério Cruz",
      "Praça do Município",
      "Garagem São João Lateral",
      "Esc. Frei Heitor Pinto",
-     "Terminal Rodoviário 2113.",
-     "UBI 2147 º",
+     "Terminal Rodoviário",
+     "UBI",
      "Largo de Santo António",
      "Esc. Palmeiras",
-     "Serra Shopping ” A-U Anual Dias Úteis Business Days",
-     "Galp A-S Anual Sábados Saturdays",
-     "Rua dos Cedros (Covelo) A-DF Anual Domingos e Feriados Sundays and Bank Holidays"
+     "Serra Shopping",
+     "Galp",
+     "Rua dos Cedros (Covelo)"
     ],
     "viagens": [
      {
@@ -6935,136 +6927,128 @@
       "horas": {
        "Hospital": "08:10",
        "Serra Shopping": "08:19",
-       "Terminal Rodoviário": "08:20",
+       "Terminal Rodoviário": "09:03",
        "Esc. Frei Heitor Pinto": "09:01",
        "Garagem São João Lateral": "08:52",
        "Praça do Município": "08:50",
-       "Bairro Biquinha Terminal =": "08:38",
+       "Bairro Biquinha Terminal": "08:38",
        "UBI Polo IV": "08:43",
        "Dr. José Valério Cruz": "08:45",
-       "Terminal Rodoviário 2113.": "09:03",
-       "Galp A-S Anual Sábados Saturdays": "09:10",
-       "Rua dos Cedros (Covelo) A-DF Anual Domingos e Feriados Sundays and Bank Holidays": "09:15"
+       "Galp": "09:10",
+       "Rua dos Cedros (Covelo)": "09:15"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
-       "Rua dos Cedros (Covelo) = = = =": "09:15",
+       "Rua dos Cedros (Covelo)": "09:15",
        "Hospital": "09:19",
-       "Serra Shopping": "09:28",
+       "Serra Shopping": "10:11",
        "Terminal Rodoviário": "09:29",
        "Esc. Frei Heitor Pinto": "09:31",
        "Garagem São João Lateral": "09:36",
        "Praça do Município": "09:56",
        "UBI Polo IV": "09:49",
        "Dr. José Valério Cruz": "09:51",
-       "UBI 2147 º": "09:59",
+       "UBI": "09:59",
        "Largo de Santo António": "10:04",
        "Esc. Palmeiras": "10:10",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "10:11",
-       "Galp A-S Anual Sábados Saturdays": "10:18"
+       "Galp": "10:18"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
        "Hospital": "10:30",
-       "Serra Shopping": "10:39",
+       "Serra Shopping": "11:18",
        "Terminal Rodoviário": "10:40",
        "Esc. Frei Heitor Pinto": "11:16",
        "Garagem São João Lateral": "10:47",
        "Praça do Município": "10:50",
        "UBI Polo IV": "11:00",
        "Penedos Altos": "11:08",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "11:18",
-       "Galp A-S Anual Sábados Saturdays": "11:25",
-       "Rua dos Cedros (Covelo) A-DF Anual Domingos e Feriados Sundays and Bank Holidays": "11:30"
+       "Galp": "11:25",
+       "Rua dos Cedros (Covelo)": "11:30"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
-       "Rua dos Cedros (Covelo) = = = =": "11:35",
+       "Rua dos Cedros (Covelo)": "11:35",
        "Hospital": "11:38",
        "Serra Shopping": "11:46",
-       "Terminal Rodoviário": "11:49",
+       "Terminal Rodoviário": "12:39",
        "Esc. Frei Heitor Pinto": "12:36",
        "Garagem São João Lateral": "12:30",
        "Praça do Município": "12:26",
-       "Bairro Biquinha Terminal =": "12:13",
+       "Bairro Biquinha Terminal": "12:13",
        "UBI Polo IV": "12:19",
        "Dr. José Valério Cruz": "12:22",
-       "Terminal Rodoviário 2113.": "12:39",
-       "Galp A-S Anual Sábados Saturdays": "12:48"
+       "Galp": "12:48"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
        "Hospital": "12:50",
-       "Serra Shopping": "12:58",
+       "Serra Shopping": "13:40",
        "Terminal Rodoviário": "13:01",
        "Esc. Frei Heitor Pinto": "13:35",
        "Garagem São João Lateral": "13:12",
        "Praça do Município": "13:16",
        "UBI Polo IV": "13:21",
        "Penedos Altos": "13:28",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "13:40",
-       "Galp A-S Anual Sábados Saturdays": "13:49"
+       "Galp": "13:49"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
        "Hospital": "14:00",
-       "Serra Shopping": "14:08",
+       "Serra Shopping": "14:56",
        "Terminal Rodoviário": "14:11",
        "Esc. Frei Heitor Pinto": "14:13",
        "Garagem São João Lateral": "14:21",
        "Praça do Município": "14:38",
        "UBI Polo IV": "14:31",
        "Dr. José Valério Cruz": "14:34",
-       "UBI 2147 º": "14:42",
+       "UBI": "14:42",
        "Largo de Santo António": "14:49",
        "Esc. Palmeiras": "14:55",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "14:56",
-       "Galp A-S Anual Sábados Saturdays": "15:05"
+       "Galp": "15:05"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
        "Hospital": "15:05",
-       "Serra Shopping": "15:14",
+       "Serra Shopping": "15:53",
        "Terminal Rodoviário": "15:15",
        "Esc. Frei Heitor Pinto": "15:51",
        "Garagem São João Lateral": "15:22",
        "Praça do Município": "15:25",
        "UBI Polo IV": "15:35",
        "Penedos Altos": "15:43",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "15:53",
-       "Galp A-S Anual Sábados Saturdays": "16:00",
-       "Rua dos Cedros (Covelo) A-DF Anual Domingos e Feriados Sundays and Bank Holidays": "16:05"
+       "Galp": "16:00",
+       "Rua dos Cedros (Covelo)": "16:05"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
-       "Rua dos Cedros (Covelo) = = = =": "16:10",
+       "Rua dos Cedros (Covelo)": "16:10",
        "Hospital": "16:14",
-       "Serra Shopping": "16:23",
+       "Serra Shopping": "17:06",
        "Terminal Rodoviário": "16:24",
        "Esc. Frei Heitor Pinto": "16:26",
        "Garagem São João Lateral": "16:31",
        "Praça do Município": "16:51",
        "UBI Polo IV": "16:44",
        "Dr. José Valério Cruz": "16:46",
-       "UBI 2147 º": "16:54",
+       "UBI": "16:54",
        "Largo de Santo António": "16:59",
        "Esc. Palmeiras": "17:05",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "17:06",
-       "Galp A-S Anual Sábados Saturdays": "17:13"
+       "Galp": "17:13"
       }
      },
      {
@@ -7072,48 +7056,45 @@
       "horas": {
        "Hospital": "17:15",
        "Serra Shopping": "17:24",
-       "Terminal Rodoviário": "17:27",
+       "Terminal Rodoviário": "18:18",
        "Esc. Frei Heitor Pinto": "18:15",
        "Garagem São João Lateral": "18:08",
        "Praça do Município": "18:03",
-       "Bairro Biquinha Terminal =": "17:51",
+       "Bairro Biquinha Terminal": "17:51",
        "UBI Polo IV": "17:57",
        "Dr. José Valério Cruz": "17:59",
-       "Terminal Rodoviário 2113.": "18:18",
-       "Galp A-S Anual Sábados Saturdays": "18:30"
+       "Galp": "18:30"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
        "Hospital": "18:15",
-       "Serra Shopping": "18:23",
+       "Serra Shopping": "19:05",
        "Terminal Rodoviário": "18:26",
        "Esc. Frei Heitor Pinto": "19:00",
        "Garagem São João Lateral": "18:37",
        "Praça do Município": "18:41",
        "UBI Polo IV": "18:46",
        "Penedos Altos": "18:53",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "19:05",
-       "Galp A-S Anual Sábados Saturdays": "19:14"
+       "Galp": "19:14"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
        "Hospital": "19:15",
-       "Serra Shopping": "19:23",
+       "Serra Shopping": "20:11",
        "Terminal Rodoviário": "19:26",
        "Esc. Frei Heitor Pinto": "19:28",
        "Garagem São João Lateral": "19:36",
        "Praça do Município": "19:53",
        "UBI Polo IV": "19:46",
        "Dr. José Valério Cruz": "19:49",
-       "UBI 2147 º": "19:57",
+       "UBI": "19:57",
        "Largo de Santo António": "20:04",
        "Esc. Palmeiras": "20:10",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "20:11",
-       "Galp A-S Anual Sábados Saturdays": "20:20"
+       "Galp": "20:20"
       }
      },
      {
@@ -7125,17 +7106,17 @@
        "Esc. Frei Heitor Pinto": "21:10",
        "Garagem São João Lateral": "21:03",
        "Praça do Município": "20:58",
-       "Bairro Biquinha Terminal =": "20:46",
+       "Bairro Biquinha Terminal": "20:46",
        "UBI Polo IV": "20:52",
        "Dr. José Valério Cruz": "20:54",
-       "Galp A-S Anual Sábados Saturdays": "21:25"
+       "Galp": "21:25"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
        "Hospital": "21:05",
-       "Serra Shopping": "21:13",
+       "Serra Shopping": "22:01",
        "Terminal Rodoviário": "21:16",
        "Esc. Frei Heitor Pinto": "21:18",
        "Garagem São João Lateral": "21:26",
@@ -7144,23 +7125,21 @@
        "Dr. José Valério Cruz": "21:39",
        "Largo de Santo António": "21:54",
        "Esc. Palmeiras": "22:00",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "22:01",
-       "Galp A-S Anual Sábados Saturdays": "22:10"
+       "Galp": "22:10"
       }
      },
      {
       "tipo_dia": "A-DF",
       "horas": {
        "Hospital": "22:10",
-       "Serra Shopping": "22:18",
+       "Serra Shopping": "23:00",
        "Terminal Rodoviário": "22:21",
        "Esc. Frei Heitor Pinto": "22:55",
        "Garagem São João Lateral": "22:32",
        "Praça do Município": "22:36",
        "UBI Polo IV": "22:41",
        "Penedos Altos": "22:48",
-       "Serra Shopping ” A-U Anual Dias Úteis Business Days": "23:00",
-       "Galp A-S Anual Sábados Saturdays": "23:09"
+       "Galp": "23:09"
       }
      },
      {
@@ -7174,7 +7153,7 @@
        "Praça do Município": "23:35",
        "UBI Polo IV": "23:41",
        "Penedos Altos": "23:48",
-       "Galp A-S Anual Sábados Saturdays": "00:05"
+       "Galp": "00:05"
       }
      },
      {
@@ -7208,8 +7187,8 @@
      "Lanofabril",
      "Ponte Cantar-Galo",
      "Pouso",
-     "Ponte Canhoso -º",
-     "Teixoso GNR -º"
+     "Ponte Canhoso",
+     "Teixoso GNR"
     ],
     "viagens": [
      {
@@ -7244,8 +7223,8 @@
        "Lanofabril": "23:35",
        "Ponte Cantar-Galo": "23:37",
        "Pouso": "23:42",
-       "Ponte Canhoso -º": "23:43",
-       "Teixoso GNR -º": "23:48"
+       "Ponte Canhoso": "23:43",
+       "Teixoso GNR": "23:48"
       }
      },
      {
@@ -7256,8 +7235,8 @@
        "Lanofabril": "00:17",
        "Ponte Cantar-Galo": "00:19",
        "Pouso": "00:24",
-       "Ponte Canhoso -º": "00:25",
-       "Teixoso GNR -º": "00:30"
+       "Ponte Canhoso": "00:25",
+       "Teixoso GNR": "00:30"
       }
      },
      {
@@ -7572,8 +7551,8 @@
        "Lanofabril": "23:55",
        "Ponte Cantar-Galo": "23:57",
        "Pouso": "00:02",
-       "Ponte Canhoso -º": "00:03",
-       "Teixoso GNR -º": "00:08"
+       "Ponte Canhoso": "00:03",
+       "Teixoso GNR": "00:08"
       }
      },
      {
@@ -7743,8 +7722,8 @@
        "Lanofabril": "23:50",
        "Ponte Cantar-Galo": "23:52",
        "Pouso": "23:57",
-       "Ponte Canhoso -º": "23:58",
-       "Teixoso GNR -º": "00:03"
+       "Ponte Canhoso": "23:58",
+       "Teixoso GNR": "00:03"
       }
      }
     ]
@@ -8810,11 +8789,11 @@
      "Rua João XXIII",
      "Pouso",
      "São Domingos",
-     "Académico Penedos Altos 1011 1111 12411 1411 1111 1511",
+     "Académico Penedos Altos",
      "Shopping Sporting",
      "Praça do Município",
      "Shopping Sporting",
-     "Garagem São João Largo 10/14",
+     "Garagem São João Largo",
      "Esc. Frei Heitor Pinto",
      "Terminal Rodoviário",
      "Hospital",
@@ -8828,8 +8807,8 @@
       "horas": {
        "Teixoso GNR": "20:45",
        "Canhoso": "20:51",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "20:56",
-       "Garagem São João Largo 10/14": "20:59",
+       "Académico Penedos Altos": "20:56",
+       "Garagem São João Largo": "20:59",
        "Esc. Frei Heitor Pinto": "21:03",
        "Terminal Rodoviário": "21:05",
        "Hospital": "21:13",
@@ -8843,8 +8822,8 @@
       "horas": {
        "Teixoso GNR": "22:25",
        "Canhoso": "22:31",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "22:36",
-       "Garagem São João Largo 10/14": "22:39",
+       "Académico Penedos Altos": "22:36",
+       "Garagem São João Largo": "22:39",
        "Esc. Frei Heitor Pinto": "22:43",
        "Terminal Rodoviário": "22:45",
        "Hospital": "22:53",
@@ -8859,8 +8838,8 @@
        "Teixoso GNR": "23:45",
        "Canhoso": "23:51",
        "PIC Ramalha": "23:56",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "23:59",
-       "Garagem São João Largo 10/14": "00:02",
+       "Académico Penedos Altos": "23:59",
+       "Garagem São João Largo": "00:02",
        "Esc. Frei Heitor Pinto": "00:06",
        "Terminal Rodoviário": "00:08",
        "Bairro Alampada": "00:16",
@@ -8873,8 +8852,8 @@
       "horas": {
        "Teixoso GNR": "07:10",
        "Canhoso": "07:16",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "07:21",
-       "Garagem São João Largo 10/14": "07:24",
+       "Académico Penedos Altos": "07:21",
+       "Garagem São João Largo": "07:24",
        "Esc. Frei Heitor Pinto": "07:28",
        "Terminal Rodoviário": "07:30",
        "Hospital": "07:38",
@@ -8888,8 +8867,8 @@
       "horas": {
        "Teixoso GNR": "08:00",
        "Canhoso": "08:06",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "08:11",
-       "Garagem São João Largo 10/14": "08:14",
+       "Académico Penedos Altos": "08:11",
+       "Garagem São João Largo": "08:14",
        "Esc. Frei Heitor Pinto": "08:18",
        "Terminal Rodoviário": "08:20",
        "Hospital": "08:28",
@@ -8903,8 +8882,8 @@
       "horas": {
        "Teixoso GNR": "09:00",
        "Canhoso": "09:06",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "09:11",
-       "Garagem São João Largo 10/14": "09:14",
+       "Académico Penedos Altos": "09:11",
+       "Garagem São João Largo": "09:14",
        "Esc. Frei Heitor Pinto": "09:18",
        "Terminal Rodoviário": "09:20",
        "Hospital": "09:28",
@@ -8931,7 +8910,7 @@
       "horas": {
        "Teixoso GNR": "11:00",
        "Canhoso": "11:06",
-       "Garagem São João Largo 10/14": "11:14",
+       "Garagem São João Largo": "11:14",
        "Esc. Frei Heitor Pinto": "11:18",
        "Terminal Rodoviário": "11:20",
        "Hospital": "11:28",
@@ -8945,7 +8924,7 @@
       "horas": {
        "Teixoso GNR": "12:00",
        "Canhoso": "12:06",
-       "Garagem São João Largo 10/14": "12:14",
+       "Garagem São João Largo": "12:14",
        "Esc. Frei Heitor Pinto": "12:18",
        "Terminal Rodoviário": "12:20",
        "Hospital": "12:28",
@@ -8959,8 +8938,8 @@
       "horas": {
        "Teixoso GNR": "13:00",
        "Canhoso": "13:06",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "13:11",
-       "Garagem São João Largo 10/14": "13:14",
+       "Académico Penedos Altos": "13:11",
+       "Garagem São João Largo": "13:14",
        "Esc. Frei Heitor Pinto": "13:18",
        "Terminal Rodoviário": "13:20",
        "Hospital": "13:28",
@@ -8974,7 +8953,7 @@
       "horas": {
        "Teixoso GNR": "14:00",
        "Canhoso": "14:06",
-       "Garagem São João Largo 10/14": "14:14",
+       "Garagem São João Largo": "14:14",
        "Esc. Frei Heitor Pinto": "14:18",
        "Terminal Rodoviário": "14:20",
        "Hospital": "14:28",
@@ -8988,8 +8967,8 @@
       "horas": {
        "Teixoso GNR": "15:00",
        "Canhoso": "15:06",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "15:11",
-       "Garagem São João Largo 10/14": "15:14",
+       "Académico Penedos Altos": "15:11",
+       "Garagem São João Largo": "15:14",
        "Esc. Frei Heitor Pinto": "15:18",
        "Terminal Rodoviário": "15:20",
        "Hospital": "15:28",
@@ -9003,8 +8982,8 @@
       "horas": {
        "Teixoso GNR": "17:00",
        "Canhoso": "17:06",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "17:11",
-       "Garagem São João Largo 10/14": "17:14",
+       "Académico Penedos Altos": "17:11",
+       "Garagem São João Largo": "17:14",
        "Esc. Frei Heitor Pinto": "17:18",
        "Terminal Rodoviário": "17:20",
        "Hospital": "17:28",
@@ -9018,8 +8997,8 @@
       "horas": {
        "Teixoso GNR": "18:50",
        "Canhoso": "18:56",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "19:01",
-       "Garagem São João Largo 10/14": "19:04",
+       "Académico Penedos Altos": "19:01",
+       "Garagem São João Largo": "19:04",
        "Esc. Frei Heitor Pinto": "19:08",
        "Terminal Rodoviário": "19:10",
        "Hospital": "19:18",
@@ -9033,8 +9012,8 @@
       "horas": {
        "Teixoso GNR": "20:35",
        "Canhoso": "20:41",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "20:46",
-       "Garagem São João Largo 10/14": "20:49",
+       "Académico Penedos Altos": "20:46",
+       "Garagem São João Largo": "20:49",
        "Esc. Frei Heitor Pinto": "20:53",
        "Terminal Rodoviário": "20:55",
        "Hospital": "21:03",
@@ -9048,8 +9027,8 @@
       "horas": {
        "Teixoso GNR": "22:20",
        "Canhoso": "22:26",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "22:31",
-       "Garagem São João Largo 10/14": "22:34",
+       "Académico Penedos Altos": "22:31",
+       "Garagem São João Largo": "22:34",
        "Esc. Frei Heitor Pinto": "22:38",
        "Terminal Rodoviário": "22:40",
        "Hospital": "22:48",
@@ -9065,10 +9044,10 @@
        "Rua João XXIII": "06:55",
        "Pouso": "07:01",
        "São Domingos": "07:06",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "07:17",
+       "Académico Penedos Altos": "07:17",
        "Shopping Sporting": "07:28",
        "Praça do Município": "07:27",
-       "Garagem São João Largo 10/14": "07:29",
+       "Garagem São João Largo": "07:29",
        "Esc. Frei Heitor Pinto": "07:33",
        "Terminal Rodoviário": "07:35",
        "Hospital": "07:40",
@@ -9082,8 +9061,8 @@
       "horas": {
        "Teixoso GNR": "09:00",
        "Canhoso": "09:06",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "09:11",
-       "Garagem São João Largo 10/14": "09:14",
+       "Académico Penedos Altos": "09:11",
+       "Garagem São João Largo": "09:14",
        "Esc. Frei Heitor Pinto": "09:18",
        "Terminal Rodoviário": "09:20",
        "Hospital": "09:28",
@@ -9097,7 +9076,7 @@
       "horas": {
        "Teixoso GNR": "11:00",
        "Canhoso": "11:06",
-       "Garagem São João Largo 10/14": "11:14",
+       "Garagem São João Largo": "11:14",
        "Esc. Frei Heitor Pinto": "11:18",
        "Terminal Rodoviário": "11:20",
        "Hospital": "11:28",
@@ -9111,8 +9090,8 @@
       "horas": {
        "Teixoso GNR": "13:00",
        "Canhoso": "13:06",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "13:11",
-       "Garagem São João Largo 10/14": "13:14",
+       "Académico Penedos Altos": "13:11",
+       "Garagem São João Largo": "13:14",
        "Esc. Frei Heitor Pinto": "13:18",
        "Terminal Rodoviário": "13:20",
        "Hospital": "13:28",
@@ -9126,7 +9105,7 @@
       "horas": {
        "Teixoso GNR": "15:00",
        "Canhoso": "15:06",
-       "Garagem São João Largo 10/14": "15:14",
+       "Garagem São João Largo": "15:14",
        "Esc. Frei Heitor Pinto": "15:18",
        "Terminal Rodoviário": "15:20",
        "Hospital": "15:28",
@@ -9140,8 +9119,8 @@
       "horas": {
        "Teixoso GNR": "17:00",
        "Canhoso": "17:06",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "17:11",
-       "Garagem São João Largo 10/14": "17:14",
+       "Académico Penedos Altos": "17:11",
+       "Garagem São João Largo": "17:14",
        "Esc. Frei Heitor Pinto": "17:18",
        "Terminal Rodoviário": "17:20",
        "Hospital": "17:28",
@@ -9155,8 +9134,8 @@
       "horas": {
        "Teixoso GNR": "18:50",
        "Canhoso": "18:56",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "19:01",
-       "Garagem São João Largo 10/14": "19:04",
+       "Académico Penedos Altos": "19:01",
+       "Garagem São João Largo": "19:04",
        "Esc. Frei Heitor Pinto": "19:08",
        "Terminal Rodoviário": "19:10",
        "Hospital": "19:18",
@@ -9170,8 +9149,8 @@
       "horas": {
        "Teixoso GNR": "20:35",
        "Canhoso": "20:41",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "20:46",
-       "Garagem São João Largo 10/14": "20:49",
+       "Académico Penedos Altos": "20:46",
+       "Garagem São João Largo": "20:49",
        "Esc. Frei Heitor Pinto": "20:53",
        "Terminal Rodoviário": "20:55",
        "Hospital": "21:03",
@@ -9185,8 +9164,8 @@
       "horas": {
        "Teixoso GNR": "22:20",
        "Canhoso": "22:26",
-       "Académico Penedos Altos 1011 1111 12411 1411 1111 1511": "22:31",
-       "Garagem São João Largo 10/14": "22:34",
+       "Académico Penedos Altos": "22:31",
+       "Garagem São João Largo": "22:34",
        "Esc. Frei Heitor Pinto": "22:38",
        "Terminal Rodoviário": "22:40",
        "Hospital": "22:48",
