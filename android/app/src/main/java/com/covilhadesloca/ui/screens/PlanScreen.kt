@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Train
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.SwapVert
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -117,11 +118,14 @@ fun PlanScreen(
     val typing = query.isNotBlank() && !activeChosen
     // Moradas e ruas reais (OpenStreetMap), com debounce: o Nominatim limita a 1 pedido/s.
     var remote by remember { mutableStateOf<List<Place>>(emptyList()) }
+    var searching by remember { mutableStateOf(false) }
     LaunchedEffect(query, typing) {
         remote = emptyList()
+        searching = typing // só desliga quando a pesquisa acaba (uma nova pesquisa cancela esta)
         if (!typing) return@LaunchedEffect
         kotlinx.coroutines.delay(700)
         remote = com.covilhadesloca.map.Geocoder.search(query)
+        searching = false
     }
     val local = if (typing) PlaceCatalog.search(query) else emptyList()
     val matches: List<Place> = local + remote.filter { r -> local.none { it.name == r.name } }
@@ -234,10 +238,18 @@ fun PlanScreen(
         // Conteúdo: sugestões enquanto escreve; senão recentes + sugeridos
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp)) {
             if (typing) {
-                if (matches.isEmpty()) {
+                items(matches) { place -> PlaceRow(place, icon = placeIcon(place)) { choose(place) } }
+                if (searching) {
+                    item {
+                        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                            CircularProgressIndicator(Modifier.size(20.dp), color = Muted, strokeWidth = 2.dp)
+                            Spacer(Modifier.size(12.dp))
+                            Text("A procurar…", color = Muted)
+                        }
+                    }
+                } else if (matches.isEmpty()) {
                     item { Text("Nenhum local encontrado.", color = Muted, modifier = Modifier.padding(20.dp)) }
                 }
-                items(matches) { place -> PlaceRow(place, icon = placeIcon(place)) { choose(place) } }
             } else {
                 if (vm.recents.isNotEmpty()) {
                     item { SectionTitle("Recentes") }

@@ -7,8 +7,12 @@ object AppConfig {
     /** true = dados mock locais; false = chama o backend/motor em BASE_URL. */
     const val USE_MOCK = false
 
-    /** Motor do Zé: porta 8001. No telemóvel por USB: `adb reverse tcp:8001 tcp:8001` (no emulador usar 10.0.2.2). */
-    const val BASE_URL = "http://localhost:8001"
+    /** Função `rotas` do Supabase (backend/schema.sql): rotas pré-calculadas, sem servidor nosso. */
+    const val BASE_URL = "https://rcnwsujomsyvldyccajq.supabase.co/rest/v1"
+    const val ROUTES_PATH = "/rpc/rotas"
+
+    /** Publishable key do Supabase: é pública por desenho (as tabelas estão protegidas por RLS). */
+    const val API_KEY = "sb_publishable_86JHsWckJH31osFuZfJcow_dX0ZFh_0"
 }
 
 /** Falha de ligação (sem Internet, servidor em baixo, timeout). */

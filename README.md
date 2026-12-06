@@ -58,18 +58,19 @@ Frontend em Kotlin + Jetpack Compose que implementa os wireframes: Início, Plan
 2. No Android Studio: **File → Open** e escolher a pasta **`android/`** (não a raiz do repositório).
 3. Esperar pelo Gradle Sync (a primeira vez demora) e carregar em **Run ▶** com um emulador ou telemóvel (Android 8.0+).
 
-### Dados: mock ou API real
+### Dados: Supabase, mock ou motor local
 
-A app usa por omissão **dados pré-calculados pelo motor do Zé** (`MockRoutesRepository`), por isso funciona sem backend. O ficheiro `android/app/src/main/assets/routes_mock.json` é gerado por `data-engine/src/export_mock.py`: para cada par de locais do catálogo (10 cidades e 18 locais da Covilhã) e 8 horas de partida (06:00 a 20:00, de 2 em 2 h) guarda as rotas reais calculadas com os horários da CP, da FlixBus e da Covilhã Mobilidade. A app escolhe a primeira hora pré-calculada a seguir à pedida. Para o regenerar (depois de `bootstrap.py`, ver abaixo): `python src/export_mock.py`. Os horários são de dia útil e a Rede Expressos não aparece nas rotas (o motor não tem horários dela).
+Por omissão a app lê as rotas do **Supabase**: chama diretamente a função SQL `rotas` (`POST {SUPABASE_URL}/rest/v1/rpc/rotas`) com a *publishable key*, por isso **não precisa de servidor nosso nem do PC ligado**. Configuração em `data/RoutesRepository.kt` (`AppConfig.BASE_URL`, `ROUTES_PATH`, `API_KEY`). A publishable key é pública por desenho: as tabelas têm RLS sem policies, só a função `rotas` (`security definer`) as lê.
 
-Para usar o servidor em vez do ficheiro, em `data/RoutesRepository.kt`:
+- **O que tem:** rotas pré-calculadas, a 8 horas de partida (06:00 a 20:00, de 2 em 2 h), para 4 tipos de dia (segunda a quinta, sexta, sábado, domingo; a função escolhe pela data da pesquisa; feriados usam o tipo do dia da semana): cada cidade do catálogo → locais da Covilhã, e Covilhã → Covilhã. A função liga origem e destino ao local do catálogo mais próximo (até 15 km) e escolhe a primeira hora a seguir à pedida. Uma morada livre usa a estação ou paragem do catálogo mais próxima: o troço até lá não está nas rotas.
+- **Criar a BD (uma vez):** no Supabase, *SQL Editor*, correr `backend/schema.sql` (tabelas `locais` e `rotas`, RLS e a função `rotas`).
+- **Carregar os dados:** com `SUPABASE_URL` e `SUPABASE_SECRET_KEY` em `backend/.env` (ver abaixo), `python data-engine/src/export_db.py` calcula as rotas com o motor e recarrega as tabelas. A secret key dá acesso total à BD: nunca vai para o git nem para a app.
+- **`backend/.env`** (ignorado pelo git): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`.
 
-```kotlin
-const val USE_MOCK = false
-const val BASE_URL = "http://10.0.2.2:8001"   // 10.0.2.2 = o localhost do PC visto pelo emulador
-```
+Alternativas, em `data/RoutesRepository.kt`:
 
-e arrancar o motor do Zé, que já está nesta branch (ver `data-engine/README.md` para instalar e descarregar os dados):
+- **Mock local (sem rede):** `USE_MOCK = true` usa `assets/routes_mock.json`, gerado por `data-engine/src/export_mock.py` (mesmo formato de pares e horas, com traçados simplificados). Regenerar: `python src/export_mock.py` (depois de `bootstrap.py`).
+- **Motor do Zé em direto** (também faz moradas livres): `BASE_URL = "http://localhost:8001"` e `ROUTES_PATH = "/rotas"` (no emulador `http://10.0.2.2:8001`; num telemóvel por USB `adb reverse tcp:8001 tcp:8001`), e arrancar o motor:
 
 ```
 cd data-engine
@@ -79,9 +80,13 @@ python src/bootstrap.py          # descarrega os dados (1.ª vez demora, usa OCR
 python src/server.py --port 8001
 ```
 
-Em alternativa, apontar `BASE_URL` para o backend do Diogo quando este reencaminhar o `POST /rotas` para o motor.
+O backend do Diogo (`backend/`, `POST /rotas` em Express) lê da mesma BD, mas a app já não depende dele.
 
-O motor só cobre a Covilhã e as estações dos comboios que a servem (Lisboa, Guarda, Castelo Branco, ...). Os preços são estimativas não validadas.
+O motor só cobre a Covilhã e as estações dos comboios que a servem (Lisboa, Guarda, Castelo Branco, ...). A FlixBus não está incluída (o motor não tem horários dela) e os preços são estimativas não validadas.
+
+### Compilar e instalar no telemóvel
+
+Com o telemóvel por USB (depuração USB ligada): `gradle assembleDebug` na pasta `android/` e `adb install -r app/build/outputs/apk/debug/app-debug.apk` (o APK é ignorado pelo git).
 
 ### Logótipos das companhias
 

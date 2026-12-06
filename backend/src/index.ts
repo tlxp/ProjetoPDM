@@ -1,3 +1,6 @@
+// Em produção as variáveis vêm do ambiente; localmente do .env.
+try { process.loadEnvFile(); } catch {}
+
 import express from "express";
 import cors from "cors";
 import rotasRouter from "./routes/rotas";

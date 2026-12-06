@@ -8,7 +8,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** Cliente de POST /rotas (backend do Diogo ou diretamente o server.py do Zé). */
+/** Cliente de POST {baseUrl}{ROUTES_PATH}: função `rotas` do Supabase (ou, em dev, backend/motor com ROUTES_PATH = "/rotas"). */
 class RemoteRoutesRepository(private val baseUrl: String) : RoutesRepository {
 
     override suspend fun search(
@@ -23,13 +23,14 @@ class RemoteRoutesRepository(private val baseUrl: String) : RoutesRepository {
             .put("departureTime", departureTime)
             .put("sortBy", sortBy.api)
 
-        val conn = (URL("$baseUrl/rotas").openConnection() as HttpURLConnection)
+        val conn = (URL("$baseUrl${AppConfig.ROUTES_PATH}").openConnection() as HttpURLConnection)
         try {
             conn.requestMethod = "POST"
             conn.connectTimeout = 8000
             conn.readTimeout = 20000
             conn.doOutput = true
             conn.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            conn.setRequestProperty("apikey", AppConfig.API_KEY)
             conn.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
 
             val code = conn.responseCode

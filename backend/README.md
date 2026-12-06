@@ -43,13 +43,12 @@ src/
   index.ts                     bootstrap do Express
   routes/                       definição das rotas HTTP
   controllers/                  lógica de cada endpoint
-  data/mockRoutes.ts            dados de exemplo (a substituir pelo motor de rotas do Zé)
+  ../schema.sql                  tabelas do Supabase (locais, rotas)
   types/route.ts                contrato partilhado com o mobile
 ```
 
 ## Por fazer
 
-- [ ] Ligar `rotasController` ao motor de cálculo de rotas do Zé em vez de `mockRoutes.ts`
-- [ ] Base de dados real para paragens/linhas/horários (PostgreSQL/PostGIS)
+- [x] `POST /rotas` lê do Supabase (`schema.sql` corrido uma vez; dados carregados por `data-engine/src/export_db.py`; `SUPABASE_URL` e `SUPABASE_SECRET_KEY` no `.env`; Node >= 20.12). Só cidade -> Covilhã, a 8 horas fixas; origem/destino ligados ao local do catálogo mais próximo (até 15 km), senão `options: []`
 - [ ] Ligar `autocompleteController` ao geocoding do Robalo
 - [ ] Validação de input mais robusta e tratamento de erros
