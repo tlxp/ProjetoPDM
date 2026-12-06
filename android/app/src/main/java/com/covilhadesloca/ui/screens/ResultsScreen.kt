@@ -25,6 +25,11 @@ import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import com.covilhadesloca.ui.SoftDark
+import com.covilhadesloca.ui.OnAccent
+import androidx.compose.ui.draw.scale
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -104,14 +109,23 @@ fun ResultsScreen(
                     Pill("Mais barato", Modifier.weight(1f), horizontalPadding = 6.dp, fontSize = 15.sp, selected = vm.sortBy == SortBy.PRICE) { vm.changeSort(SortBy.PRICE) }
                     Pill("Mais cedo", Modifier.weight(1f), horizontalPadding = 6.dp, fontSize = 15.sp, selected = vm.sortBy == SortBy.ARRIVAL) { vm.changeSort(SortBy.ARRIVAL) }
                 }
-                Spacer(Modifier.height(16.dp))
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    // "Menos a pé" muda a ordem da lista (a caminhada conta primeiro), por isso fica à vista aqui.
+                    ToggleChip("Menos a pé", vm.settings.lessWalking, Modifier.weight(1f)) { vm.settings.lessWalking = it }
+                    ToggleChip("Tempo a pé", vm.settings.showWalkTime, Modifier.weight(1f)) { vm.settings.showWalkTime = it }
+                }
+                Spacer(Modifier.height(6.dp))
                 LazyColumn(
                     Modifier.weight(1f),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     items(sortOptions(state.options, vm.sortBy, vm.settings.lessWalking), key = { it.id }) { option ->
-                        RouteCard(option, badges[option.id].orEmpty()) { onOpenRoute(option) }
+                        RouteCard(option, badges[option.id].orEmpty(), vm.settings.showWalkTime) { onOpenRoute(option) }
                     }
                 }
                 Text(
@@ -123,9 +137,24 @@ fun ResultsScreen(
     }
 }
 
+@Composable
+private fun ToggleChip(label: String, checked: Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        Switch(
+            checked, onChange,
+            modifier = Modifier.scale(0.8f),
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = OnAccent, checkedTrackColor = Accent,
+                uncheckedThumbColor = OnAccent, uncheckedTrackColor = SoftDark, uncheckedBorderColor = SoftDark,
+            ),
+        )
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun RouteCard(option: RouteOption, badges: List<String>, onClick: () -> Unit) {
+private fun RouteCard(option: RouteOption, badges: List<String>, showWalkTime: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(24.dp)
     Column(
         Modifier
@@ -157,7 +186,7 @@ private fun RouteCard(option: RouteOption, badges: List<String>, onClick: () -> 
             verticalArrangement = Arrangement.spacedBy(8.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            option.legs.forEach { LegChip(it) }
+            option.legs.forEach { LegChip(it, showWalkTime = showWalkTime) }
         }
     }
 }

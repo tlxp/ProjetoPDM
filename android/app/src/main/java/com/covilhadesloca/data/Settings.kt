@@ -20,6 +20,7 @@ class Settings(context: Context) {
         runCatching { SortBy.valueOf(prefs.getString("sort", null) ?: "") }.getOrDefault(SortBy.DURATION),
     )
     private var lessWalkingState by mutableStateOf(prefs.getBoolean("lessWalking", false))
+    private var walkTimeState by mutableStateOf(prefs.getBoolean("showWalkTime", true))
     private var beforeState by mutableStateOf(prefs.getBoolean("nBefore", true))
     private var leadState by mutableStateOf(prefs.getInt("nLead", 15))
     private var transferState by mutableStateOf(prefs.getBoolean("nTransfer", true))
@@ -36,6 +37,9 @@ class Settings(context: Context) {
     var lessWalking: Boolean
         get() = lessWalkingState
         set(v) { lessWalkingState = v; prefs.edit().putBoolean("lessWalking", v).apply() }
+    var showWalkTime: Boolean
+        get() = walkTimeState
+        set(v) { walkTimeState = v; prefs.edit().putBoolean("showWalkTime", v).apply() }
     var notifyBefore: Boolean
         get() = beforeState
         set(v) { beforeState = v; prefs.edit().putBoolean("nBefore", v).apply() }

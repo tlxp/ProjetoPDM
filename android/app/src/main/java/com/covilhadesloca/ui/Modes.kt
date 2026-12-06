@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.covilhadesloca.data.Companies
 import com.covilhadesloca.data.RouteLeg
 import com.covilhadesloca.data.TransportMode
+import com.covilhadesloca.data.minutesOf
 
 /** Ícone do tipo de veículo de um troço: a pé, comboio, metro, autocarro urbano ou interurbano. */
 fun legIcon(leg: RouteLeg): ImageVector = when (leg.mode) {
@@ -63,11 +64,11 @@ fun VehicleBubble(leg: RouteLeg, size: Dp = 40.dp, modifier: Modifier = Modifier
 
 /** Chip de um troço: ícone do veículo + companhia/linha, na cor da companhia. */
 @Composable
-fun LegChip(leg: RouteLeg, showArrow: Boolean = false) {
+fun LegChip(leg: RouteLeg, showArrow: Boolean = false, showWalkTime: Boolean = false) {
     val color = legColor(leg)
     val company = Companies.forLeg(leg)
     val label = when {
-        company == null -> "A pé"
+        company == null -> if (showWalkTime) "A pé · ${(minutesOf(leg.arrivalTime) - minutesOf(leg.departureTime) + 1440) % 1440} min" else "A pé"
         company.intercity -> company.name
         else -> "Urbano" + (leg.line?.let { " $it" } ?: "")
     }

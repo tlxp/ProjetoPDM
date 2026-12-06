@@ -127,3 +127,30 @@ def test_format_time_wraps_past_midnight():
 def test_walk_minutes_minimum_one():
     assert walk_minutes(1) == 1
     assert walk_minutes(750) > 10
+
+
+def test_terminal_not_crowded_out_by_nearer_urban_stops():
+    # 15 paragens urbanas mais perto do destino do que a estação de comboio: com o limite global de 12 a estação ficava de fora.
+    net = Network()
+    net.add_stop(NetStop("T", "Estação", 40.2900, -7.5000))
+    net.add_stop(NetStop("Z", "Longe", 40.4000, -7.5000))
+    net.trips.append(Trip("t1", TRAIN, "IC", "CP", ["Z", "T"], [480, 540], [480, 540]))
+    for i in range(15):
+        net.add_stop(NetStop(f"U{i}", f"Urbana {i}", 40.2800 + i * 0.0001, -7.5000))
+        net.trips.append(Trip(f"u{i}", URBAN_BUS, "1", "Covilhã Mobilidade", [f"U{i}", "Z"], [480, 500], [480, 500]))
+    ids = [stop_id for stop_id, _ in Router(net).nearby_stops(Coordinates(40.2800, -7.5000))]
+    assert "T" in ids and sum(i.startswith("U") for i in ids) == 12
+
+
+def test_dominated_option_is_dropped():
+    from models import RouteLeg, RouteOption
+    from routing_engine import _drop_dominated
+
+    def option(oid, price, minutes, transfers):
+        leg = RouteLeg("BUS", "A", "B", "10:00", "10:30")
+        return RouteOption(oid, price, minutes, format_time(600 + minutes), transfers, [leg])
+
+    walk, bus2, cheap_slow, copy = option("walk", 0.0, 35, 0), option("bus2", 3.7, 36, 2), option("cheap", 0.0, 50, 1), option("copy", 0.0, 35, 0)
+    kept = [o.id for o in _drop_dominated([bus2, walk, cheap_slow, copy])]
+    assert kept == ["walk"]  # bus2 e cheap_slow piores em tudo; copy é igual a walk (fica só uma)
+    assert [o.id for o in _drop_dominated([option("fast", 5.0, 20, 1), option("cheap", 0.0, 50, 0)])] == ["fast", "cheap"]  # nenhuma domina a outra

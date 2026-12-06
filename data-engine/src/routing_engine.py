@@ -30,7 +30,7 @@ INF = 10**9
 WALK_SPEED_M_PER_MIN = 75.0  # 4,5 km/h
 WALK_DETOUR = 1.3  # percurso a pé real vs. linha reta
 MAX_ACCESS_WALK_M = 1200
-MAX_ACCESS_STOPS = 12
+MAX_ACCESS_STOPS_PER_KIND = 12  # por tipo de serviço, para os terminais não ficarem atrás das paragens urbanas
 TRANSFER_WALK_M = 400
 WALK_ONLY_MAX_M = 2500
 TRANSFER_BUFFER_MIN = 2
@@ -98,6 +98,9 @@ class Router:
         for p_idx, pattern in enumerate(self.patterns):
             for i, stop_id in enumerate(pattern.stop_ids):
                 self.stop_patterns.setdefault(stop_id, []).append((p_idx, i))
+        self.stop_kinds: dict[str, set[str]] = {
+            stop_id: {self.patterns[p_idx].kind for p_idx, _ in entries} for stop_id, entries in self.stop_patterns.items()
+        }
         self.footpaths = self._build_footpaths()
 
     def _build_patterns(self) -> list[Pattern]:
@@ -129,7 +132,17 @@ class Router:
         found = self._stops_within(point, max_meters)
         if not found and max_meters < FALLBACK_ACCESS_WALK_M:
             found = self._stops_within(point, FALLBACK_ACCESS_WALK_M)
-        return [(stop_id, walk_minutes(m)) for m, stop_id in found[:MAX_ACCESS_STOPS]]
+        # As N mais próximas de *cada tipo* (urbano, comboio, interurbano): só as N mais próximas no total
+        # deixavam de fora o terminal/estação quando há muitas paragens urbanas à volta (ex: UBI).
+        per_kind: dict[str, int] = {}
+        picked = []
+        for m, stop_id in found:
+            kinds = self.stop_kinds[stop_id]
+            if any(per_kind.get(k, 0) < MAX_ACCESS_STOPS_PER_KIND for k in kinds):
+                picked.append((stop_id, walk_minutes(m)))
+                for k in kinds:
+                    per_kind[k] = per_kind.get(k, 0) + 1
+        return picked
 
     def _stops_within(self, point: Coordinates, max_meters: float) -> list[tuple[float, str]]:
         found = []
@@ -437,6 +450,20 @@ def _core(option: RouteOption) -> tuple:
     return tuple((l.mode, l.line, l.departure_time, l.from_stop) for l in chosen)
 
 
+def _drop_dominated(candidates: list[RouteOption]) -> list[RouteOption]:
+    """Tira as opções piores noutro em tudo (preço, duração, chegada e transbordos), ex: 2 autocarros
+    a 3,70 € que demoram mais do que ir a pé. Em empate total fica só a primeira."""
+    keys = [(o.price_euros, o.duration_minutes, _arrival_minutes(o), o.transfers) for o in candidates]
+
+    def dominated(i: int) -> bool:
+        return any(
+            all(a <= b for a, b in zip(k, keys[i])) and (k != keys[i] or j < i)
+            for j, k in enumerate(keys) if j != i
+        )
+
+    return [o for i, o in enumerate(candidates) if not dominated(i)]
+
+
 def _pick_options(candidates: list[RouteOption]) -> list[RouteOption]:
     """Mais rápida, mais barata e chegada mais cedo, sem repetir o mesmo
     percurso; se houver menos de MAX_OPTIONS distintas, completa com menos
@@ -448,6 +475,7 @@ def _pick_options(candidates: list[RouteOption]) -> list[RouteOption]:
         lambda o: (o.transfers, o.duration_minutes, o.price_euros),
         lambda o: (_arrival_minutes(o), o.price_euros),
     ]
+    candidates = _drop_dominated(candidates)
     chosen: list[RouteOption] = []
     cores: set[tuple] = set()
     for key in criteria:
