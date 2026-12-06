@@ -65,20 +65,7 @@ def parse_hhmm(text: str) -> int:
 
 
 def build_network(on_date: date | None = None, kinds: tuple[str, ...] = ALL_KINDS) -> Network:
-    """Carrega os horários de `on_date` (e do dia antes/depois) das fontes pedidas."""
-    from sources import covilha_timetable, cp_gtfs, intercity_scraper
+    """Carrega a rede de transportes a partir da base de dados Neon."""
+    from neon_loader import build_network_from_neon
 
-    on_date = on_date or date.today()
-    network = Network()
-    cp_tables = cp_gtfs.load_cached_feed() if TRAIN in kinds else None
-
-    for offset in (-1, 0, 1):
-        day = on_date + timedelta(days=offset)
-        shift = offset * 1440
-        if URBAN_BUS in kinds:
-            covilha_timetable.add_urban_trips(network, day, shift)
-        if TRAIN in kinds:
-            cp_gtfs.add_train_trips(network, cp_tables, day, shift)
-        if INTERCITY_BUS in kinds:
-            intercity_scraper.add_intercity_trips(network, day, shift)
-    return network
+    return build_network_from_neon(on_date=on_date, kinds=kinds)

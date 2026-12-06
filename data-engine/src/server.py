@@ -21,7 +21,8 @@ from __future__ import annotations
 import argparse
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs
 from models import Coordinates, RouteOption
 from routing_engine import find_routes, get_router, parse_departure
 
@@ -70,6 +71,53 @@ def handle_rotas(body: dict) -> dict:
     return {"options": [o.to_dict() for o in options]}
 
 
+
+def handle_autocomplete(query: str) -> dict:
+    """Pesquisa paragens reais da Covilhã a partir dos detalhes das linhas."""
+    data_file = Path(__file__).resolve().parent.parent / "data" / "covilha" / "route_details.json"
+
+    with data_file.open(encoding="utf-8") as file:
+        routes = json.load(file)
+
+    stops = {}
+
+    for line, route in routes.items():
+        for item in route.get("stops", []):
+            stage = item.get("stage", {})
+            position = stage.get("position", {})
+
+            stop_id = stage.get("id")
+            name = stage.get("name")
+            lat = position.get("lat")
+            lng = position.get("lon")
+
+            if not stop_id or not name or lat is None or lng is None:
+                continue
+
+            if stop_id not in stops:
+                stops[stop_id] = {
+                    "id": stop_id,
+                    "name": name,
+                    "lat": lat,
+                    "lng": lng,
+                    "lines": []
+                }
+
+            if line not in stops[stop_id]["lines"]:
+                stops[stop_id]["lines"].append(line)
+
+    normalized_query = query.strip().casefold()
+
+    results = [
+        stop for stop in stops.values()
+        if normalized_query in stop["name"].casefold()
+    ]
+
+    results.sort(key=lambda stop: stop["name"].casefold())
+
+    return {"results": results[:20]}
+
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, status: int, payload: dict) -> None:
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -80,28 +128,45 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self) -> None:
-        if self.path == "/health":
+        parsed = urlparse(self.path)
+
+        if parsed.path == "/health":
             self._send(200, {"status": "ok"})
+
+        elif parsed.path == "/autocomplete":
+            query = parse_qs(parsed.query).get("q", [""])[0]
+
+            try:
+                self._send(200, handle_autocomplete(query))
+            except Exception as exc:
+                self._send(500, {"error": f"erro no autocomplete: {exc}"})
+
         else:
             self._send(404, {"error": "não encontrado"})
 
     def do_POST(self) -> None:
         if self.path != "/rotas":
             return self._send(404, {"error": "não encontrado"})
+
         try:
             length = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(length) or b"{}")
+
             if not isinstance(body, dict):
                 raise BadRequest("o corpo tem de ser um objeto JSON")
+
             self._send(200, handle_rotas(body))
+
         except (BadRequest, json.JSONDecodeError) as exc:
             self._send(400, {"error": str(exc)})
-        except Exception as exc:  # não deixar o serviço cair por uma pesquisa má
-            self._send(500, {"error": f"erro interno no motor de rotas: {exc}"})
 
-    def log_message(self, format: str, *args) -> None:  # noqa: A002
+        except Exception as exc:
+            self._send(500, {
+                "error": f"erro interno no motor de rotas: {exc}"
+            })
+
+    def log_message(self, format: str, *args) -> None:
         print(f"{self.address_string()} {format % args}")
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Serviço HTTP do motor de rotas.")

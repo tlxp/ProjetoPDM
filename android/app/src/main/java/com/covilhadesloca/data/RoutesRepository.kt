@@ -3,11 +3,11 @@ package com.covilhadesloca.data
 import java.io.IOException
 
 object AppConfig {
-    /** true = dados mock locais; false = chama o backend/motor em BASE_URL. */
-    const val USE_MOCK = true
+  /** true = dados mock locais; false = chama o backend Node.js. */
+    const val USE_MOCK = false
 
-    /** 10.0.2.2 é o "localhost" do PC visto pelo emulador Android. Motor do Zé: porta 8001. */
-    const val BASE_URL = "http://10.0.2.2:8001"
+ /** 10.0.2.2 permite ao emulador Android aceder ao PC. Backend Node.js: porta 3001. */
+const val BASE_URL = "http://10.0.2.2:3000"
 }
 
 /** Falha de ligação (sem Internet, servidor em baixo, timeout). */

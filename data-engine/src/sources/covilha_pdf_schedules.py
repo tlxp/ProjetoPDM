@@ -270,18 +270,29 @@ DIRECTION_KEYWORDS = ["IDA E VOLTA", "IDA", "VOLTA", "OUTBOUND", "INBOUND"]
 
 
 def _guess_direction(rows: list[list[dict]], header_index: int) -> str:
-    """Procura uma etiqueta de sentido (ex: "IDA | DIAS ÚTEIS", "VOLTA |
-    DIAS ÚTEIS") nas 2 linhas antes do bloco de cabeçalho e nas próprias 2
-    linhas de cabeçalho — a etiqueta vem por vezes na mesma linha física que
-    os códigos de calendário (confirmado em 12.pdf: "IDA | DIAS ÚTEIS" e os
-    códigos E/FE/A estão os dois na linha em y=121). Sem isto, ao concatenar
-    vários blocos da mesma página (ver `_find_header_blocks`) perdia-se a
-    informação de qual é ida e qual é volta."""
-    for row in rows[max(0, header_index - 2) : header_index + 2]:
-        text = " ".join(w["text"] for w in row).upper()
-        for keyword in DIRECTION_KEYWORDS:
+    """Procura primeiro uma direcao especifica da tabela.
+    'IDA E VOLTA' so e utilizado como alternativa quando nao
+    existe uma etiqueta especifica de IDA ou VOLTA."""
+    relevant_rows = rows[max(0, header_index - 2): header_index + 2]
+
+    texts = [
+        " ".join(w["text"] for w in row).upper()
+        for row in relevant_rows
+    ]
+
+    # Primeiro procurar direcoes especificas.
+    for text in texts:
+        text = text.replace("IDA E VOLTA", "")
+
+        for keyword in ["IDA", "VOLTA", "OUTBOUND", "INBOUND"]:
             if keyword in text:
                 return keyword.title()
+
+    # Se nao existir uma direcao especifica, usar a geral.
+    for text in texts:
+        if "IDA E VOLTA" in text:
+            return "Ida E Volta"
+
     return ""
 
 
@@ -522,6 +533,44 @@ def _build_schedules_from_words(
     return schedules
 
 
+def _guess_direction_from_full_page(pdf_path: Path) -> str:
+    """Procura a direcao no OCR da pagina completa, como alternativa."""
+    import re
+    import fitz
+    import pytesseract
+    from PIL import Image
+    from io import BytesIO
+
+    doc = fitz.open(pdf_path)
+    try:
+        pix = doc[0].get_pixmap(matrix=fitz.Matrix(3, 3), alpha=False)
+        image = Image.open(BytesIO(pix.tobytes("png")))
+    finally:
+        doc.close()
+
+    text = pytesseract.image_to_string(
+        image, lang="por", config="--psm 6"
+    ).upper()
+
+    for line in text.splitlines():
+        line = " ".join(line.split())
+
+        # Ignorar titulos genericos que mencionam as duas direcoes.
+        if re.search(r"\bIDA\b", line) and re.search(r"\bVOLTA\b", line):
+            continue
+
+        for keyword, direction in [
+            ("VOLTA", "Volta"),
+            ("IDA", "Ida"),
+            ("OUTBOUND", "Outbound"),
+            ("INBOUND", "Inbound"),
+        ]:
+            if re.search(rf"\b{keyword}\b", line):
+                return direction
+
+    return ""
+
+
 def parse_schedule_pdf(pdf_path: Path) -> list[LineSchedule]:
     """Extrai a(s) tabela(s) de horário de um PDF — usa texto real quando
     existe, e OCR (Tesseract) quando o PDF é uma imagem. Devolve uma lista
@@ -552,7 +601,18 @@ def parse_schedule_pdf(pdf_path: Path) -> list[LineSchedule]:
             pass
 
     words = _extract_words_via_ocr(pdf_path)
-    return _build_schedules_from_words(pdf_path, words, ROW_Y_TOLERANCE_OCR, COLUMN_MATCH_TOLERANCE_OCR, source="ocr")
+    schedules = _build_schedules_from_words(
+        pdf_path, words, ROW_Y_TOLERANCE_OCR,
+        COLUMN_MATCH_TOLERANCE_OCR, source="ocr"
+    )
+
+    # Segunda tentativa apenas para PDFs com uma unica tabela sem direcao.
+    if len(schedules) == 1 and not schedules[0].direction:
+        direction = _guess_direction_from_full_page(pdf_path)
+        if direction:
+            schedules[0].direction = direction
+
+    return schedules
 
 
 SCHEDULES_CACHE = PDF_DIR.parent / "schedules.json"

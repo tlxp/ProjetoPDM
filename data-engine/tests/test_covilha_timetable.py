@@ -61,3 +61,34 @@ def test_build_trips_interpolates_untimed_stops_and_filters_by_day():
     assert times == [480, 484, 488, 492]
 
     assert len(build_line_trips("X", [sched], ROUTE, sunday)) == 1  # só a A-DF
+
+
+def test_build_trips_interpolates_matched_stop_without_time():
+    sched = schedule(
+        "Ida",
+        ["Paragem A", "Paragem B", "Paragem D"],
+        [["08:00"], [None], ["08:12"]],
+    )
+
+    trips = build_line_trips("X", [sched], ROUTE, date(2026, 10, 14))
+
+    assert len(trips) == 1
+    indices, times = trips[0]
+    assert indices == [0, 1, 2, 3]
+    assert times == [480, 484, 488, 492]
+
+
+def test_matching_does_not_confuse_stop_name_with_longer_name():
+    route = [
+        stage(1, "BAIXO SERRA SHOPPING", 40.280, -7.500),
+    ]
+
+    sched = schedule(
+        "Ida",
+        ["Serra Shopping"],
+        [["08:00"]],
+    )
+
+    rows, _ = match_schedule_rows(sched, route)
+
+    assert rows == [None]

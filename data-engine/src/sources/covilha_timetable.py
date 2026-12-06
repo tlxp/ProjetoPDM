@@ -39,8 +39,43 @@ DAY_MINUTES = 1440
 
 
 def _norm(text: str) -> str:
+    """Normaliza nomes, corrigindo ruído OCR e texto dos cabeçalhos."""
+    text = text.strip()
+
+    # Remove informação dos dias de funcionamento acrescentada ao nome.
+    text = __import__("re").sub(
+        r"\s+(?:A|E|FE)-(?:U|S|DF)\b.*$",
+        "",
+        text,
+        flags=__import__("re").IGNORECASE,
+    )
+
+    # Corrige o OCR que confunde II com ll.
+    text = __import__("re").sub(
+        r"\s+ll$", " II", text, flags=__import__("re").IGNORECASE
+    )
+
+    # Remove sequências numéricas residuais no fim do nome.
+    text = __import__("re").sub(r"(?:\s+\d{3,})+$", "", text)
+
+    # Remove números de referência reconhecidos pelo OCR no final.
+    text = __import__("re").sub(
+        r"\s+\d+(?:[ºª]|\.\d+|/\d+)?\.?$",
+        "",
+        text,
+    )
+
+    # Remove pontuação residual no final.
+    text = __import__("re").sub(r"[\s\-ºª.,;:]+$", "", text)
+
     decomposed = unicodedata.normalize("NFD", text.lower())
     return "".join(c for c in decomposed if c.isalnum())
+
+
+def _is_schedule_note(text: str) -> bool:
+    """Identifica notas de calendário que foram extraídas como paragens."""
+    import re
+    return bool(re.match(r"^\s*(?:E-U|FE-U)\b", text, flags=re.IGNORECASE))
 
 
 def _parse_time(text: str | None) -> int | None:
@@ -53,32 +88,66 @@ def _parse_time(text: str | None) -> int | None:
         return None
 
 
-def match_schedule_rows(schedule: LineSchedule, route_stops: list[dict], start: int = 0) -> tuple[list[int | None], int]:
-    """Para cada linha da tabela, o índice da paragem correspondente na
-    sequência da linha (ou None). `start` permite continuar de onde o sentido
-    anterior acabou (a sequência da API é o circuito completo, ida + volta).
-    Devolve (índices, posição final)."""
+def match_schedule_rows(
+    schedule: LineSchedule,
+    route_stops: list[dict],
+    start: int = 0,
+    allow_wrap: bool = True,
+) -> tuple[list[int | None], int]:
+    """Associa as linhas do horário às paragens da sequência da linha."""
     names = [_norm(s["stage"]["name"]) for s in route_stops]
     matches: list[int | None] = []
     pos = start
+
     for row_name in schedule.stops:
+        if _is_schedule_note(row_name):
+            matches.append(None)
+            continue
+
         target = _norm(row_name)
-        best_idx, best_score = None, 0.0
-        # primeiro à frente da posição atual, depois em toda a linha
-        for candidates in (range(pos, len(names)), range(0, pos)):
-            for idx in candidates:
-                score = 1.0 if names[idx] == target else difflib.SequenceMatcher(None, names[idx], target).ratio()
-                if score > best_score:
-                    best_idx, best_score = idx, score
-                    if score == 1.0:
-                        break
-            if best_score >= MIN_NAME_SIMILARITY:
+        if not target:
+            matches.append(None)
+            continue
+
+        candidate_indices = list(range(pos, len(names)))
+        if allow_wrap:
+            candidate_indices.extend(range(0, pos))
+
+        best_idx = None
+        best_score = 0.0
+
+        # Procurar pela ordem da rota: igualdade ou inclusao.
+        for idx in candidate_indices:
+            candidate = names[idx]
+
+            if candidate == target:
+                best_idx = idx
+                best_score = 1.0
                 break
+
+        # Se nao existir correspondencia direta, usar semelhanca.
+        if best_idx is None:
+            for idx in candidate_indices:
+                candidate = names[idx]
+
+                # Evitar confundir nomes que apenas contem o outro.
+                if target in candidate or candidate in target:
+                    continue
+
+                score = difflib.SequenceMatcher(
+                    None, candidate, target
+                ).ratio()
+
+                if score > best_score:
+                    best_idx = idx
+                    best_score = score
+
         if best_idx is not None and best_score >= MIN_NAME_SIMILARITY:
             matches.append(best_idx)
             pos = best_idx + 1
         else:
             matches.append(None)
+
     return matches, pos
 
 
@@ -105,73 +174,225 @@ MAX_BUS_SPEED_KMH = 60.0
 MAX_DISTANCE_SAME_MINUTE_KM = 0.5
 
 
-def _plausible(points: list[tuple[int, int]], route_stops: list[dict]) -> list[tuple[int, int]]:
-    """Descarta pontos cronometrados fisicamente impossíveis (paragem mal
-    associada ou hora mal lida pelo OCR): velocidade > 60 km/h desde o ponto
-    anterior, ou centenas de metros percorridos no mesmo minuto."""
-    coords = [(s["stage"]["position"]["lat"], s["stage"]["position"]["lon"]) for s in route_stops]
-    along = [0.0]  # distância acumulada ao longo da linha (os circuitos voltam ao mesmo sítio)
-    for a, b in zip(coords, coords[1:]):
-        along.append(along[-1] + haversine_km(*a, *b))
+def _plausible(
+    points: list[tuple[int, int]],
+    route_stops: list[dict]
+) -> list[tuple[int, int]]:
+    """Descarta pontos cronometrados fisicamente impossíveis."""
+    coords = [
+        (
+            s["stage"]["position"]["lat"],
+            s["stage"]["position"]["lon"]
+        )
+        for s in route_stops
+    ]
+
     kept: list[tuple[int, int]] = []
+
     for idx, minutes in points:
         if kept:
-            km = along[idx] - along[kept[-1][0]]
-            dt = minutes - kept[-1][1]
-            if (dt <= 0 and km > MAX_DISTANCE_SAME_MINUTE_KM) or (dt > 0 and km / dt * 60 > MAX_BUS_SPEED_KMH):
+            prev_idx, prev_minutes = kept[-1]
+
+            # Distância direta entre as duas paragens.
+            km = haversine_km(
+                *coords[prev_idx],
+                *coords[idx]
+            )
+            dt = minutes - prev_minutes
+
+            if (
+                (dt <= 0 and km > MAX_DISTANCE_SAME_MINUTE_KM)
+                or
+                (dt > 0 and km / dt * 60 > MAX_BUS_SPEED_KMH)
+            ):
                 continue
+
         kept.append((idx, minutes))
+
     return kept
+def _interpolate(
+    points: list[tuple[int, int]],
+    route_stops: list[dict],
+    timed_indices: set[int],
+) -> list[tuple[int, int]]:
+    """Interpola paragens respeitando o limite de velocidade e os horarios originais."""
+    coords = [
+        (
+            s["stage"]["position"]["lat"],
+            s["stage"]["position"]["lon"],
+        )
+        for s in route_stops
+    ]
 
+    def minimum_minutes(distance: float) -> int:
+        """Minutos inteiros necessarios para percorrer uma distancia a 60 km/h."""
+        if distance <= 0:
+            return 0
+        whole = int(distance)
+        return whole if distance == whole else whole + 1
 
-def _interpolate(points: list[tuple[int, int]], route_stops: list[dict], timed_indices: set[int]) -> list[tuple[int, int]]:
-    """Acrescenta as paragens intermédias sem hora própria no PDF, com hora
-    proporcional à distância entre os dois pontos cronometrados vizinhos."""
-    coords = [(s["stage"]["position"]["lat"], s["stage"]["position"]["lon"]) for s in route_stops]
     full: list[tuple[int, int]] = []
+
     for (i0, t0), (i1, t1) in zip(points, points[1:]):
         full.append((i0, t0))
-        between = [k for k in range(i0 + 1, i1) if k not in timed_indices]
-        if not between:
+
+        if i1 <= i0 or i1 >= len(coords) or i0 >= len(coords):
             continue
+
+        between = [
+            k for k in range(i0 + 1, i1)
+            if k not in timed_indices
+        ]
+        if not between or t1 <= t0:
+            continue
+
         cumulative = [0.0]
         for k in range(i0, i1):
-            cumulative.append(cumulative[-1] + haversine_km(*coords[k], *coords[k + 1]))
-        total = cumulative[-1] or 1.0
+            distance = haversine_km(*coords[k], *coords[k + 1])
+            cumulative.append(cumulative[-1] + distance)
+
+        path_distance = cumulative[-1]
+        direct_distance = haversine_km(*coords[i0], *coords[i1])
+        elapsed = t1 - t0
+
+        if (
+            path_distance <= 0
+            or path_distance > max(direct_distance * 3, direct_distance + 1.5)
+            or path_distance / elapsed * 60 > MAX_BUS_SPEED_KMH
+        ):
+            continue
+
+        previous_idx = i0
+        previous_time = t0
+
         for k in between:
-            full.append((k, round(t0 + (t1 - t0) * cumulative[k - i0] / total)))
+            distance_from_previous = (
+                cumulative[k - i0] - cumulative[previous_idx - i0]
+            )
+            distance_to_end = path_distance - cumulative[k - i0]
+
+            min_before = minimum_minutes(distance_from_previous)
+            min_after = minimum_minutes(distance_to_end)
+
+            proportional_time = round(
+                t0 + elapsed * cumulative[k - i0] / path_distance
+            )
+
+            candidate = max(
+                proportional_time,
+                previous_time + min_before,
+            )
+
+            # So inclui a paragem se os dois segmentos forem plausiveis.
+            if candidate <= t1 - min_after:
+                full.append((k, candidate))
+                previous_idx = k
+                previous_time = candidate
+
     full.append(points[-1])
     return full
 
 
+def _schedule_start(
+    schedule: LineSchedule,
+    route_stops: list[dict],
+) -> int:
+    """Encontra a primeira ocorrencia da primeira paragem do horario."""
+    names = [_norm(s["stage"]["name"]) for s in route_stops]
+
+    for row_name in schedule.stops:
+        if _is_schedule_note(row_name):
+            continue
+
+        target = _norm(row_name)
+        if not target:
+            continue
+
+        for idx, name in enumerate(names):
+            if name == target:
+                return idx
+
+        best_idx = 0
+        best_score = 0.0
+
+        for idx, name in enumerate(names):
+            score = difflib.SequenceMatcher(
+                None, name, target
+            ).ratio()
+
+            if score > best_score:
+                best_idx = idx
+                best_score = score
+
+        if best_score >= MIN_NAME_SIMILARITY:
+            return best_idx
+
+    return 0
+
+
 def build_line_trips(
-    line: str, schedules: list[LineSchedule], route_stops: list[dict], on_date: date
+    line: str,
+    schedules: list[LineSchedule],
+    route_stops: list[dict],
+    on_date: date,
 ) -> list[tuple[list[int], list[int]]]:
-    """Viagens de uma linha nesse dia: lista de (índices de paragem na linha, horas)."""
+    """Constroi viagens completas a partir dos horarios da linha."""
+    if not route_stops:
+        return []
+
     trips: list[tuple[list[int], list[int]]] = []
-    # A sequência da API é o circuito completo (ida + volta). Se só o sentido
-    # "Volta" foi lido do PDF, começa a procurar a meio do circuito.
-    pos = len(route_stops) // 2 - 3 if schedules and schedules[0].direction.lower() == "volta" else 0
+    working_route = route_stops * 6
+
     for schedule in schedules:
-        row_matches, pos = match_schedule_rows(schedule, route_stops, start=max(pos, 0))
-        timed_indices = {m for m in row_matches if m is not None}
-        for col, header in enumerate(schedule.day_type_headers):
+        start = _schedule_start(schedule, route_stops)
+
+        row_matches, _ = match_schedule_rows(
+            schedule,
+            working_route,
+            start=start,
+            allow_wrap=False,
+        )
+
+        for col_idx, header in enumerate(schedule.day_type_headers):
             if not column_runs_on(header, on_date):
                 continue
-            raw = []
-            for row, match in enumerate(row_matches):
-                if match is None or col >= len(schedule.times[row]):
+
+            raw: list[tuple[int, int]] = []
+
+            for row_idx, route_idx in enumerate(row_matches):
+                if route_idx is None or row_idx >= len(schedule.times):
                     continue
-                minutes = _parse_time(schedule.times[row][col])
+
+                row_times = schedule.times[row_idx]
+                if col_idx >= len(row_times):
+                    continue
+
+                minutes = _parse_time(row_times[col_idx])
                 if minutes is not None:
-                    raw.append((match, minutes))
-            points = _plausible(_monotonic(raw), route_stops)
+                    raw.append((route_idx, minutes))
+
+            points = _plausible(
+                _monotonic(raw),
+                working_route,
+            )
+
             if len(points) < 2:
                 continue
-            full = _interpolate(points, route_stops, timed_indices)
-            trips.append(([i for i, _ in full], [t for _, t in full]))
-    return trips
 
+            timed_indices = {idx for idx, _ in points}
+            full_points = _interpolate(
+                points,
+                working_route,
+                timed_indices,
+            )
+
+            if len(full_points) >= 2:
+                trips.append((
+                    [idx for idx, _ in full_points],
+                    [minutes for _, minutes in full_points],
+                ))
+
+    return trips
 
 def add_urban_trips(network: Network, on_date: date, shift: int = 0) -> None:
     schedules = load_all_schedules()
@@ -193,7 +414,10 @@ def add_urban_trips(network: Network, on_date: date, shift: int = 0) -> None:
                     kind=URBAN_BUS,
                     line=line,
                     operator=OPERATOR,
-                    stop_ids=[f"cov:{route_stops[i]['stage']['id']}" for i in indices],
+                    stop_ids=[
+                        f"cov:{route_stops[i % len(route_stops)]['stage']['id']}"
+                        for i in indices
+                    ],
                     arrivals=[t + shift for t in times],
                     departures=[t + shift for t in times],
                 )
