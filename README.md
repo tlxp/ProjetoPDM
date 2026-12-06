@@ -7,9 +7,8 @@ Trabalho de grupo (PDM) — MVP de uma app que ajuda as pessoas a **chegar à Co
 | Pessoa | Papel | Branch |
 |---|---|---|
 | Afonso | 📱 Frontend / UI Mobile | `afonso-frontend` |
-| Diogo | 🗄️ Backend / API | `diogo-backend` |
 | Robalo | 🗺️ Mapas & Geolocalização | `robalo-mapas` |
-| Zé | ⚙️ Dados & Motor de Cálculo de Rotas | `ze-dados-rotas` |
+| Zé | ⚙️ Dados, Motor de Cálculo de Rotas & Backend | `ze-dados-rotas` |
 
 ## Âmbito do MVP
 
@@ -24,21 +23,18 @@ Fora do MVP: tempo real, compra de bilhetes, notificações push, multi-cidade, 
 
 ## Arquitetura
 
-App Mobile → Backend/API → Motor de cálculo de rotas (GTFS + RAPTOR próprio, em `data-engine/`) → resultado devolvido ao mobile, desenhado no mapa via SDK de mapas.
+Motor de cálculo de rotas (GTFS + RAPTOR próprio, em `data-engine/`) → rotas pré-calculadas guardadas no Supabase (backend) → App Mobile, que chama a função `rotas` e desenha o resultado no mapa via SDK de mapas.
 
 ## Responsabilidades por pessoa
 
 **Afonso — Frontend/UI Mobile**
 Ecrã de pesquisa (origem/destino, GPS), lista de resultados, ecrã de detalhe da rota, filtros de ordenação, estados de loading/erro/vazio, navegação. Stack: **Kotlin + Jetpack Compose (Android Studio)**, em `android/`. A pasta `mobile/` é o scaffold inicial em React Native, que ficou de parte.
 
-**Diogo — Backend/API**
-API REST (`POST /rotas`), autocomplete de moradas, base de dados de paragens/linhas/horários, integração com o motor de rotas, ordenação/filtragem de resultados, documentação da API. Stack sugerida: Node.js+Express ou Python+FastAPI, PostgreSQL/PostGIS.
-
 **Robalo — Mapas & Geolocalização**
 Integração do SDK de mapa, desenho do trajeto e marcadores de paragens/transbordos, geocoding e reverse geocoding, zoom automático ao trajeto. Stack sugerida: Mapbox ou Leaflet + OpenStreetMap.
 
-**Zé — Dados & Motor de Cálculo de Rotas**
-Download e importação dos dados de transportes da Covilhã (rede urbana Covilhã Mobilidade/Transdev, GTFS da CP para a Linha da Beira Baixa, ligações interurbanas Rede Expressos/FlixBus), motor de cálculo multimodal (RAPTOR próprio, em `data-engine/`), estimativa de preços, critérios de ordenação, exposição dos dados à API (`data-engine/src/server.py`). Esta é a peça crítica de quem as outras três dependem — começar por aqui.
+**Zé — Dados, Motor de Cálculo de Rotas & Backend**
+Download e importação dos dados de transportes da Covilhã (rede urbana Covilhã Mobilidade/Transdev, GTFS da CP para a Linha da Beira Baixa, ligações interurbanas Rede Expressos/FlixBus), motor de cálculo multimodal (RAPTOR próprio, em `data-engine/`), estimativa de preços, critérios de ordenação, exposição dos dados à API (`data-engine/src/server.py`). Também é dele o **backend**: a base de dados de rotas no Supabase (`backend/schema.sql`, com a função `rotas` que a app chama), o carregamento dos dados (`data-engine/src/export_db.py`) e a API Express em `backend/`. Esta é a peça crítica de que as outras áreas dependem — começar por aqui.
 
 ## Cronograma (5 semanas)
 
@@ -52,11 +48,48 @@ Download e importação dos dados de transportes da Covilhã (rede urbana Covilh
 
 Frontend em Kotlin + Jetpack Compose que implementa os wireframes: Início, Planear viagem, Escolher no mapa, Resultados, Detalhe da rota e os estados (a carregar, sem resultados, sem ligação, localização negada). O Início tem ainda a secção **Companhias** (Rede Expressos, FlixBus, CP, Covilhã Mobilidade).
 
-### Como abrir e correr
+### Instalar e correr
 
-1. `git checkout afonso-frontend`
+**O caminho normal (só a app)** — a app lê as rotas do Supabase, por isso não precisa de backend, de Python nem de chaves tuas:
+
+| Precisas de | Para quê |
+|---|---|
+| [Android Studio](https://developer.android.com/studio) recente (a versão que suporta o Android Gradle Plugin 9.4 e `compileSdk 37`) | Compilar e instalar. Já traz o JDK e o Gradle (descarrega o Gradle 9.6 sozinho no primeiro sync) |
+| Android SDK Platform 37 | Android Studio → **Settings → Languages & Frameworks → Android SDK**. Normalmente instala-se sozinho no primeiro sync |
+| Telemóvel Android 8.0+ (`minSdk 26`) ou emulador | Correr a app. Não precisa de Google Play Services (sem eles usa a localização do sistema) |
+| Internet | Rotas (Supabase), mapa (OpenFreeMap) e pesquisa de moradas (Nominatim) |
+
+1. `git clone https://github.com/tlxp/ProjetoPDM.git` (a branch `main` tem tudo).
 2. No Android Studio: **File → Open** e escolher a pasta **`android/`** (não a raiz do repositório).
-3. Esperar pelo Gradle Sync (a primeira vez demora) e carregar em **Run ▶** com um emulador ou telemóvel (Android 8.0+).
+3. Esperar pelo Gradle Sync (a primeira vez demora, descarrega dependências).
+4. Ligar o telemóvel por USB com a **depuração USB** ligada (Definições → Opções de programador), ou criar um emulador. Carregar em **Run ▶**.
+
+Sem Android Studio, só por linha de comandos (precisas do JDK 17+ e do Gradle 9+; o repositório não traz o `gradlew`):
+
+```
+cd android
+gradle assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+**Para regenerar a base de dados de rotas (só quem mantém os dados)** — não é preciso para correr a app:
+
+| Precisas de | Para quê |
+|---|---|
+| Python 3.10+ (testado com 3.12) | Motor de rotas em `data-engine/` |
+| [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) (`winget install --id UB-Mannheim.TesseractOCR -e`) | Ler os horários urbanos, que são PDFs em imagem |
+| Um projeto no [Supabase](https://supabase.com) | Guardar as rotas |
+
+```
+cd data-engine
+python -m venv venv && venv\Scripts\activate       # Linux/macOS: source venv/bin/activate
+pip install -r requirements.txt
+python src/bootstrap.py                            # descarrega os dados (1.ª vez demora, usa OCR)
+```
+
+Depois, no Supabase: **SQL Editor** → colar e correr `backend/schema.sql`. Criar `backend/.env` (ignorado pelo git) com `SUPABASE_URL` e `SUPABASE_SECRET_KEY` (Project Settings → API Keys; a secret key nunca vai para o git nem para a app) e correr `python src/export_db.py` (uns 10 minutos, usa todos os núcleos). Se for um projeto novo, pôr o URL e a *publishable key* em `AppConfig` (`android/.../data/RoutesRepository.kt`) e voltar a compilar a app.
+
+Testes do motor: `pip install -r requirements-dev.txt` e `python -m pytest tests`.
 
 ### Dados: Supabase, mock ou motor local
 
@@ -80,7 +113,7 @@ python src/bootstrap.py          # descarrega os dados (1.ª vez demora, usa OCR
 python src/server.py --port 8001
 ```
 
-O backend do Diogo (`backend/`, `POST /rotas` em Express) lê da mesma BD, mas a app já não depende dele.
+O backend (`backend/`, `POST /rotas` em Express) lê da mesma BD, mas a app já não depende dele.
 
 O motor só cobre a Covilhã e as estações dos comboios que a servem (Lisboa, Guarda, Castelo Branco, ...). A FlixBus não está incluída (o motor não tem horários dela) e os preços são estimativas não validadas.
 
@@ -104,7 +137,7 @@ Os logótipos estão em `android/app/src/main/res/drawable/` (`company_rede_expr
   - Coordenadas da Central de Camionagem e da Estação CP corrigidas no `PlaceCatalog` (confirmadas no OpenStreetMap).
   - **Localização:** Fused Location Provider (ponto azul nos mapas + "Localização atual"). No emulador, definir a posição em *Extended controls → Location*.
   - **Trajeto pelas ruas** (`map/RouteGeometry.kt`): o motor só dá as paragens de cada troço, por isso o mapa troca o `path` por um que segue as ruas — autocarro urbano usa o traçado oficial da linha (Covilhã Mobilidade) entre a entrada e a saída; a pé e outros autocarros usam o routing do OpenStreetMap (OSRM em `routing.openstreetmap.de`, gratuito, uso moderado). Comboio fica como vem. Sem rede, fica a linha reta.
-- **Autocomplete (Diogo):** `PlaceCatalog.search` é um catálogo local; trocar por chamada à API.
+- **Autocomplete:** `PlaceCatalog.search` é um catálogo local; trocar por chamada à API.
 - **Contrato:** não traz preço por troço nem número de paragens, por isso o detalhe da rota só mostra a duração de cada troço.
 - As pesquisas recentes (até 8) ficam guardadas no telemóvel; só se guardam pesquisas com locais do catálogo.
 - No Windows, o `pandas` 3.x pode ser bloqueado pelo "Controlo de Aplicações"; se acontecer, usar `pip install "pandas==2.3.3"` no `venv` do `data-engine`.

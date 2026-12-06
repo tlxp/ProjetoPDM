@@ -1,4 +1,4 @@
-# Backend/API (Diogo)
+# Backend/API (Zé)
 
 API REST em Node.js + Express + TypeScript.
 

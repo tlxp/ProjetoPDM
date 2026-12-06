@@ -40,7 +40,7 @@ python src/main.py --origin-lat 40.2845 --origin-lng -7.5130 --dest-lat 40.2775 
 
 `--depart` aceita `now` (por omissão), `HH:MM` ou `YYYY-MM-DDTHH:MM`. Devolve até 3 opções em JSON no formato do contrato do backend (`backend/src/types/route.ts`): a **mais rápida**, a **mais barata** e a de **chegada mais cedo** (sem repetir o mesmo percurso).
 
-### Ligação ao backend (Diogo)
+### Ligação ao backend
 
 ```
 python src/server.py --port 8001
@@ -180,8 +180,8 @@ Nota: mesmo nos PDFs bem-sucedidos, o parser só encontra os "pontos de controlo
 - [x] Preços validados com os tarifários oficiais 2026 (CP e Covilhã Mobilidade); calendário escolar 2026/27 e feriado municipal
 - [x] Serviço HTTP `src/server.py` para o backend
 - [x] Testes automáticos (`python -m pytest tests`)
-- [ ] **Ligar o `rotasController.ts` do Diogo ao serviço** (snippet acima) — mudança na branch dele
-- [ ] **Schema PostgreSQL/PostGIS** — a decidir com o Diogo; hoje o `import_to_database` grava SQLite
+- [ ] **Ligar o `rotasController.ts` ao serviço** (snippet acima)
+- [ ] **Schema PostgreSQL/PostGIS** — a decidir; hoje o `import_to_database` grava SQLite
 - [ ] Horas reais da Rede Expressos e confirmação dos horários FlixBus (precisam de fonte oficial ou de um browser real)
 - [ ] Substituir a interpolação das paragens intermédias por horas reais se a Covilhã Mobilidade publicar GTFS
 - [ ] Se o âmbito crescer além da Covilhã: reavaliar OpenTripPlanner
