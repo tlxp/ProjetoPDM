@@ -1,5 +1,7 @@
 package com.covilhadesloca.ui.screens
 
+import androidx.compose.material3.rememberStandardBottomSheetState
+import androidx.compose.material3.SheetValue
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -223,16 +225,25 @@ fun HomeScreen(
         }
     }
 
+    // skipHiddenState = false: o painel pode ser arrastado até desaparecer, deixando o mapa todo visível.
+    val sheetState = rememberStandardBottomSheetState(initialValue = SheetValue.PartiallyExpanded, skipHiddenState = false)
+    val scaffoldState = rememberBottomSheetScaffoldState(sheetState)
+    val sheetHidden = sheetState.currentValue == SheetValue.Hidden
+
+    // O scaffold acaba SheetHandleHeight acima do fundo: escondido, o painel deixa à vista só a pega, que se arrasta
+    // a seguir ao dedo. clipToBounds: o resto do painel não pode desenhar por cima da barra de navegação.
+    Box(Modifier.fillMaxSize().clipToBounds()) {
+    BaseMap(Modifier.fillMaxSize()) { map = it }
+    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(SheetHandleHeight).background(Paper)) // tapa o mapa sob o painel
     BottomSheetScaffold(
-        // clipToBounds: a parte do painel "escondida" em baixo não pode desenhar por cima da barra de navegação
-        modifier = Modifier.clipToBounds(),
-        scaffoldState = rememberBottomSheetScaffoldState(),
-        sheetPeekHeight = peek,
+        modifier = Modifier.padding(bottom = SheetHandleHeight),
+        scaffoldState = scaffoldState,
+        sheetPeekHeight = peek - SheetHandleHeight,
         sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         sheetContainerColor = Paper,
         sheetShadowElevation = 16.dp,
         sheetDragHandle = { SheetHandle() },
-        containerColor = Paper,
+        containerColor = Color.Transparent,
         sheetContent = {
             HomeSheetContent(
                 vm = vm,
@@ -251,7 +262,6 @@ fun HomeScreen(
         },
     ) { _ ->
         Box(Modifier.fillMaxSize()) {
-            BaseMap(Modifier.fillMaxSize()) { map = it }
             shownLine?.let { line ->
                 LineChip(
                     line, BusNetwork.stopsOf(line).size,
@@ -260,10 +270,11 @@ fun HomeScreen(
                 )
             }
             MapRoundButton(
-                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = peek + 16.dp),
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = (if (sheetHidden) 0.dp else peek - SheetHandleHeight) + 16.dp),
                 onClick = ::onCenterClick,
             )
         }
+    }
     }
 
     if (showTime) {

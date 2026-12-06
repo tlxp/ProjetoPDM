@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,6 +49,7 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Train
 import androidx.compose.material.icons.filled.Work
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -84,13 +86,22 @@ import com.covilhadesloca.ui.Soft
 // PARAGENS
 // ======================================================================================
 
+/** Filtro por tipo de transporte. `urban`: paragens da Covilhã Mobilidade; `places`: terminais que mostra. */
+private enum class StopFilter(val label: String, val urban: Boolean, val places: List<Place>) {
+    ALL("Todas", true, listOf(PlaceCatalog.busTerminal, PlaceCatalog.trainStation)),
+    URBAN("Urbano", true, listOf(PlaceCatalog.busTerminal)),
+    EXPRESS("Expresso", false, listOf(PlaceCatalog.busTerminal)), // Rede Expressos / FlixBus
+    TRAIN("Comboio", false, listOf(PlaceCatalog.trainStation)),
+}
+
 /**
  * "Paragens": mapa da Covilhã com os terminais e as paragens da Covilhã Mobilidade.
  * Terminal (marcador ou cartão) -> planear viagem até lá; paragem -> painel com as linhas.
  */
 @Composable
 fun StopsScreen(onSelect: (Place) -> Unit, onPlanStop: (Place, Field) -> Unit) {
-    val stops = listOf(PlaceCatalog.busTerminal, PlaceCatalog.trainStation)
+    var filter by remember { mutableStateOf(StopFilter.ALL) }
+    val stops = filter.places
     val density = LocalDensity.current
     var map by remember { mutableStateOf<MapHandle?>(null) }
     val userLocation = rememberUserLocation(rememberLocationPermission().granted)
@@ -98,25 +109,26 @@ fun StopsScreen(onSelect: (Place) -> Unit, onPlanStop: (Place, Field) -> Unit) {
     var selectedStop by remember { mutableStateOf<BusStop?>(null) }
     var shownLine by remember { mutableStateOf<BusLine?>(null) }
 
-    LaunchedEffect(map, shownLine) {
+    LaunchedEffect(map, shownLine, filter) {
         val m = map ?: return@LaunchedEffect
         val line = shownLine
         m.showBusLine(line)
-        if (line == null) m.showBusStops(BusNetwork.stops) else {
+        if (line == null) m.showBusStops(if (filter.urban) BusNetwork.stops else emptyList()) else {
             m.showBusStops(BusNetwork.stopsOf(line), line.colorHex)
             val pad = with(density) { 24.dp.roundToPx() }
             m.fit(line.path, MapInsets(pad, with(density) { 96.dp.roundToPx() }, pad, pad))
         }
     }
 
+    LaunchedEffect(map, filter) { map?.showPlaces(stops) }
+
     LaunchedEffect(map) {
         val m = map ?: return@LaunchedEffect
-        m.showPlaces(stops)
         val pad = with(density) { 24.dp.roundToPx() }
         m.fit(PlaceCatalog.covilhaPlaces.map { it.coordinates }, MapInsets(pad, pad, pad, pad), animate = false)
         m.map.addOnMapClickListener { latLng ->
             m.placeNameAt(latLng)?.let { name ->
-                stops.firstOrNull { it.name == name }?.let { currentOnSelect(it) }
+                StopFilter.ALL.places.firstOrNull { it.name == name }?.let { currentOnSelect(it) }
                 return@addOnMapClickListener true
             }
             val stop = m.busStopIdAt(latLng)?.let { BusNetwork.byId(it) } ?: return@addOnMapClickListener false
@@ -130,7 +142,30 @@ fun StopsScreen(onSelect: (Place) -> Unit, onPlanStop: (Place, Field) -> Unit) {
         Text("Paragens", fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(4.dp))
         Text("Toca numa paragem para ver as linhas, ou num terminal para planear a viagem.", color = Muted)
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(12.dp))
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            StopFilter.entries.forEach { f ->
+                FilterChip(
+                    selected = filter == f,
+                    onClick = { filter = f; shownLine = null },
+                    label = { Text(f.label) },
+                )
+            }
+        }
+        if (filter == StopFilter.URBAN) {
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BusNetwork.lines.values.forEach { line ->
+                    FilterChip(
+                        selected = shownLine == line,
+                        onClick = { shownLine = if (shownLine == line) null else line },
+                        label = { Text(line.code) },
+                        leadingIcon = { Box(Modifier.size(10.dp).clip(CircleShape).background(lineColor(line.code))) },
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
         Box(Modifier.fillMaxWidth().weight(1f)) {
             BaseMap(Modifier.fillMaxSize(), cornerRadius = 20.dp) { map = it }
             shownLine?.let { line ->

@@ -11,7 +11,8 @@ Paragens sem nenhuma linha ativa ficam de fora.
 
 Para cada linha guarda também o traçado (`path`, para desenhar no mapa) e a sequência de
 paragens. O traçado vem do `shape` da API (polyline codificada); se não cobrir as paragens
-da linha (algumas linhas trazem um shape incompleto), usa-se a sequência das paragens.
+da linha (algumas linhas trazem um shape incompleto), o percurso é pedido ao OSRM (público)
+pelas ruas, passando pelas paragens; se o OSRM falhar, usa-se a sequência das paragens em linha reta.
 """
 from __future__ import annotations
 
@@ -63,6 +64,29 @@ def decode_polyline(encoded: str) -> list[tuple[float, float]]:
         points.append((lat / 1e5, lng / 1e5))
     # tira pontos repetidos seguidos
     return [p for i, p in enumerate(points) if i == 0 or p != points[i - 1]]
+
+
+OSRM = "https://router.project-osrm.org/route/v1/driving/"
+OSRM_CHUNK = 40  # paragens por pedido (o demo público limita o tamanho do URL)
+
+
+def road_route(stops: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Percurso pelas ruas através das paragens, por troços de OSRM_CHUNK. Falhou -> paragens em linha reta."""
+    pts = [p for i, p in enumerate(stops) if i == 0 or p != stops[i - 1]]
+    path: list[tuple[float, float]] = []
+    for i in range(0, len(pts) - 1, OSRM_CHUNK - 1):
+        chunk = pts[i:i + OSRM_CHUNK]
+        coords = ";".join(f"{lng:.6f},{lat:.6f}" for lat, lng in chunk)
+        try:
+            req = urllib.request.Request(f"{OSRM}{coords}?overview=full&geometries=polyline", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.load(r)
+            path += decode_polyline(data["routes"][0]["geometry"])
+        except Exception as e:  # noqa: BLE001 - qualquer falha de rede/resposta: cai para linha reta
+            print(f"    OSRM falhou ({e}); troço em linha reta")
+            path += chunk
+        time.sleep(1)
+    return path
 
 
 def shape_covers(shape: list[tuple[float, float]], stops: list[tuple[float, float]], max_km: float = 0.15) -> bool:
@@ -138,8 +162,8 @@ def main() -> None:
                 stop_ids.append(mid)
         shape = decode_polyline(details[r["nameShort"]].get("shape") or "")
         used_shape = shape_covers(shape, stop_pos)
-        path = shape if used_shape else stop_pos
-        print(f"  linha {r['nameShort']:>5}: {len(stop_ids)} paragens, traçado {'shape' if used_shape else 'paragens'} ({len(path)} pts)")
+        path = shape if used_shape else road_route(stop_pos)
+        print(f"  linha {r['nameShort']:>5}: {len(stop_ids)} paragens, traçado {'shape' if used_shape else 'OSRM'} ({len(path)} pts)")
         out_routes.append({
             "code": r["nameShort"], "name": nice(r["name"]), "color": "#" + r["color"],
             "stops": stop_ids,
