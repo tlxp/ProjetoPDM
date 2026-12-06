@@ -154,3 +154,14 @@ def test_dominated_option_is_dropped():
     kept = [o.id for o in _drop_dominated([bus2, walk, cheap_slow, copy])]
     assert kept == ["walk"]  # bus2 e cheap_slow piores em tudo; copy é igual a walk (fica só uma)
     assert [o.id for o in _drop_dominated([option("fast", 5.0, 20, 1), option("cheap", 0.0, 50, 0)])] == ["fast", "cheap"]  # nenhuma domina a outra
+
+
+def test_next_day_departures_only_when_nothing_today():
+    net = make_network()
+    # o mesmo autocarro no dia seguinte (a rede carrega o dia seguinte com +1440 min)
+    net.trips.append(Trip("bus-next", URBAN_BUS, "1", "Covilhã Mobilidade", ["A", "B"], [1440 + 480, 1440 + 490], [1440 + 480, 1440 + 490]))
+    router = Router(net)
+    today = find_routes(point("A"), point("B"), "08:55", router=router)
+    assert [o.arrival_time for o in today] == ["09:11"]  # só a de hoje, não a das 08:00 de amanhã
+    nothing_today = find_routes(point("A"), point("B"), "09:30", router=router)
+    assert [o.arrival_time for o in nothing_today] == ["08:11"]  # sem mais hoje: aparece a de amanhã

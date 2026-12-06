@@ -513,6 +513,7 @@ def find_routes(
     egress = router.nearby_stops(destination)
 
     candidates: list[RouteOption] = []
+    next_day: set[str] = set()  # ids das opções que só saem no dia seguinte
     seen: set[tuple] = set()
     walk = walking_option(origin, destination, depart)
     if walk:
@@ -528,8 +529,13 @@ def find_routes(
                 option = journey_to_option(router, journey, origin, destination, f"opt-{len(seen)}")
                 if option.duration_minutes <= MAX_JOURNEY_MIN:
                     candidates.append(option)
+                    if journey.start() >= 1440:
+                        next_day.add(option.id)
 
-    chosen = _pick_options(candidates) if candidates else []
+    # A rede inclui os horários do dia seguinte (para viagens depois da meia-noite), mas as horas são "HH:MM"
+    # sem dia: "partir às 11:00" mostraria as saídas das 08:00 de amanhã. Só ficam se não houver nada hoje.
+    same_day = [o for o in candidates if o.id not in next_day]
+    chosen = _pick_options(same_day or candidates) if candidates else []
     for n, option in enumerate(chosen, start=1):
         option.id = f"opt-{n}"
     return chosen
