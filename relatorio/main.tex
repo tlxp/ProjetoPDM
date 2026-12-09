@@ -1,0 +1,529 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[portuguese]{babel}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,positioning}
+
+\geometry{margin=2.5cm}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!50!black,citecolor=black}
+
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14.5pt}
+\rhead{Programação de Dispositivos Móveis 2026}
+\lhead{UBI}
+\rfoot{Página \thepage}
+
+\setlength{\parskip}{4pt}
+\captionsetup{font=small,labelfont=bf}
+
+% Marcador para o que o grupo ainda tem de confirmar/preencher (aparece a vermelho).
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+\lstdefinelanguage{Kotlin}{
+    keywords={package,import,class,object,interface,fun,val,var,override,suspend,private,return,if,else,when,data,sealed,enum,null,true,false,by,get,set,try,catch,this},
+    sensitive=true,
+    comment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]",
+}
+\lstset{
+    language=Kotlin,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{dkgreen},
+    stringstyle=\color{mauve},
+    frame=single,
+    breaklines=true,
+    numbers=none,
+    captionpos=b,
+    xleftmargin=0pt,
+    aboveskip=6pt,
+    belowskip=6pt
+}
+
+\begin{document}
+
+% ── CAPA ──────────────────────────────────────────────────────
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    \includegraphics[width=0.38\textwidth]{Logo - UBI.png}\\
+    \vspace{0.8cm}
+    {\Large Universidade da Beira Interior\\}
+    \vspace{0.3cm}
+    {\large Departamento de Informática\\}
+    \vspace{1cm}
+    {\Huge\bfseries Covilhã Desloca\\}
+    \vspace{0.4cm}
+    {\Large Aplicação Android de transportes públicos\\ para chegar e andar na Covilhã\\}
+    \vspace{1.2cm}
+    {\large Programação de Dispositivos Móveis --- 2026/2027\\}
+    \vspace{0.4cm}
+    {\large Professor: Paulo André Pais Fazendeiro\\}
+    \vspace{1cm}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Nome} & \textbf{Número de Aluno} \\
+        \midrule
+        Afonso Paraíba & 54584 \\
+        Diogo Gomes           & 51618 \\
+        Tomé Pedro            & 53702 \\
+        José Amoreira         & 51712 \\
+        \bottomrule
+    \end{tabular}
+    \vspace{1cm}
+
+    {\small \url{https://github.com/tlxp/ProjetoPDM}\\}
+    \vspace{0.8cm}
+    {\large Covilhã, dezembro de 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ── IDENTIFICAÇÃO E RESUMO ────────────────────────────────────
+\section*{Identificação e resumo}
+\addcontentsline{toc}{section}{Identificação e resumo}
+
+\textbf{Aplicação:} Covilhã Desloca (pacote Android \texttt{com.covilhadesloca}, versão 0.1).\\
+\textbf{Grupo:} Afonso Paraíba (interface Android), Diogo Gomes (base de dados e API), Tomé Pedro (mapas e geolocalização) e José Amoreira (dados, motor de cálculo de rotas e integração).\\
+\textbf{Repositório:} \url{https://github.com/tlxp/ProjetoPDM}.\\
+\textbf{Versão entregue:} ramo \texttt{main}, que integra os trabalhos de todos os elementos.
+
+\paragraph{Resumo.} Quem chega à Covilhã de outra cidade, ou precisa de se deslocar dentro dela, tem de consultar várias fontes (comboio, autocarros expresso, rede urbana), cada uma com o seu site e horário. A \emph{Covilhã Desloca} agrega estas fontes numa única aplicação Android: o utilizador escolhe origem e destino e recebe até três opções de viagem, ordenáveis por tempo, preço e hora de chegada, com o detalhe de cada troço (veículo, linha, horas, transbordos). Os horários vêm de dados reais --- feed GTFS da CP, horários da Covilhã Mobilidade (extraídos por OCR dos PDFs oficiais) e horários da Rede Expressos --- processados por um motor de rotas próprio, baseado no algoritmo RAPTOR. As rotas são pré-calculadas e guardadas numa base de dados Supabase, que a aplicação consulta através de uma função SQL. A aplicação, escrita em Kotlin com Jetpack Compose, mostra o trajeto num mapa interativo (MapLibre), permite escolher locais no mapa e usar a localização atual, apresenta as próximas partidas da cidade e as paragens e linhas da rede urbana, guarda o histórico, tem modo escuro e envia lembretes locais antes de partir, nos transbordos e à chegada.
+
+% ── 1 INTRODUÇÃO ─────────────────────────────────────────────
+\section{Introdução e objetivos}
+
+\subsection{Contextualização e motivação}
+A Covilhã é uma cidade universitária onde muitos estudantes e visitantes chegam de comboio (Linha da Beira Baixa) ou de autocarro (FlixBus e Rede Expressos) e depois têm de usar a rede urbana, numa cidade com um centro muito inclinado em que ir a pé nem sempre é razoável. A informação está dispersa: a CP publica um feed GTFS, a Covilhã Mobilidade só disponibiliza os horários em PDF (a maioria em imagem) e as empresas de autocarros interurbanos, como a Rede Expressos e a FlixBus, não publicam dados abertos.
+
+\subsection{Problema e público-alvo}
+O problema é a falta de uma forma simples de responder à pergunta \textit{``como chego a este sítio da Covilhã, a esta hora, e quanto custa?''}, combinando operadores diferentes. O público-alvo são estudantes da UBI, visitantes e residentes que usam transporte público na cidade e arredores.
+
+\subsection{Objetivos}
+\textbf{Objetivo geral:} desenvolver uma aplicação móvel que calcule e apresente rotas de transporte público agregadas para chegar à Covilhã e para circular dentro dela.
+
+\textbf{Objetivos específicos:}
+\begin{itemize}
+    \item recolher e normalizar dados reais de várias fontes (CP, Covilhã Mobilidade, Rede Expressos);
+    \item calcular rotas multimodais com transbordos e estimar o preço;
+    \item apresentar 2--3 opções ordenadas por critério e o detalhe de cada viagem;
+    \item oferecer uma interface simples e consistente, com estados de carregamento, erro e vazio;
+    \item acrescentar funcionalidades de utilização diária: partidas próximas, histórico, definições e lembretes.
+\end{itemize}
+
+\subsection{Solução proposta}
+A solução tem quatro partes: um \emph{motor de rotas} em Python (pasta \texttt{data-engine}) que importa os dados e calcula percursos; uma \emph{base de dados} no Supabase (\texttt{backend/schema.sql}) onde ficam as rotas pré-calculadas e a função SQL \texttt{rotas} que a aplicação chama; a \emph{aplicação Android} (pasta \texttt{android}), que mostra os resultados; e a camada de \emph{mapas e geolocalização} (MapLibre), integrada na aplicação. Existe também uma API REST em Node.js/Express (pasta \texttt{backend}) com o mesmo contrato, que a aplicação já não usa. A aplicação consome as rotas através de uma interface de repositório com duas implementações: a remota (Supabase, usada por omissão) e uma local com dados de teste.
+
+% ── 2 REQUISITOS ─────────────────────────────────────────────
+\section{Requisitos e funcionalidades}
+
+\subsection{Requisitos funcionais}
+\begin{description}
+    \item[RF1] Pesquisar uma viagem escolhendo origem e destino (texto, mapa ou localização atual) e hora de partida.
+    \item[RF2] Distinguir dois modos: \emph{chegar à Covilhã} e \emph{dentro da Covilhã}.
+    \item[RF3] Listar até três opções, ordenáveis por mais rápido, mais barato e chegada mais cedo.
+    \item[RF4] Mostrar o detalhe de uma viagem: troços, veículo, companhia, horas, transbordos e preço.
+    \item[RF5] Apresentar o trajeto num mapa.
+    \item[RF6] Mostrar as próximas partidas das paragens principais.
+    \item[RF7] Guardar o histórico de pesquisas e sugerir destinos.
+    \item[RF8] Permitir configurar tema, ordenação e preferências de caminhada.
+    \item[RF9] Enviar lembretes (antes de partir, transbordo, chegada, último transporte, horários atualizados).
+\end{description}
+
+\subsection{Requisitos não funcionais}
+\begin{itemize}
+    \item \textbf{Disponibilidade:} as rotas estão numa base de dados alojada (Supabase), pelo que a aplicação não depende de nenhum computador do grupo ligado; as pesquisas precisam de Internet. Existe um modo local de reserva, com dados de teste, que funciona sem rede.
+    \item \textbf{Desempenho:} as chamadas de rede e a leitura dos dados correm fora da \textit{thread} principal, e o ecrã inicial animado serve para preparar os dados, para que a primeira pesquisa não bloqueie a interface.
+    \item \textbf{Usabilidade:} interface simples, cores limitadas (preto, branco e vermelho), ícones por tipo de veículo e textos curtos.
+    \item \textbf{Privacidade:} sem contas, sem anúncios e sem \textit{analytics}; a localização só é usada para definir a origem e para desenhar o ponto no mapa.
+    \item \textbf{Compatibilidade:} Android 8.0 (API 26) ou superior.
+\end{itemize}
+
+\subsection{Estado de concretização}
+A Tabela~\ref{tab:estado} resume o estado de cada funcionalidade.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Funcionalidade} & \textbf{Observações} & \textbf{Estado} \\
+\midrule
+Pesquisa origem/destino & catálogo de locais e paragens, pesquisa sem acentos e moradas via Nominatim & Concluída \\
+Dois modos de viagem & chegar à Covilhã / dentro da Covilhã & Concluída \\
+Localização atual & \textit{Fused Location Provider}, ligada ao local mais próximo & Concluída \\
+Escolher no mapa & pino ao centro; nome do local do catálogo ou do Nominatim & Concluída \\
+Opções ordenadas & três critérios, etiquetas e ordenação & Concluída \\
+Detalhe da viagem & linha temporal, logótipos, transbordos, mini-mapa; sem preço por troço & Concluída \\
+Mapa com trajeto & MapLibre; troços por cor e modo, paragens e transbordos & Concluída \\
+Paragens e linhas urbanas no mapa & 203 paragens e 16 linhas com as cores oficiais & Concluída \\
+Dados reais & CP, rede urbana e Rede Expressos; FlixBus sem horários & Parcial \\
+Estados (carregar/vazio/erro) & incluindo falha de rede com a base de dados & Concluída \\
+Histórico e sugestões & guardado no telemóvel (até 8 pesquisas) & Concluída \\
+Próximas partidas & partidas de um dia útil, filtro por tipo & Concluída \\
+Definições e tema escuro & claro, escuro ou sistema; ordenação; menos a pé & Concluída \\
+Lembretes locais & cinco tipos de aviso, agendados no sistema & Concluída \\
+Rotas na base de dados (Supabase) & função SQL \texttt{rotas}; só pares do catálogo e horas fixas & Parcial \\
+Tempo real, bilhetes, contas, multi-cidade & fora do âmbito do MVP & Não implementada \\
+\bottomrule
+\end{tabularx}
+\caption{Estado de concretização das funcionalidades.}
+\label{tab:estado}
+\end{table}
+
+\subsection{Alterações relativamente à proposta inicial}
+\begin{itemize}
+    \item \textbf{Cidade:} a proposta inicial previa Lisboa (Carris e Metro); passou-se para a Covilhã, com CP, Covilhã Mobilidade e Rede Expressos, que tem mais interesse prático para o grupo.
+    \item \textbf{Motor de rotas:} em vez do OpenTripPlanner, que exige Java e geração de grafos, foi implementado um motor próprio com o algoritmo RAPTOR, mais leve e fácil de testar.
+    \item \textbf{Tecnologia:} em vez de React Native, Flutter ou Expo, a interface foi feita em Kotlin com Jetpack Compose, para ser desenvolvida e exportada diretamente no Android Studio.
+    \item \textbf{Base de dados:} em vez de o backend consultar o motor em cada pedido, as rotas são pré-calculadas e guardadas no Supabase, e a aplicação chama diretamente uma função SQL; assim a demonstração não depende de um servidor do grupo.
+    \item \textbf{Mapas:} MapLibre com mapas vetoriais do OpenFreeMap, que não exigem chave de API.
+    \item \textbf{Funcionalidades acrescentadas:} próximas partidas, definições, modo escuro e lembretes, que não constavam do MVP inicial.
+    \item \textbf{Âmbito:} as notificações \emph{push} estavam fora do MVP; foram feitos lembretes locais (sem servidor), que não dependem de dados em tempo real.
+\end{itemize}
+
+% ── 3 IDEIA E ARQUITETURA ────────────────────────────────────
+\section{Ideia e arquitetura}
+
+\subsection{Ecrãs e fluxo de navegação}
+A aplicação tem três separadores na barra inferior (Início, Paragens e Ajuda) e um fluxo principal que parte do Início: \textit{Início $\rightarrow$ Planear viagem $\rightarrow$ Resultados $\rightarrow$ Detalhe da rota}. A partir do Início acede-se ainda às Definições e às Notificações (ícones no topo) e à lista completa de partidas. A Figura~\ref{fig:estrutura} mostra o diagrama de estrutura e navegação.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig_estrutura.png}
+\caption{Estrutura e navegação da aplicação. As setas contínuas são navegação; as tracejadas são estados ou variantes.}
+\label{fig:estrutura}
+\end{figure}
+
+\subsection{Wireframes}
+Os wireframes foram desenhados antes da implementação e atualizados à medida que o estilo da aplicação evoluiu. A Figura~\ref{fig:wireframes} mostra quatro dos ecrãs principais; os restantes (Paragens, Ajuda, Definições, Notificações, modo escuro e estados) constam do diagrama anterior e do repositório. As decisões de desenho principais foram: um ecrã inicial com poucas ações (alternar modo, pesquisar, ver companhias e partidas), cartões arredondados em vez de contornos, e ícones por tipo de veículo para que o utilizador perceba de relance \emph{com que companhia} e \emph{em que veículo} vai viajar.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=7cm]{figuras/wf_inicio.png}\hspace{2mm}
+\includegraphics[height=7cm]{figuras/wf_planear.png}\hspace{2mm}
+\includegraphics[height=7cm]{figuras/wf_resultados.png}\hspace{2mm}
+\includegraphics[height=7cm]{figuras/wf_detalhe.png}
+\caption{Wireframes: Início, Planear viagem, Resultados e Detalhe da rota.}
+\label{fig:wireframes}
+\end{figure}
+
+\subsection{Modelo de dados}
+O modelo de dados da aplicação segue o contrato do motor de rotas (\texttt{POST /rotas}), de modo a que a base de dados, o motor em direto e o ficheiro de teste sejam intermutáveis:
+
+\begin{itemize}
+    \item \texttt{Place}: nome, subtítulo e coordenadas de um local do catálogo.
+    \item \texttt{RouteOption}: identificador, preço estimado, duração, hora de chegada, número de transbordos e lista de troços.
+    \item \texttt{RouteLeg}: modo (\texttt{WALK}, \texttt{BUS}, \texttt{METRO}, \texttt{TRAIN}), linha, paragem de origem e de destino, horas de partida e chegada e pontos do trajeto.
+    \item \texttt{Departure}: modo, linha, paragem, destino e minuto do dia, usado nas próximas partidas.
+    \item \texttt{WatchedTrip}: viagem com avisos pedidos (horas em milissegundos e textos de transbordo).
+\end{itemize}
+
+A persistência é local e simples: pesquisas recentes, definições e viagens com avisos ficam em \texttt{SharedPreferences}; as paragens da Covilhã Mobilidade e o ficheiro de teste ficam em JSON nos \textit{assets}. Não foi usada uma base de dados local (Room) porque os dados a guardar são poucos e de estrutura trivial.
+
+\subsection{Organização em camadas}
+A aplicação separa interface, lógica e dados (Figura~\ref{fig:camadas}). Os ecrãs são funções \emph{composable} sem lógica de negócio; um \texttt{AppViewModel} partilhado guarda o estado (pesquisa, resultados, definições e avisos) e coordena as operações assíncronas; e uma interface \texttt{RoutesRepository} esconde a origem dos dados. Trata-se de uma variante de MVVM com um único \textit{ViewModel}, suficiente para a dimensão do projeto, e que se pode dividir por ecrã numa evolução futura.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm,
+    box/.style={draw, rounded corners, align=center, minimum width=5cm, minimum height=9mm, fill=gray!8},
+    arr/.style={-{Stealth}, thick}]
+\node[box] (ui) {Interface\\ \small Jetpack Compose (ecrãs)};
+\node[box, below=of ui] (vm) {ViewModel\\ \small \texttt{AppViewModel}};
+\node[box, below=of vm] (repo) {Repositório\\ \small \texttt{RoutesRepository}};
+\node[box, below=of repo, xshift=-2.8cm] (mock) {Dados locais (teste)\\ \small \texttt{routes\_mock.json}};
+\node[box, below=of repo, xshift=2.8cm] (rem) {Supabase\\ \small função SQL \texttt{rotas}};
+\node[box, below=of rem] (engine) {Motor de rotas (Python)\\ \small \texttt{export\_db.py}};
+\draw[arr] (ui) -- node[right, font=\small] {estado observável} (vm);
+\draw[arr] (vm) -- node[right, font=\small] {\texttt{suspend}} (repo);
+\draw[arr, dashed] (repo) -- (mock);
+\draw[arr] (repo) -- node[right, font=\small] {HTTPS} (rem);
+\draw[arr] (engine) -- node[right, font=\small] {carrega} (rem);
+\end{tikzpicture}
+\caption{Camadas da aplicação. A ligação ao Supabase (contínua) é a usada por omissão; os dados locais (tracejado) servem de reserva e para testes.}
+\label{fig:camadas}
+\end{figure}
+
+% ── 4 IMPLEMENTAÇÃO ──────────────────────────────────────────
+\section{Implementação}
+
+\subsection{Linguagem e bibliotecas}
+A aplicação está escrita em Kotlin (2.2) e usa Jetpack Compose com Material~3 para a interface, Navigation Compose para a navegação, \texttt{ViewModel} e \textit{coroutines} para o estado e o trabalho assíncrono, \texttt{AlarmManager} para os lembretes, MapLibre (SDK de mapas) e o \textit{Fused Location Provider} dos Google Play Services para a localização. O \textit{minSdk} é 26. Não foi usado \textit{View Binding}, porque a interface é inteiramente declarativa (Compose, sem ficheiros de \textit{layout} XML). O motor de rotas está em Python (pandas, requests, pdfplumber, PyMuPDF e Tesseract para OCR).
+
+\subsection{Dados e motor de rotas}
+O trabalho de dados concentra-se no motor, que (i) importa o feed GTFS da CP, (ii) lê a API pública, não oficial, da Covilhã Mobilidade e extrai os horários dos 16 PDFs por OCR, (iii) importa os horários das viagens diretas da Rede Expressos para a Covilhã (recolhidos no site da empresa) e (iv) calcula rotas com RAPTOR, incluindo transbordos a pé. A FlixBus não está incluída, porque não há horários disponíveis. Os preços são estimativas não validadas (bilhete urbano a 1,50~\texteuro{}; comboio e autocarro interurbano calibrados por distância).
+
+Para a aplicação, o script \texttt{export\_db.py} corre o motor para cada cidade do catálogo até aos locais da Covilhã, e entre locais da Covilhã, para oito horas de partida (06:00 a 20:00, de duas em duas horas) e para quatro tipos de dia (segunda a quinta, sexta, sábado e domingo), e grava o resultado nas tabelas do Supabase. Uma versão anterior, \texttt{export\_mock.py}, gerava um único ficheiro JSON com o mesmo formato, que se manteve como modo local de reserva. A função SQL liga a origem e o destino ao local do catálogo mais próximo (até 15~km), escolhe o tipo de dia pela data da pesquisa e devolve as opções cuja primeira partida é igual ou posterior à hora pedida.
+
+\subsection{Interface e estado (Jetpack Compose e MVVM)}
+O estado vive no \texttt{AppViewModel} e é exposto como estado observável do Compose; os ecrãs apenas o lêem e chamam funções do \textit{ViewModel}. O estado dos resultados é um tipo selado, o que obriga a interface a tratar todos os casos (carregar, vazio, erro, sucesso):
+
+\begin{lstlisting}[caption={Estado dos resultados e pesquisa assíncrona (excerto de \texttt{AppViewModel}).}]
+var results by mutableStateOf<ResultsState>(ResultsState.Idle)
+    private set
+
+fun search() {
+    // ...
+    searchJob = viewModelScope.launch {
+        results = try {
+            val found = repository.search(o.coordinates, d.coordinates,
+                departureParam(departure), sortBy)
+            if (found.isEmpty()) ResultsState.Empty else ResultsState.Success(found)
+        } catch (e: NetworkException) { ResultsState.Error }
+    }
+}
+\end{lstlisting}
+
+A origem dos dados é escolhida num único ponto, o que permite alternar entre o ficheiro local e o servidor sem alterar os ecrãs:
+
+\begin{lstlisting}[caption={Seleção do repositório (excerto de \texttt{RoutesRepository.kt}).}]
+fun createRepository(context: Context): RoutesRepository =
+    if (AppConfig.USE_MOCK) MockRoutesRepository(context)
+    else RemoteRoutesRepository(AppConfig.BASE_URL)
+\end{lstlisting}
+
+No modo local, o ficheiro JSON de alguns MB é lido em \emph{streaming} (\texttt{JsonReader}) numa \textit{thread} de fundo, a partir do ecrã inicial animado (que dura cerca de dois segundos), para evitar picos de memória e uma espera na primeira pesquisa. No modo remoto, o pedido é um \texttt{POST} HTTP à função \texttt{rotas} do Supabase, feito em \texttt{Dispatchers.IO}, e as falhas de ligação são convertidas em \texttt{NetworkException}, que a interface apresenta como ``Sem ligação''.
+
+\subsection{Mapas e geolocalização}
+A parte de mapas foi desenvolvida pelo Tomé Pedro com MapLibre e mapas vetoriais do OpenFreeMap, com um estilo próprio (fundo branco e estradas pretas) coerente com a interface. Está integrada em vários pontos da aplicação:
+\begin{itemize}
+    \item \textbf{Início:} mapa em ecrã inteiro com o conteúdo do ecrã num painel que se arrasta para cima; ``Chegar à Covilhã'' mostra o país e ``Dentro da Covilhã'' a cidade;
+    \item \textbf{Escolher no mapa:} pino fixo ao centro; o nome do local vem do catálogo (a menos de 120~m) ou do Nominatim (OpenStreetMap), com o limite de um pedido por segundo;
+    \item \textbf{Trajeto da rota:} mini-mapa no detalhe e mapa em ecrã inteiro, com os troços coloridos por modo (a pé tracejado), paragens, transbordos e legenda;
+    \item \textbf{Trajeto pelas ruas:} como o motor só fornece as paragens de cada troço, o autocarro urbano usa o traçado oficial da linha, e os troços a pé e de outros autocarros usam o encaminhamento do OpenStreetMap (OSRM); sem rede, desenha-se uma linha reta;
+    \item \textbf{Paragens da Covilhã Mobilidade:} 203 paragens de 16 linhas, com as cores oficiais, geradas por um \textit{script} a partir da API usada pelo motor; tocar numa paragem mostra as linhas e permite planear a viagem a partir dela;
+    \item \textbf{Localização atual:} \textit{Fused Location Provider}, com o ponto azul nos mapas e a opção ``Localização atual'' na pesquisa.
+\end{itemize}
+
+\subsection{Base de dados e backend}
+Os dados e o servidor tiveram duas fases. O Diogo Gomes desenhou um esquema relacional em PostgreSQL (Neon) para operadores, paragens, linhas, horários e preços, escreveu \textit{scripts} para importar para ele os dados da CP, da Covilhã Mobilidade e dos autocarros interurbanos, e uma API REST em Node.js/Express (\texttt{POST /rotas} e \textit{autocomplete}) que encaminha os pedidos para o motor, entregues no ramo \texttt{integracao-backend}. Na versão final, o José Amoreira simplificou a arquitetura: as rotas pré-calculadas pelo motor são guardadas no Supabase (tabelas \texttt{locais} e \texttt{rotas}, em \texttt{backend/schema.sql}) e a função SQL \texttt{rotas}, com \textit{security definer}, devolve o mesmo contrato que o \texttt{POST /rotas}. A aplicação chama essa função diretamente com uma chave pública; as tabelas têm \textit{row level security} sem políticas, pelo que só a função as consegue ler. A API Express continua no repositório e lê da mesma base de dados, mas a aplicação já não depende dela.
+
+\subsection{Tema claro e escuro}
+O modo escuro foi feito sem duplicar ecrãs: as cores principais são propriedades que leem um estado global, pelo que a interface se redesenha quando o tema muda.
+
+\begin{lstlisting}[caption={Cores dependentes do tema (excerto de \texttt{Theme.kt}).}]
+object ThemeState { var dark by mutableStateOf(false) }
+private fun themed(light: Long, dark: Long) =
+    Color(if (ThemeState.dark) dark else light)
+val Ink: Color get() = themed(0xFF111111, 0xFFF3F3F3)
+\end{lstlisting}
+
+Os logótipos oficiais das companhias mantêm sempre fundo branco, para serem legíveis nos dois temas.
+
+\subsection{Lembretes locais}
+Os avisos não dependem de servidor. Quando o utilizador toca em \emph{Avisar-me desta viagem}, a viagem é guardada com as horas em milissegundos; a partir dela e das definições derivam-se os avisos (antes de partir, 3~minutos antes de cada transbordo, 5~minutos antes da chegada) e agendam-se no \texttt{AlarmManager}. Um \texttt{BroadcastReceiver} mostra a notificação e regista-a como disparada, para que não volte a ser agendada; outro volta a agendar tudo depois de o telemóvel reiniciar.
+
+\begin{lstlisting}[caption={Agendamento exato quando o sistema o permite (excerto de \texttt{ReminderScheduler}).}]
+val exact = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()
+if (exact) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, r.at, intent)
+else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, r.at, intent)
+\end{lstlisting}
+
+\subsection{Permissões, segurança e privacidade}
+A aplicação declara as permissões da Tabela~\ref{tab:permissoes}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Permissão} & \textbf{Utilização} \\
+\midrule
+\texttt{ACCESS\_COARSE\_LOCATION}, \texttt{ACCESS\_FINE\_LOCATION} & definir a origem como ``localização atual'' e mostrar a posição no mapa (pedidas em tempo de execução) \\
+\texttt{POST\_NOTIFICATIONS} & mostrar os lembretes (pedida apenas quando o utilizador liga um aviso) \\
+\texttt{SCHEDULE\_EXACT\_ALARM} & agendar avisos à hora certa; sem ela o Android pode atrasá-los alguns minutos \\
+\texttt{RECEIVE\_BOOT\_COMPLETED} & voltar a agendar os avisos depois de reiniciar \\
+\texttt{INTERNET} & rotas (Supabase), mapas (OpenFreeMap), moradas (Nominatim) e trajetos pelas ruas (OSRM) \\
+\bottomrule
+\end{tabularx}
+\caption{Permissões declaradas e respetiva utilização.}
+\label{tab:permissoes}
+\end{table}
+
+Quanto à privacidade, não existem contas nem \textit{analytics}. A localização do utilizador não é enviada a nenhum servidor; contudo, ao pesquisar, as coordenadas da origem e do destino seguem para o Supabase, ao escolher um ponto no mapa as suas coordenadas seguem para o Nominatim e os troços desenhados pelas ruas usam o OSRM. Os dados guardados (histórico, definições e avisos) ficam apenas em armazenamento privado da aplicação. Em segurança, a chave do Supabase incluída na aplicação é a chave pública (\textit{publishable}), que é pública por desenho, e a chave secreta, que dá acesso total, nunca vai para o repositório nem para a aplicação. Como ponto de atenção, o tráfego HTTP em claro continua ativado, para se poder testar com um servidor local no emulador; numa versão final deve ser desativado.
+
+\subsection{Principais decisões técnicas}
+\begin{itemize}
+    \item \textbf{Motor próprio (RAPTOR) em vez de OpenTripPlanner:} arranca em segundos, não exige Java nem grafos e é fácil de testar \cite{raptor}.
+    \item \textbf{Rotas pré-calculadas no Supabase:} a aplicação não depende de nenhum computador do grupo, e a pesquisa é uma simples consulta, ao custo de só cobrir os pares de locais, as horas e os tipos de dia exportados.
+    \item \textbf{Interface de repositório:} separa a interface da origem dos dados e permitiu desenvolver com dados de teste e passar depois para o Supabase sem tocar nos ecrãs.
+    \item \textbf{Compose e um \textit{ViewModel} partilhado:} menos código e menos \textit{boilerplate}, com estado único e previsível.
+    \item \textbf{\texttt{SharedPreferences} em vez de Room:} adequado ao volume de dados; fácil de manter.
+\end{itemize}
+
+% ── 5 ORGANIZAÇÃO ───────────────────────────────────────────
+\section{Organização do trabalho coletivo}
+
+\subsection{Distribuição das tarefas e responsabilidades}
+O trabalho foi dividido por áreas, cada uma com o seu ramo no repositório (Tabela~\ref{tab:equipa}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Elemento} & \textbf{Ramo} & \textbf{Responsabilidade e contributo} \\
+\midrule
+Afonso Paraíba & \texttt{afonso-frontend} & aplicação Android: ecrãs, navegação, estado, definições, lembretes, tema escuro; integração dos dados do motor na aplicação; wireframes e este relatório \\
+Diogo Gomes & \texttt{integracao-backend} & esquema PostgreSQL (Neon) e \textit{scripts} de importação dos dados de transportes; API REST em Node.js/Express (\texttt{POST /rotas}, autocomplete); documentação do backend. O trabalho não foi fundido na \texttt{main}, onde a base de dados passou a ser o Supabase \\
+Tomé Pedro & \texttt{robalo-mapas} & mapas com MapLibre e OpenFreeMap, mapa das paragens e dos trajetos, linhas e paragens da Covilhã Mobilidade, geocoding e localização atual \\
+José Amoreira & \texttt{ze-dados-rotas} & motor de rotas RAPTOR, importação GTFS, OCR dos horários urbanos, horários da Rede Expressos, estimativa de preços, serviço HTTP e testes; base de dados Supabase e função \texttt{rotas}; integração de todos os ramos na \texttt{main} \\
+\bottomrule
+\end{tabularx}
+\caption{Divisão do trabalho do grupo.}
+\label{tab:equipa}
+\end{table}
+
+\subsection{Git e GitHub}
+Usou-se um repositório único com um ramo por elemento e um ramo \texttt{main}, que começou só com o plano do projeto. As mensagens de \textit{commit} descrevem o que mudou e porquê. Numa primeira fase, o ramo do motor foi integrado no da interface através de um \textit{merge}, para que a aplicação e o motor estivessem na mesma árvore e os dados da aplicação pudessem ser regenerados a partir do motor. No final, os ramos da interface, dos mapas e dos dados foram fundidos na \texttt{main}, que é a versão entregue; esta integração foi feita pelo José Amoreira.
+
+\subsection{Estratégia de integração}
+A integração seguiu o contrato do \texttt{POST /rotas}: o motor produz opções com o mesmo formato que a aplicação consome, o que permitiu desenvolver a interface em paralelo com dados falsos e depois substituí-los por dados reais sem alterar os ecrãs. Os wireframes serviram de referência comum para a interface e para o que cada módulo tinha de fornecer.
+
+\subsection{Comunicação e coordenação}
+A comunicação do grupo foi feita por WhatsApp e Discord, e também pessoalmente. Declara-se ainda que o grupo utilizou uma ferramenta de inteligência artificial (Claude) como apoio nas tarefas mais complexas.
+
+\subsection{Dificuldades de colaboração}
+\begin{itemize}
+    \item \textbf{Dependências entre módulos:} a interface dependia do motor e este dos dados; o motor foi o caminho crítico do projeto.
+    \item \textbf{Integração tardia:} os ramos evoluíram em paralelo e só foram integrados nas últimas semanas, o que exigiu resolver conflitos entre a interface, os mapas e a base de dados, e abandonar uma parte do trabalho do backend (PostgreSQL no Neon) a favor do Supabase.
+    \item \textbf{Dados difíceis de obter:} a Covilhã Mobilidade só publica PDFs (a maioria em imagem), o que obrigou a OCR; as empresas de autocarros interurbanos não têm dados abertos e a FlixBus ficou de fora.
+    \item \textbf{Ambiente de desenvolvimento:} em Windows houve bibliotecas bloqueadas pela política de aplicações do sistema e problemas de caminhos com acentos, resolvidos com versões compatíveis e caminhos curtos.
+\end{itemize}
+
+% ── 6 TESTES ────────────────────────────────────────────────
+\section{Testes e resultados}
+
+\subsection{Estratégia de testes}
+Os testes da aplicação foram \textbf{manuais e exploratórios}, feitos no emulador e em dispositivos reais, guiados pelos requisitos. Não foram escritos testes automatizados na aplicação, o que é uma limitação reconhecida. O motor de rotas tem testes automáticos (\texttt{pytest}), cerca de 65 funções de teste, que cobrem o algoritmo de rotas, o calendário, o preço, a leitura dos horários (GTFS, PDF e Rede Expressos) e o serviço HTTP.
+
+\subsection{Dispositivos e emuladores}
+\begin{itemize}
+    \item Emulador \textit{Pixel 7} (API 37), usado para os testes de interface e de notificações;
+    \item telemóvel físico Android;
+    \item tablet Lenovo, para verificar a adaptação a ecrãs maiores.
+\end{itemize}
+
+\subsection{Casos testados}
+A Tabela~\ref{tab:testes} indica os casos exercitados e o resultado.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}X X l@{}}
+\toprule
+\textbf{Caso} & \textbf{Resultado esperado/observado} & \textbf{Estado} \\
+\midrule
+Lisboa (Santa Apolónia) $\rightarrow$ UBI & opção com comboio Intercidades e autocarro urbano; preço e horas coerentes & OK \\
+Praça do Município $\rightarrow$ UBI (dentro da Covilhã) & três opções, incluindo uma só a pé e sem preço & OK \\
+Alternar entre os três critérios de ordenação & lista reordenada; etiquetas corretas & OK \\
+Empate na hora de chegada & etiqueta atribuída à opção mais curta (corrigido durante os testes) & OK \\
+Rota só a pé & sem preço e fora de ``Mais barato'' & OK \\
+Pedir lembrete e receber notificação & notificação mostrada à hora calculada & OK \\
+Abrir Notificações depois de disparado & o aviso não volta a ser agendado (erro encontrado e corrigido) & OK \\
+Alternar tema claro/escuro & toda a interface muda sem reiniciar & OK \\
+Par sem rotas (Porto Aeroporto $\rightarrow$ Pousada da Serra) & ausente dos dados; estado ``Não encontrámos rotas'' & verificado nos dados \\
+Localização negada & ecrã ``Localização desativada'' & OK \\
+Falha de rede (modo avião) & estado ``Sem ligação'' & não testado \\
+Pesquisa depois da última hora pré-calculada & sem opções com saída posterior; estado ``Não encontrámos rotas'' & OK \\
+\bottomrule
+\end{tabularx}
+\caption{Casos de teste manuais e resultados.}
+\label{tab:testes}
+\end{table}
+
+As Figuras~\ref{fig:app1} e~\ref{fig:app2} mostram a aplicação em funcionamento; foram capturadas no ramo da interface, antes da integração dos mapas, pelo que na versão final o Início tem o mapa em fundo e o detalhe da rota inclui o mini-mapa. O ecrã inicial reúne a pesquisa, as companhias (com logótipos oficiais, em círculos) e as próximas partidas; os resultados mostram etiquetas que identificam a melhor opção por critério e chips com o ícone de cada veículo; e o detalhe apresenta a viagem como uma linha temporal, em que cada troço identifica o veículo e a companhia.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=7.2cm]{figuras/app_inicio.png}\hspace{2mm}
+\includegraphics[height=7.2cm]{figuras/app_planear.png}\hspace{2mm}
+\includegraphics[height=7.2cm]{figuras/app_resultados.png}\hspace{2mm}
+\includegraphics[height=7.2cm]{figuras/app_detalhe.png}
+\caption{Aplicação: Início, Planear viagem, Resultados e Detalhe da rota (os dois últimos em modo escuro).}
+\label{fig:app1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=7.2cm]{figuras/app_partidas.png}\hspace{2mm}
+\includegraphics[height=7.2cm]{figuras/app_definicoes.png}\hspace{2mm}
+\includegraphics[height=7.2cm]{figuras/app_notificacoes.png}\hspace{2mm}
+\includegraphics[height=7.2cm]{figuras/app_escuro.png}
+\caption{Aplicação: Próximas partidas, Definições, Notificações e Início em modo escuro.}
+\label{fig:app2}
+\end{figure}
+
+\subsection{Resultados e limitações identificadas}
+Os testes permitiram encontrar e corrigir três problemas: uma etiqueta ``Chegada mais cedo'' mal atribuída em caso de empate, a apresentação de preço em percursos só a pé e a repetição de avisos já disparados. As principais limitações observadas foram:
+\begin{itemize}
+    \item os resultados só existem para as rotas pré-calculadas (cidades do catálogo $\rightarrow$ Covilhã e dentro da Covilhã), a oito horas de partida e quatro tipos de dia; uma morada livre usa o local do catálogo mais próximo, e o troço até lá não está nas rotas; os feriados usam o tipo do dia da semana;
+    \item a FlixBus não está incluída, e a Rede Expressos só tem as viagens diretas para a Covilhã;
+    \item os preços são estimativas não validadas;
+    \item os trajetos pelas ruas dependem de serviços gratuitos (OSRM e Nominatim), com uso moderado;
+    \item o traçado de algumas linhas urbanas (25, 27, N1, N2 e 21A) está incompleto na API, e o mapa liga as paragens pela ordem;
+    \item sem a permissão de alarmes exatos, os lembretes podem atrasar-se alguns minutos;
+    \item não há informação em tempo real: atrasos e cancelamentos não são refletidos.
+\end{itemize}
+
+% ── 7 CONCLUSÕES ────────────────────────────────────────────
+\section{Conclusões e trabalho futuro}
+
+\subsection{Grau de cumprimento dos objetivos}
+O objetivo principal foi cumprido: a aplicação calcula e mostra viagens para chegar à Covilhã e para andar dentro dela, com dados reais da CP, da Covilhã Mobilidade e da Rede Expressos, mostrando o trajeto num mapa, e foi acrescentada uma camada de utilização diária (partidas, histórico, definições e lembretes). Ficaram parcialmente cumpridos os objetivos relativos à cobertura dos dados: a FlixBus não foi incluída, os preços são estimativas e as rotas só existem para um conjunto de pares, horas e tipos de dia pré-calculados.
+
+\subsection{Conhecimentos técnicos adquiridos}
+O projeto permitiu praticar o desenvolvimento de interfaces declarativas com Jetpack Compose, a organização em camadas com \textit{ViewModel} e repositório, o trabalho assíncrono com \textit{coroutines}, a gestão de permissões e notificações no Android (incluindo alarmes exatos) e a persistência local simples. Do lado dos dados, aprendeu-se a lidar com formatos pouco amigáveis (GTFS, PDFs em imagem e APIs não oficiais) e a pensar em contratos entre módulos desenvolvidos em paralelo. A nível de equipa, destacou-se a importância de definir cedo o formato de troca de dados e de integrar com regularidade.
+
+\subsection{Limitações da aplicação}
+Para além das limitações apontadas na secção anterior, o catálogo de locais com rotas pré-calculadas é pequeno, não há informação em tempo real e a aplicação precisa de Internet para pesquisar. Não há testes automatizados da interface.
+
+\subsection{Melhorias e funcionalidades futuras}
+\begin{itemize}
+    \item calcular as rotas em direto para qualquer morada, em vez de usar o local do catálogo mais próximo;
+    \item acrescentar os horários da FlixBus e das ligações da Rede Expressos com transbordo, e tratar os feriados;
+    \item introduzir informação em tempo real quando existir uma fonte de dados;
+    \item usar HTTPS e remover o tráfego em claro;
+    \item acrescentar testes automatizados (unitários dos \textit{ViewModels} e testes de interface) e dividir o \textit{ViewModel} por ecrã;
+    \item guardar viagens favoritas e partilhar uma viagem.
+\end{itemize}
+
+% ── REFERÊNCIAS ─────────────────────────────────────────────
+\newpage
+\addcontentsline{toc}{section}{Referências}
+\begin{thebibliography}{99}
+\bibitem{raptor} D.~Delling, T.~Pajor, R.~F.~Werneck. \emph{Round-Based Public Transit Routing}. Transportation Science, 49(3):591--604, 2015.
+\bibitem{gtfs} GTFS --- General Transit Feed Specification. \url{https://gtfs.org}.
+\bibitem{cp} CP --- Comboios de Portugal, feed GTFS público. \url{https://publico.cp.pt/gtfs/gtfs.zip}.
+\bibitem{cm} Covilhã Mobilidade. \url{https://covilhamobilidade.pt}.
+\bibitem{compose} Android Developers. \emph{Jetpack Compose}. \url{https://developer.android.com/jetpack/compose}.
+\bibitem{viewmodel} Android Developers. \emph{ViewModel overview}. \url{https://developer.android.com/topic/libraries/architecture/viewmodel}.
+\bibitem{alarm} Android Developers. \emph{Schedule alarms}. \url{https://developer.android.com/develop/background-work/services/alarms}.
+\bibitem{notif} Android Developers. \emph{Notification runtime permission}. \url{https://developer.android.com/develop/ui/views/notifications/notification-permission}.
+\bibitem{m3} Material Design 3. \url{https://m3.material.io}.
+\bibitem{repo} Repositório do projeto. \url{https://github.com/tlxp/ProjetoPDM}.
+\end{thebibliography}
+
+\end{document}
